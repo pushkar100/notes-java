@@ -32,8 +32,9 @@
   - [5.1 Fixed-Size Arrays & Memory Allocation](#51-fixed-size-arrays-memory-allocation)
   - [5.2 Looping Over Arrays (`for` & Enhanced `for-each`)](#52-looping-over-arrays-for-enhanced-for-each)
   - [5.3 2D Arrays, Matrices & Labeled `break`](#53-2d-arrays-matrices-labeled-break)
-  - [5.4 Array Utilities (`java.util.Arrays`)](#54-array-utilities-javautilarrays)
-  - [5.5 Varargs (Variable-Length Arguments)](#55-varargs-variable-length-arguments)
+  - [5.4 Array Utilities (`java.util.Arrays`) and Comparing Arrays](#54-array-utilities-javautilarrays-and-comparing-arrays)
+  - [5.5 Character Arrays (`char[]`)](#55-character-arrays-char)
+  - [5.6 Varargs (Variable-Length Arguments)](#56-varargs-variable-length-arguments)
 - [**Module 6: Strings & Text Manipulation**](#module-6-strings-text-manipulation)
   - [6.1 `String` is an Immutable Object](#61-string-is-an-immutable-object)
   - [6.2 The String Constant Pool & Equality (`.equals()` vs `==`)](#62-the-string-constant-pool-equality-equals-vs-)
@@ -1022,9 +1023,11 @@ for (int r = 0; r < matrix.length; r++) {
 }
 ```
 
-### 5.4 Array Utilities (`java.util.Arrays`)
+### 5.4 Array Utilities (`java.util.Arrays`) and Comparing Arrays
 
-Directly printing an array (`System.out.println(arr)`) prints an internal hash like `[I@28d93b30` instead of the numbers. Always use the helper methods in `java.util.Arrays`:
+In JavaScript, array utilities like `.sort()`, `.slice()`, `.fill()`, and `.join()` are built right onto every array (`arr.sort()`). In Java, fixed-size arrays only have the `.length` property (note: **no parentheses** `()`!) — all other common operations live as static helper methods in `java.util.Arrays`.
+
+Also remember: directly printing an array (`System.out.println(arr)`) outputs an internal memory hash like `[I@28d93b30` instead of its contents. Use `Arrays.toString(arr)` for 1D arrays and `Arrays.deepToString(grid)` for 2D arrays:
 
 ```java
 import java.util.Arrays;
@@ -1037,25 +1040,173 @@ public class ArraysDemo {
         Arrays.sort(arr); // [1, 2, 3, 5, 8]
 
         // 2. Readable string representation:
-        System.out.println(Arrays.toString(arr)); // "[1, 2, 3, 5, 8]"
+        System.out.println("Sorted: " + Arrays.toString(arr));
 
-        // 3. Deep string representation for 2D arrays:
-        int[][] grid = {{1, 2}, {3, 4}};
-        System.out.println(Arrays.deepToString(grid)); // "[[1, 2], [3, 4]]"
+        // 3. Binary search (array MUST be sorted first!):
+        int index = Arrays.binarySearch(arr, 5);
+        System.out.println("Index of 5: " + index);
 
-        // 4. Binary search (array MUST be sorted first!):
-        int index = Arrays.binarySearch(arr, 5); // 3
-
-        // 5. Copy array:
+        // 4. Copy (full array or slice [from, to)):
         int[] copy = Arrays.copyOf(arr, arr.length);
+        int[] slice = Arrays.copyOfRange(arr, 1, 4);
+        System.out.println("Slice [1..4): " + Arrays.toString(slice));
 
-        // 6. Fill array with a specific value:
-        Arrays.fill(copy, -1); // [-1, -1, -1, -1, -1]
+        // 5. Fill array with a specific value:
+        Arrays.fill(copy, -1);
+        System.out.println("Filled copy: " + Arrays.toString(copy));
+
+        // 6. Deep string representation for 2D arrays:
+        int[][] grid = {{1, 2}, {3, 4}};
+        System.out.println("2D Grid: " + Arrays.deepToString(grid));
     }
 }
 ```
+**Sample Output:**
+```text
+Sorted: [1, 2, 3, 5, 8]
+Index of 5: 3
+Slice [1..4): [2, 3, 5]
+Filled copy: [-1, -1, -1, -1, -1]
+2D Grid: [[1, 2], [3, 4]]
+```
 
-### 5.5 Varargs (Variable-Length Arguments)
+#### Top Most Common Array & `java.util.Arrays` Methods
+
+| Property / Method | What It Does | Code Example | Sample Output |
+| :--- | :--- | :--- | :--- |
+| `arr.length` | Array property (no `()`) returning capacity | `int[] a = {4, 2, 7}; System.out.println(a.length);` | `3` |
+| `Arrays.toString(arr)` | Formats a 1D array cleanly | `int[] a = {4, 2, 7}; System.out.println(Arrays.toString(a));` | `[4, 2, 7]` |
+| `Arrays.deepToString(grid)` | Formats a 2D/nested array cleanly | `int[][] g = {{1, 2}, {3, 4}}; System.out.println(Arrays.deepToString(g));` | `[[1, 2], [3, 4]]` |
+| `Arrays.sort(arr)` | Sorts elements **in place** ascending (`void`) | `int[] a = {4, 1, 3}; Arrays.sort(a); System.out.println(Arrays.toString(a));` | `[1, 3, 4]` |
+| `Arrays.binarySearch(arr, key)` | Finds index of `key` in a **sorted** array | `int[] a = {1, 3, 4}; System.out.println(Arrays.binarySearch(a, 3));` | `1` |
+| `Arrays.copyOf(arr, newLen)` | Copies to new size (trims or zero-pads) | `int[] a = {1, 3}; System.out.println(Arrays.toString(Arrays.copyOf(a, 4)));` | `[1, 3, 0, 0]` |
+| `Arrays.copyOfRange(arr, from, to)` | Copies slice `[from, to)` (like JS `.slice()`) | `int[] a = {10, 20, 30, 40}; System.out.println(Arrays.toString(Arrays.copyOfRange(a, 1, 3)));` | `[20, 30]` |
+| `Arrays.fill(arr, val)` | Overwrites every slot with `val` in place | `int[] a = new int[3]; Arrays.fill(a, -1); System.out.println(Arrays.toString(a));` | `[-1, -1, -1]` |
+| `Arrays.equals(a, b)` | Compares two **1D** arrays by contents | `int[] a = {1, 2}, b = {1, 2}; System.out.println(Arrays.equals(a, b));` | `true` |
+| `Arrays.deepEquals(g1, g2)` | Compares two **2D/nested** arrays by contents | `int[][] g1 = {{1}, {2}}, g2 = {{1}, {2}}; System.out.println(Arrays.deepEquals(g1, g2));` | `true` |
+
+> **Beginner Watch-Outs:**
+> - `Arrays.sort(arr)` mutates the original array directly and returns nothing (`void`). If you still need the original order, copy it first with `Arrays.copyOf(arr, arr.length)`.
+> - `Arrays.binarySearch(arr, key)` **requires a sorted array**; if `key` is missing from a sorted array, it returns `-(insertionPoint) - 1` (a negative number).
+
+#### Comparing Two Arrays (`==` vs. `Arrays.equals()` vs. `Arrays.deepEquals()`)
+
+Just like in JavaScript (`[1, 2, 3] === [1, 2, 3]` evaluates to `false`), using `==` in Java checks whether two variables point to the **exact same array box in memory**, NOT whether they hold the same numbers! Even worse, calling `a.equals(b)` on an array **also** behaves identically to `==` and checks box identity instead of values.
+
+```text
+1D Arrays:
+  a ──▶ [ 1, 2, 3 ]        a == b             ─▶ false (different boxes)
+  b ──▶ [ 1, 2, 3 ]        a.equals(b)        ─▶ false (same trap as ==!)
+                           Arrays.equals(a,b) ─▶ true  (same length & values)
+
+2D Arrays (each row is its own inner box):
+  grid1 ──▶ [ rowRef1, rowRef2 ]   Arrays.equals(grid1, grid2)     ─▶ false (shallow row-ref check!)
+  grid2 ──▶ [ rowRef3, rowRef4 ]   Arrays.deepEquals(grid1, grid2) ─▶ true  (checks inside each row!)
+```
+
+```java
+import java.util.Arrays;
+
+public class ArrayCompareDemo {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = {1, 2, 3};
+        int[] sameRef = a;
+
+        // 1. Reference comparison (checks if same box in memory, NOT contents!)
+        System.out.println("a == b: " + (a == b));
+        System.out.println("a.equals(b): " + a.equals(b));
+        System.out.println("a == sameRef: " + (a == sameRef));
+
+        // 2. Content comparison for 1D arrays
+        System.out.println("Arrays.equals(a, b): " + Arrays.equals(a, b));
+
+        // 3. Content comparison for 2D arrays
+        int[][] grid1 = {{1, 2}, {3, 4}};
+        int[][] grid2 = {{1, 2}, {3, 4}};
+        System.out.println("Arrays.equals(grid1, grid2): " + Arrays.equals(grid1, grid2));
+        System.out.println("Arrays.deepEquals(grid1, grid2): " + Arrays.deepEquals(grid1, grid2));
+    }
+}
+```
+**Sample Output:**
+```text
+a == b: false
+a.equals(b): false
+a == sameRef: true
+Arrays.equals(a, b): true
+Arrays.equals(grid1, grid2): false
+Arrays.deepEquals(grid1, grid2): true
+```
+
+---
+
+### 5.5 Character Arrays (`char[]`)
+
+In JavaScript, splitting text with `"Java".split('')` creates an array of tiny 1-letter strings (`['J', 'a', 'v', 'a']`). In Java, there is a dedicated primitive `char` type using **single quotes** (`'J'`), and a **`char[]`** stores a fixed-size sequence of those single characters directly in contiguous slots.
+
+```text
+char[] word = {'J', 'a', 'v', 'a'};         char[] empty = new char[4];
+Index:    0     1     2     3               Index:    0        1        2        3
+       +-----+-----+-----+-----+                   +--------+--------+--------+--------+
+       | 'J' | 'a' | 'v' | 'a' |                   | '\u0000' | '\u0000' | '\u0000' | '\u0000' |
+       +-----+-----+-----+-----+                   +--------+--------+--------+--------+
+       (Mutable: word[0] = 'L' works!)             (Null char code 0 — prints blank, NOT space ' ')
+```
+
+**Why Use `char[]` Instead of Just `String`?**
+1. **Single quotes (`char`) vs. Double quotes (`String`):** `'a'` is a primitive character; `"a"` is a `String` object (covered next in Module 6). Writing `char[] bad = {"a"};` causes a compile error.
+2. **Mutable In-Place Editing:** As you will see in Module 6, Java `String` values are **immutable** (you cannot swap or overwrite one character inside an existing `String`). A `char[]`, however, **is mutable** — you can assign `word[0] = 'L'` or swap elements in `O(1)` extra space. That makes `char[]` the go-to structure for in-place text algorithms (reversing, letter frequency checks, ciphers, and parsers).
+3. **Printing Quirk (`println(char[])` vs. `Arrays.toString(char[])`):** Unlike `int[]`, `System.out.println(word)` has a special overload that prints the characters joined together (`Java`). **Watch out:** the moment you concatenate with `"Word: " + word`, Java drops the special overload and prints `"Word: [C@..."`! Use `Arrays.toString(word)` for `[J, a, v, a]` or `new String(word)` for `"Java"`.
+4. **Quick Conversion Bridge (Preview for Module 6):**
+   - `char[]` → `String`: `String text = new String(word);` (or `String.valueOf(word)`)
+   - `String` → `char[]`: `char[] letters = "Java".toCharArray();`
+
+```java
+import java.util.Arrays;
+
+public class CharArrayDemo {
+    public static void main(String[] args) {
+        // 1. Declare with single-quoted char literals
+        char[] letters = {'J', 'a', 'v', 'a'};
+        char[] empty = new char[3]; // Every slot starts as '\u0000' (numeric 0)
+
+        // 2. Mutate elements in place
+        letters[0] = 'L'; // Now {'L', 'a', 'v', 'a'}
+
+        // 3. Special println behavior vs. concatenation trap
+        System.out.println(letters);                                 // Special char[] overload!
+        System.out.println("As array: " + Arrays.toString(letters)); // Safe array format
+        System.out.println("Empty slot code: " + (int) empty[0]);    // 0 ('\u0000')
+
+        // 4. All java.util.Arrays helpers work on char[] too
+        char[] copy = Arrays.copyOf(letters, letters.length);
+        Arrays.sort(copy); // 'L' (ASCII 76) sorts before lowercase 'a' (97), 'v' (118)
+        System.out.println("Sorted chars: " + Arrays.toString(copy));
+
+        char[] expected = {'L', 'a', 'v', 'a'};
+        System.out.println("Matches expected? " + Arrays.equals(letters, expected));
+
+        // 5. Converting between char[] and String (covered in depth in Module 6)
+        String word = new String(letters);
+        char[] backToChars = word.toCharArray();
+        System.out.println("String: " + word + " | Round-trip equal? " + Arrays.equals(letters, backToChars));
+    }
+}
+```
+**Sample Output:**
+```text
+Lava
+As array: [L, a, v, a]
+Empty slot code: 0
+Sorted chars: [L, a, a, v]
+Matches expected? true
+String: Lava | Round-trip equal? true
+```
+
+---
+
+### 5.6 Varargs (Variable-Length Arguments)
 
 Similar to JavaScript rest parameters (`...args`), Java provides **Varargs** (`Type... name`) so a method can accept any number of arguments of that type. Under the hood, Java packs those arguments into a standard array (`int[] nums`):
 
@@ -1178,6 +1329,94 @@ public class MaxSubarray {
 }
 // Time Complexity: O(n)
 // Space Complexity: O(1)
+```
+
+#### Challenge 5.4 (LeetCode 344): Reverse a Character Array In-Place
+**Problem:** Given a `char[] s`, write a method `reverseChars(char[] s)` that reverses the characters **in place** without creating a second array.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. Because `char[]` is mutable (unlike `String`), we can rearrange elements directly inside the existing array slots.
+2. Place a `left` pointer at index `0` and a `right` pointer at `s.length - 1`.
+3. While `left < right`, swap `s[left]` and `s[right]` using a temporary `char temp` variable, then advance `left++` and `right--` toward the center.
+
+```java
+import java.util.Arrays;
+
+public class ReverseCharArray {
+    public static void reverseChars(char[] s) {
+        int left = 0;
+        int right = s.length - 1;
+
+        while (left < right) {
+            char temp = s[left];
+            s[left] = s[right];
+            s[right] = temp;
+            left++;
+            right--;
+        }
+    }
+
+    public static void main(String[] args) {
+        char[] greeting = {'h', 'e', 'l', 'l', 'o'};
+        System.out.println("Before: " + Arrays.toString(greeting)); // [h, e, l, l, o]
+
+        reverseChars(greeting);
+        System.out.println("After:  " + Arrays.toString(greeting)); // [o, l, l, e, h]
+        System.out.println(greeting);                               // olleh
+
+        char[] java = {'J', 'a', 'v', 'a'};
+        reverseChars(java);
+        System.out.println("Reversed Java: " + Arrays.toString(java)); // [a, v, a, J]
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+```
+
+#### Challenge 5.5: Compare Two Character Arrays Safely (Same Letters Check)
+**Problem:** Given two character arrays `char[] a` and `char[] b` representing word tiles, return `true` if `b` contains the exact same characters in the exact same counts as `a` (in any order) — **without mutating either original array**.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. Guard clause: if `a.length != b.length`, return `false` immediately.
+2. Do **not** call `Arrays.sort(a)` directly — that mutates the caller's array! Make safe duplicates with `Arrays.copyOf(a, a.length)` and `Arrays.copyOf(b, b.length)`.
+3. Sort both copies in ascending order using `Arrays.sort(...)`.
+4. Compare the sorted copies by content using `Arrays.equals(copyA, copyB)` (never `==` or `.equals()`, which only check memory box identity).
+
+```java
+import java.util.Arrays;
+
+public class CompareCharArrays {
+    public static boolean haveSameLetters(char[] a, char[] b) {
+        if (a.length != b.length) {
+            return false;
+        }
+
+        char[] copyA = Arrays.copyOf(a, a.length);
+        char[] copyB = Arrays.copyOf(b, b.length);
+
+        Arrays.sort(copyA);
+        Arrays.sort(copyB);
+
+        return Arrays.equals(copyA, copyB);
+    }
+
+    public static void main(String[] args) {
+        char[] first = {'l', 'i', 's', 't', 'e', 'n'};
+        char[] second = {'s', 'i', 'l', 'e', 'n', 't'};
+        System.out.println("Same letters? " + haveSameLetters(first, second));     // true
+        System.out.println("Original first intact: " + Arrays.toString(first)); // [l, i, s, t, e, n]
+
+        char[] java = {'j', 'a', 'v', 'a'};
+        char[] javb = {'j', 'a', 'v', 'b'};
+        System.out.println("java vs javb? " + haveSameLetters(java, javb));       // false
+
+        char[] shortArr = {'a', 'b'};
+        char[] longArr = {'a', 'b', 'c'};
+        System.out.println("Different lengths? " + haveSameLetters(shortArr, longArr)); // false
+    }
+}
+// Time Complexity: O(n log n) due to Arrays.sort
+// Space Complexity: O(n) due to Arrays.copyOf
 ```
 
 
