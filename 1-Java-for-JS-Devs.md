@@ -1983,6 +1983,87 @@ public class UserAccount {
 }
 ```
 
+#### Class Visibility vs. Method Visibility (The "Front Door & Room Door" Rule)
+
+Think of a **class** as a building's **front door**, and its **methods/fields** as **doors to rooms inside**. An external class trying to call a method must pass through **both** doors:
+
+1. **Top-level classes only allow `public` or package-private (no keyword):** You **cannot** mark a top-level class `private` or `protected` — if a standalone file's class were hidden from everyone, nothing else could ever use it. *(JS analogy: either you `export` it across folders via `public`, or keep it folder-private.)*
+2. **Methods and fields allow all four modifiers:** Even inside a `public` class, you keep internal helpers `private` (class-only) or package-private (folder-only) so external code uses your clean `public` API.
+3. **Class visibility caps method visibility:** Putting `public` on a method inside a **package-private class** does *not* expose it to other packages — callers outside that folder get blocked at the front door!
+4. **Nested folders are STILL separate packages (`billing` ≠ `billing.tax`):** In Java, sub-folders have **zero parent-child access privileges**. Files in `billing/tax/` (`package billing.tax;`) cannot see package-private classes or package-private methods inside `billing/` (`package billing;`) — they are treated as completely external packages, just like `app/`.
+
+```text
+src/
+├── billing/                        ──▶ Package: billing
+│   ├── Invoice.java                    public class (public send(), package-private defaultFee(), private audit())
+│   ├── BillingCache.java               package-private class (public clear())
+│   ├── BillingJob.java                 SAME package ─▶ sees BillingCache + Invoice.defaultFee() + Invoice.send()
+│   └── tax/                        ──▶ Package: billing.tax (NESTED folder = SEPARATE package!)
+│       └── TaxCalculator.java          SEPARATE package ─▶ blocked from BillingCache & Invoice.defaultFee()!
+└── app/                            ──▶ Package: app (sibling folder = SEPARATE package!)
+    └── CheckoutApp.java                SEPARATE package ─▶ only sees public Invoice & public send()
+```
+
+```java
+// --- File 1: billing/Invoice.java ---
+package billing;
+
+public class Invoice {
+    public void send() { System.out.println("Invoice sent"); }          // Open to all packages
+    double defaultFee() { return 2.50; }                                // Same package ('billing') only
+    private void auditInternal() { }                                    // Only Invoice itself can call
+}
+
+// --- File 2: billing/BillingCache.java ---
+package billing;
+
+class BillingCache {                                                    // Package-private class (no 'public')
+    public void clear() { System.out.println("Cache cleared"); }
+}
+
+// --- File 3: billing/BillingJob.java (SAME package: billing) ---
+package billing;
+
+public class BillingJob {
+    public static void main(String[] args) {
+        Invoice inv = new Invoice();
+        inv.send();                             // OK: public class + public method
+        System.out.println(inv.defaultFee());   // OK: same package ('billing')
+        // inv.auditInternal();                 // COMPILE ERROR: method is private
+
+        BillingCache cache = new BillingCache();
+        cache.clear();                          // OK: same package can enter BillingCache and call public clear()
+    }
+}
+
+// --- File 4: billing/tax/TaxCalculator.java (NESTED folder, DIFFERENT package: billing.tax!) ---
+package billing.tax;
+import billing.Invoice;
+// import billing.BillingCache;                 // COMPILE ERROR: nested folder does NOT inherit 'billing' access!
+
+public class TaxCalculator {
+    public static void main(String[] args) {
+        Invoice inv = new Invoice();
+        inv.send();                             // OK: public class + public method
+        // inv.defaultFee();                    // COMPILE ERROR: 'billing.tax' is NOT the 'billing' package!
+    }
+}
+
+// --- File 5: app/CheckoutApp.java (Sibling folder, DIFFERENT package: app) ---
+package app;
+import billing.Invoice;
+// import billing.BillingCache;                 // COMPILE ERROR: BillingCache is package-private (blocked!)
+
+public class CheckoutApp {
+    public static void main(String[] args) {
+        Invoice inv = new Invoice();
+        inv.send();                             // OK: both class and method are public
+        // inv.defaultFee();                    // COMPILE ERROR: package-private method
+        // inv.auditInternal();                 // COMPILE ERROR: method is private
+    }
+}
+```
+
 ### 7.5 `static` Context vs. Instance Context
 
 Remember `public static void main` from Module 1.2? Now you can see *why* `static` matters:
