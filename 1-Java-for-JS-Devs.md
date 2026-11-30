@@ -1559,6 +1559,17 @@ builder.reverse();           // "tpircSavaJnrael" (reverses in-place — LeetCod
 String finalStr = builder.toString();
 ```
 
+**Checking Current Length:**
+Just like `String`, call `.length()` (with parentheses) directly on the `StringBuilder` to get how many characters are currently stored — no need to call `.toString().length()`:
+
+```java
+StringBuilder path = new StringBuilder("src");
+System.out.println(path.length()); // 3
+
+path.append("/Main.java");
+System.out.println(path.length()); // 13
+```
+
 ### 6.6 Modern Text Blocks (Java 15+)
 
 Similar to JavaScript template literals (backticks `` ` ``), Java 15 provides **Text Blocks** using triple double quotes:
@@ -1698,29 +1709,23 @@ Now that you have learned fixed-size arrays (`int[]`, `char[]` in Module 5) and 
 
 ### Value Methods vs. Class Utility Methods (How to Think About Them)
 
-In JavaScript, almost every helper lives directly on the value via dot notation: `arr.sort()`, `str.toUpperCase()`, `parts.join(",")`. In Java, you see **both** `value.method(...)` (like `s.toLowerCase()`) and `ClassName.method(value)` (like `Arrays.sort(arr)` or `Character.isDigit(ch)`).
+In JavaScript, you call almost everything on the value itself (`arr.sort()`, `str.toLowerCase()`), and only occasionally reach for a global utility like `Math.max(a, b)` or `Array.isArray(x)`. In Java, you use that `Helper.method(value)` pattern far more often — especially for arrays and `char` values.
 
-**Why? Because Java treats raw containers/primitives differently from full classes:**
+**Why? In Java, only full objects own methods — raw primitives and arrays don't:**
 
-```text
-What are you holding?
-  │
-  ├──▶ 1. Raw Primitive (char, int)         ──▶ Has ZERO methods!
-  │       e.g., 'a'                             Pass into Character toolbox: Character.toLowerCase('a')
-  │
-  ├──▶ 2. Raw Array (int[], char[], String[]) ─▶ Bare JVM memory box (only has field: arr.length)
-  │       e.g., {3, 1, 2}                       Pass into Arrays toolbox: Arrays.sort(arr), Arrays.equals(a, b)
-  │
-  └──▶ 3. String Object ("Java")             ──▶ Smart object that carries its own methods!
-          ├── Ask THIS string about itself   ──▶ value.method(): s.length(), s.substring(0, 2), s.equals(t)
-          └── Build/join FROM outside data   ──▶ String.method(): String.valueOf(chars), String.join("-", parts)
-```
+| What You Have | Can You Call `.method()` on It? | What to Use Instead | Simple Mental Model |
+| :--- | :--- | :--- | :--- |
+| **Single `char`** (`'a'`) | **No** *(it's a primitive, not an object)* | **`Character.method(ch)`** (`Character.toLowerCase(ch)`) | Like `Math.abs(n)` in JS — pass the raw value into a helper. |
+| **Array** (`int[]`, `char[]`, `String[]`) | **No** *(bare memory slots; only has `arr.length`)* | **`Arrays.method(arr)`** (`Arrays.sort(arr)`, `Arrays.equals(a, b)`) | Arrays have no `.sort()` or `.slice()`. Java puts array tools in `Arrays.*`. |
+| **`String`** (`"Java"`) | **Yes** *(every `String` is a full object)* | **`s.method()`** (`s.length()`, `s.toLowerCase()`, `s.equals(t)`) | Ask the string directly to inspect or transform its own text. |
+| **Raw inputs → new `String`** | **No** *(e.g. `123` or `String[]` can't build strings)* | **`String.method(...)`** (`String.valueOf(123)`, `String.join(", ", parts)`) | Ask the `String` class to convert or glue outside values into a `String`. |
 
-**Three Intuitive Rules of Thumb:**
-1. **Raw Arrays (`int[]`, `char[]`, `String[]`) use `.length` + `Arrays.*`:** A Java array is a bare fixed-size block of slots, not a feature-rich class. Its only built-in metadata is `.length` (no parentheses!). Sorting, copying, filling, formatting, and content comparison live in the external `java.util.Arrays` toolbox (`Arrays.sort(arr)`). *(Watch out: arrays do inherit bare `.toString()` and `.equals()` from Java's base object system, so `arr.toString()` prints hashes like `[I@28d93b30` and `a.equals(b)` checks memory addresses like `==`!)*
-2. **Single `char` values use `Character.*`:** A `char` like `'A'` is a raw primitive, not an object, so `'A'.toLowerCase()` cannot compile. Pass the primitive into the `Character` toolbox (`Character.toLowerCase(ch)`, `Character.isLetterOrDigit(ch)`).
-3. **`String` values use `s.method(...)` for actions on themselves, and `String.method(...)` as a factory:** Because `String` is a full class, ask an existing string `"hello"` directly when operating on *that string* (`s.length()`, `s.charAt(0)`, `s.toLowerCase()`, `s.equals(other)`). Call `String.*` on the class itself when *turning other types into a String* (`String.valueOf(123)`, `String.valueOf(chars)`) or *gluing an array into a String* (`String.join(", ", words)` — since raw `String[]` has no `.join()`).
-   - *(Bonus safety intuition: Calling `s.method()` crashes if `s` is `null`, whereas toolbox helpers like `Arrays.equals(a, b)` and `String.valueOf(x)` tolerate `null` safely. In Module 7 (`7.5`), you'll learn how `static` vs. instance methods make this work.)*
+> **Array Gotcha:** Calling `arr.toString()` or `a.equals(b)` *does* compile, because every Java container inherits bare defaults — but `arr.toString()` prints a hash (`[I@28d93b30`) and `a.equals(b)` compares memory addresses like `==`. Always use `Arrays.toString(arr)` and `Arrays.equals(a, b)`.
+
+**Three Simple Rules of Thumb (When to Use What):**
+1. **Working on an existing `String`? Call it on the string (`s.method()`):** Use `s.length()`, `s.charAt(0)`, `s.substring(...)`, `s.toLowerCase()`, and `s.equals(other)`. *(If `s` might be `null`, watch out: `s.method()` crashes on `null`.)*
+2. **Working on an array or a single `char`? Pass it to `Arrays` or `Character`:** Arrays only give you `arr.length` and `arr[i]` — everything else goes through `Arrays.*`. Single `char`s always go through `Character.*`.
+3. **Turning non-strings into a `String`? Call it on `String` (`String.method(...)`):** Use `String.valueOf(x)` for numbers/`char[]` and `String.join(delim, parts)` for `String[]` *(you'll see why `static` vs. instance methods work this way in Module 7.5)*.
 
 ---
 
