@@ -2454,20 +2454,62 @@ public class Employee {
 
 ### 7.10 Modern Data Carriers: Records (Java 16+)
 
-In JavaScript, creating a data holder is as easy as `{ id: 1, name: "Alex" }`. In traditional Java, writing a simple data class meant writing `private final` fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`. Modern Java introduces **`record`**, generating all of that in one line:
+In JavaScript, creating a plain data holder is as easy as `{ id: "101", name: "Alex" }`. In older Java, creating a clean read-only data class (to carry API payloads or query results) meant writing 40+ lines of boilerplate: `private final` fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`.
+
+A **`record`** removes that boilerplate in one line: Java automatically generates a canonical constructor, `private final` fields, read-only accessor methods, `equals()`, `hashCode()`, and `toString()`.
+
+- **Key details to know:**
+  - **Accessors omit `get`:** Call `user.name()` instead of `user.getName()`.
+  - **Immutable by design:** There are **no setter methods**—once created, a record's fields cannot be reassigned.
+  - **Custom validation & helpers allowed:** You can add validation inside a *compact constructor* (`public UserDto { ... }`) and add convenience methods inside `{ ... }`.
+
+- **Best suited for:** API DTOs (request/response models), configuration snapshots, coordinates (`Point(int x, int y)`), and returning multiple values cleanly from a method.
+- **Not suited for & Alternatives:**
+  - **Mutable state:** Records cannot have mutable fields or setters—use a normal **`class`** (like `BankAccount`) when state changes over time.
+  - **Inheritance:** A record cannot `extend` another class (it can still `implements` an interface).
+  - **Shallow immutability (`7.7` trap):** If a record contains a mutable array or object (like `int[] scores`), the array variable is `final`, but `scores[0]` could still be mutated unless you copy it.
 
 ```java
-public record UserDto(String id, String name, String email) {}
+public record UserDto(String id, String name, String email) {
+    // Optional compact constructor for validation: runs before fields are assigned
+    public UserDto {
+        if (name == null || name.isBlank()) {
+            name = "Anonymous";
+        }
+    }
 
-// Usage:
-// UserDto user = new UserDto("101", "Alex", "alex@mail.com");
-// System.out.println(user.name());  // "Alex" (accessor omits 'get')
-// System.out.println(user);         // UserDto[id=101, name=Alex, email=alex@mail.com]
+    // Optional helper method
+    public String label() {
+        return name + " <" + email + ">";
+    }
+
+    public static void main(String[] args) {
+        UserDto u1 = new UserDto("101", "Alex", "alex@mail.com");
+        UserDto u2 = new UserDto("101", "Alex", "alex@mail.com");
+
+        System.out.println(u1.name());           // Alex (no 'get' prefix)
+        System.out.println(u1.label());          // Alex <alex@mail.com>
+        System.out.println(u1.equals(u2));       // true (auto-generated value equality!)
+        System.out.println(u1);                  // UserDto[id=101, name=Alex, email=alex@mail.com]
+    }
+}
 ```
 
 ### 7.11 Java Enums: Type-Safe Classes with Behavior
 
-In TypeScript, an `enum` is a numeric or string lookup table. In Java, **an `enum` is a specialized Class**—it can have fields, constructors, and methods:
+Without enums, developers often pass raw strings (`"PENDING"`, `"pending"`, `"PENDNG"`) or magic integers (`1`, `2`, `3`). One typo compiles fine and causes subtle runtime bugs.
+
+In TypeScript, an `enum` is just a named number/string lookup table. In Java, **an `enum` is a full specialized `class`** representing a **fixed, compiler-checked set of constants**—and each constant can carry its own fields and methods.
+
+- **How it works:**
+  - Every value listed at the top (`PENDING(...)`, `DELIVERED(...)`) is the *only* instance of that constant that will ever exist—so **`==` is actually safe** for comparing two enum values!
+  - Constructors are **private** (Java prevents callers from doing `new OrderStatus(...)` at runtime).
+  - Useful built-ins come free on every enum: `OrderStatus.values()` (returns an array of all constants) and `status.name()` (returns `"PENDING"`).
+
+- **Best suited for:** Fixed, known-at-compile-time sets of choices (`OrderStatus`, `DayOfWeek`, `UserRole`, `HttpMethod`, grid directions like `UP/DOWN/LEFT/RIGHT`).
+- **Not suited for & Alternatives:**
+  - **Dynamic or user-editable lists** (e.g., product categories stored in a database, country lists that change without a code deploy) → use a database table / `String` / regular `class`.
+  - **Choices carrying *different* data shapes per variant** (e.g., `Circle` needs `radius`, while `Rectangle` needs `width` and `height`) → use a **`sealed` interface** (Section `8.7`).
 
 ```java
 public enum OrderStatus {
@@ -2479,6 +2521,7 @@ public enum OrderStatus {
     private final int code;
     private final String description;
 
+    // Enum constructors are implicitly private (cannot call 'new OrderStatus' externally)
     OrderStatus(int code, String description) {
         this.code = code;
         this.description = description;
@@ -2486,17 +2529,49 @@ public enum OrderStatus {
 
     public int getCode() { return code; }
     public String getDescription() { return description; }
-    public boolean isFinished() { return this == DELIVERED; }
+    public boolean isFinished() { return this == DELIVERED; } // == is safe for enums!
+
+    public static void main(String[] args) {
+        OrderStatus current = OrderStatus.SHIPPED;
+        System.out.println(current + " (" + current.getCode() + "): " + current.getDescription());
+        System.out.println("Done? " + current.isFinished()); // false
+    }
 }
+```
+
+**Expected Output:**
+
+```text
+SHIPPED (300): On the Way
+Done? false
 ```
 
 ### 7.12 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`
 
-On LeetCode, Linked List and Binary Tree problems use self-referential classes (a node holding a reference to the next node):
+Arrays (`int[]`) store items side-by-side in one contiguous block, making random indexing instant (`arr[50]`), but inserting/removing at the front painful (everything must shift). **Linked Lists** (`ListNode`) and **Binary Trees** (`TreeNode`) solve this by wrapping each item in a small **node object** that stores a value plus object references ("links") to neighbor nodes.
+
+*(JavaScript analogy: `{ val: 1, next: { val: 2, next: null } }`—except strongly typed as a Java class.)*
+
+```text
+Singly-Linked List (ListNode):
+  head ──▶ [ 1 | next ] ──▶ [ 2 | next ] ──▶ [ 3 | null ]   (null = end of list)
+
+Binary Tree (TreeNode):
+              [ 10 ]
+             /      \
+         [ 5 ]      [ 15 ]     (left = 5, right = 15; child null = leaf end)
+```
+
+- **How they work:**
+  - **`ListNode`** holds `val` plus `next` (pointing to the next `ListNode`, or `null` at the tail).
+  - **`TreeNode`** holds `val` plus `left` and `right` child references (`null` means no child on that side).
+  - Each class uses **overloaded constructors** (`4.2`) so you can create an empty node, a leaf/tail node (`new ListNode(3)`), or link nodes inline (`new ListNode(1, node2)`).
+- **Best suited for:** Interview problems (`Reverse Linked List`, `Merge Two Lists`, `Tree Traversals`), frequent $O(1)$ front/middle insertions once you have a node pointer, and hierarchical data (folders, org charts, search trees).
+- **Not suited for & Alternatives:** Do **not** use a linked list when you need fast random access by index (`list[500]` requires walking 500 hops in $O(n)$ time!)—use a standard **array (`int[]`)** or **`ArrayList`** (Module `10.2`).
 
 ```java
 // 1. Singly-Linked List Node
-public class ListNode {
+class ListNode {
     public int val;
     public ListNode next;
 
@@ -2506,7 +2581,7 @@ public class ListNode {
 }
 
 // 2. Binary Tree Node
-public class TreeNode {
+class TreeNode {
     public int val;
     public TreeNode left;
     public TreeNode right;
@@ -2519,6 +2594,25 @@ public class TreeNode {
         this.right = right;
     }
 }
+
+public class NodeDemo {
+    public static void main(String[] args) {
+        // Build list: 1 -> 2 -> 3 -> null
+        ListNode head = new ListNode(1, new ListNode(2, new ListNode(3)));
+        System.out.println("List values: " + head.val + " -> " + head.next.val + " -> " + head.next.next.val);
+
+        // Build tree: 10 with children 5 and 15
+        TreeNode root = new TreeNode(10, new TreeNode(5), new TreeNode(15));
+        System.out.println("Tree root=" + root.val + ", left=" + root.left.val + ", right=" + root.right.val);
+    }
+}
+```
+
+**Expected Output:**
+
+```text
+List values: 1 -> 2 -> 3
+Tree root=10, left=5, right=15
 ```
 
 ---
@@ -2620,10 +2714,19 @@ In this module, we'll look at how Java connects classes together through **Inher
 
 ### 8.1 Inheritance (`extends`, `super`, `@Override`)
 
-Inheritance lets a child class (subclass) reuse fields and methods from a parent class (superclass) and customize what's different. Java supports **single inheritance** for classes—meaning a class can `extend` only *one* parent class.
+Suppose both `Employee` and `Manager` have `name`, `baseSalary`, and `calculateCompensation()`. Copy-pasting those fields into multiple classes invites bugs whenever shared logic changes. **Inheritance (`extends`)** lets a child class (**subclass**) reuse fields and methods from a parent class (**superclass**) and customize only what differs.
+
+- **How it works:**
+  - **Single inheritance only:** Java lets a class `extend` at most **one** parent class (`class Manager extends Employee`). To gain multiple behaviors, implement multiple **interfaces** (`8.3`).
+  - **`super(...)`:** Calls the parent constructor to initialize inherited fields—**must be the first line** inside the child constructor. `super.method()` calls the parent's version when extending rather than replacing it.
+  - **`@Override`:** Tells the compiler to verify you matched the parent method's exact name and parameters (preventing silent typo bugs).
+  - **Visibility reminder (`7.4`):** Subclasses can access parent `public` and `protected` members directly, **not** `private` fields.
+
+- **Best suited for:** Clear, shallow **"IS-A"** hierarchies (`Manager` *is an* `Employee`, `SavingsAccount` *is a* `BankAccount`).
+- **Not suited for & Alternatives:** Do **not** use `extends` merely to borrow utility methods (`Car extends Engine` is wrong—a Car *has* an Engine!), and avoid deep 4+ level inheritance chains that become brittle. **Alternatives:** **Composition** (`8.4`) or **Interfaces** (`8.3`).
 
 ```java
-public class Employee {
+class Employee {
     protected String name;
     protected double baseSalary;
 
@@ -2637,80 +2740,144 @@ public class Employee {
     }
 }
 
-public class Manager extends Employee {
+class Manager extends Employee {
     private double bonus;
 
     public Manager(String name, double baseSalary, double bonus) {
-        super(name, baseSalary); // Calls parent constructor (MUST be first line)
+        super(name, baseSalary); // Calls parent constructor (MUST be line 1)
         this.bonus = bonus;
     }
 
-    @Override // Compiler verifies this method actually overrides a parent method
+    @Override // Compiler verifies this actually overrides a parent method
     public double calculateCompensation() {
         return super.calculateCompensation() + this.bonus;
+    }
+}
+
+public class InheritanceDemo {
+    public static void main(String[] args) {
+        Employee dev = new Employee("Alice", 70000);
+        Manager mgr = new Manager("Bob", 90000, 20000);
+
+        System.out.println("Dev pay: " + dev.calculateCompensation()); // 70000.0
+        System.out.println("Mgr pay: " + mgr.calculateCompensation()); // 110000.0
     }
 }
 ```
 
 ### 8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`
 
-Polymorphism allows a superclass reference to point to any subclass object at runtime:
+Imagine a `Payroll` method that needs to pay an `Employee[]` team containing regular employees, managers, and interns. Without polymorphism, you'd need separate loops or ugly `if/else` chains checking each type.
+
+**Polymorphism** ("many forms") lets a parent reference variable (`Employee e`) hold *any* subclass object (`new Manager(...)`). When you call an overridden method, Java uses **Dynamic Method Dispatch**—looking at the actual object on the **Heap** at runtime and running the child's version automatically.
+
+- **Two rules beginners should remember:**
+  1. **Variable type (`Employee`) limits what you can call at compile time:** The compiler only lets you call methods defined on `Employee` (not `Manager`-only methods).
+  2. **Heap object type (`Manager`) decides which implementation runs at runtime.**
+  3. **Pattern Matching `instanceof` (Java 16+):** If you truly need a child-specific method, `if (e instanceof Manager m)` safely checks the runtime type and binds typed variable `m` in one line—no risky manual `(Manager) e` cast needed!
+
+- **Best suited for:** Writing one unified loop or service method (`processPayments(PaymentMethod[] list)`) that works cleanly across future subclasses without editing existing callers.
+- **Not suited for & Alternatives:** Avoid scattering long `if (x instanceof A) ... else if (x instanceof B)` chains across your codebase. Usually that behavior belongs inside an `@Override` method on the parent/interface—or, for a fixed set of data variants, use a **`sealed` interface + pattern `switch`** (`8.7`).
 
 ```java
-Employee emp1 = new Employee("Alice", 70000);
-Employee emp2 = new Manager("Bob", 90000, 20000); // Upcasting to Employee
+public class PolymorphismDemo {
+    public static void main(String[] args) {
+        Employee[] team = {
+            new Employee("Alice", 70000),
+            new Manager("Bob", 90000, 20000) // Upcast automatically to Employee
+        };
 
-// The JVM picks the method at RUNTIME based on the actual Heap object (Dynamic Dispatch):
-System.out.println(emp1.calculateCompensation()); // 70000.0 (Employee)
-System.out.println(emp2.calculateCompensation()); // 110000.0 (Manager!)
+        for (Employee member : team) {
+            // JVM picks Employee vs. Manager version at runtime!
+            System.out.println(member.name + " total: " + member.calculateCompensation());
+
+            if (member instanceof Manager m) {
+                System.out.println(" -> Confirmed Manager: " + m.name);
+            }
+        }
+    }
+}
 ```
 
-**Pattern Matching for `instanceof` (Java 16+):**
+**Expected Output:**
 
-```java
-if (emp2 instanceof Manager m) {
-    // 'm' is automatically cast to Manager and in scope here!
-    System.out.println("Manager compensation: " + m.calculateCompensation());
-}
+```text
+Alice total: 70000.0
+Bob total: 110000.0
+ -> Confirmed Manager: Bob
 ```
 
 ### 8.3 Abstract Classes vs. Interfaces
 
-- **Abstract Class (`abstract`):** An incomplete class that cannot be instantiated directly. Represents an **"IS-A"** relationship with shared state and default implementations.
-- **Interface (`interface`):** A contract defining what an object **"CAN-DO"**. A class can implement **multiple** interfaces.
+When designing shared contracts across classes, beginners often wonder whether to create an **`abstract class`** or an **`interface`**.
+
+- **Abstract Class (`abstract`):** A partial parent blueprint that **cannot be instantiated directly** (`new Shape()` fails). Use it for an **"IS-A"** family that shares **common fields or constructor setup** alongside incomplete (`abstract`) methods subclasses must implement.
+- **Interface (`interface`):** A capability contract defining what a class **"CAN-DO"** (like `Drivable` or `Flyable`). A class can **`implements` multiple interfaces**, even if those classes are completely unrelated (`Bird`, `Airplane`, `Drone`).
 
 | Feature | Abstract Class | Interface |
 |---|---|---|
 | **Multiple Inheritance** | No (Single `extends` only) | **Yes** (Can `implements` multiple) |
 | **State / Fields** | Can have instance variables (`private int x;`) | Only `public static final` constants |
 | **Constructors** | Yes (called via `super()`) | No constructors |
-| **Default Methods** | Standard instance methods | `default` keyword (Java 8+) |
+| **Default / Concrete Methods** | Standard instance methods | `default` methods (Java 8+) |
+
+- **Best rule of thumb:** **Start with an `interface`** (`~90%` of cases in modern Java & Spring Boot) whenever you just need a swappable contract (`PaymentGateway`, `CacheStore`). Switch to an **`abstract class`** only when multiple tightly coupled subclasses genuinely share mutable instance state and constructor initialization.
 
 ```java
-public interface Drivable {
+interface Drivable {
     void drive(); // Implicitly public abstract
 }
 
-public interface Flyable {
+interface Flyable {
     void fly();
 
-    default void hover() {
+    default void hover() { // Optional shared default behavior
         System.out.println("Hovering in mid-air");
     }
 }
 
-public class FlyingCar implements Drivable, Flyable {
-    @Override
-    public void drive() { System.out.println("Driving on road"); }
+abstract class Vehicle {
+    protected String brand; // Abstract classes CAN hold instance fields & constructors
 
-    @Override
-    public void fly() { System.out.println("Flying in sky"); }
+    public Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    public abstract void fuelType(); // Subclass MUST implement
+}
+
+public class FlyingCar extends Vehicle implements Drivable, Flyable {
+    public FlyingCar(String brand) { super(brand); }
+
+    @Override public void fuelType() { System.out.println(brand + " uses Electric"); }
+    @Override public void drive() { System.out.println("Driving on road"); }
+    @Override public void fly() { System.out.println("Flying in sky"); }
+
+    public static void main(String[] args) {
+        FlyingCar fc = new FlyingCar("AeroX");
+        fc.fuelType(); // AeroX uses Electric
+        fc.drive();    // Driving on road
+        fc.hover();    // Hovering in mid-air
+    }
 }
 ```
 
 ### 8.4 Composition over Inheritance
 
-Instead of locking a class to a single parent with `extends`, **Composition** ("Has-A") gives a class an interface field so you can swap implementations at runtime:
+Inheritance (`extends`) looks tempting for code reuse, but causes tight coupling:
+1. You can only extend **one** class (so you cannot `extends EmailLogger, SmsRetrier`).
+2. Changing a parent method can silently break child classes (**Fragile Base Class problem**).
+3. You cannot swap behavior at runtime once an object is constructed.
+
+**Composition ("HAS-A")** solves this by storing an interface dependency *inside* your class as a field and delegating work to it—just like passing a callback or dependency object in JavaScript/TypeScript.
+
+```text
+Inheritance ("IS-A", rigid):   NotificationService ──extends──▶ EmailSender (locked at compile time!)
+Composition ("HAS-A", flexible): NotificationService ──has-a──▶ [ MessageSender ] ◀── EmailSender / SmsSender
+```
+
+- **Best suited for:** Services, strategies, swapping real API clients for test fakes (`Part 2` / Spring Boot), and combining multiple capabilities (`OrderService` *has* `PaymentClient`, `Mailer`, `Validator`).
+- **Not suited for / When Inheritance fits:** If you have a true **"IS-A"** specialization with shared state (like `Manager extends Employee`) or just 1 tiny shared method, adding wrapper boilerplate everywhere is unnecessary—simple inheritance is fine there.
 
 ```java
 interface MessageSender {
@@ -2722,7 +2889,12 @@ class EmailSender implements MessageSender {
     public void send(String message) { System.out.println("Email: " + message); }
 }
 
-class NotificationService {
+class SmsSender implements MessageSender {
+    @Override
+    public void send(String message) { System.out.println("SMS: " + message); }
+}
+
+public class NotificationService {
     private final MessageSender sender; // "Has-A" composition
 
     public NotificationService(MessageSender sender) {
@@ -2732,39 +2904,50 @@ class NotificationService {
     public void notifyUser(String msg) {
         sender.send(msg);
     }
+
+    public static void main(String[] args) {
+        NotificationService emailAlerts = new NotificationService(new EmailSender());
+        emailAlerts.notifyUser("Order shipped"); // Email: Order shipped
+
+        NotificationService smsAlerts = new NotificationService(new SmsSender());
+        smsAlerts.notifyUser("OTP: 9142");       // SMS: OTP: 9142
+    }
 }
 ```
 
 > [!TIP]
 > **Favor Composition Over Inheritance:**
-> Inheritance creates tight coupling ("Fragile Base Class problem"). Composition injects dependencies via interfaces, making code modular, swappable, and easy to test.
+> Composition injects dependencies via interfaces, making code modular, swappable at runtime, and effortless to mock in unit tests.
 
 ### 8.5 Nested, Inner & Anonymous Classes
 
-Java allows defining a class inside another class:
+Sometimes a small helper class only exists to serve *one* outer class (like `Node` inside a linked list, or a one-time callback). Creating a separate `.java` file for every tiny helper adds noise, so Java lets you nest classes directly inside another class:
 
-1. **Static Nested Class:** Independent helper that doesn't need an outer instance (great for Builders).
-2. **Inner Class (Non-static):** Tied to an outer instance and can read its `private` fields.
-3. **Anonymous Class:** Creates a one-off implementation of an interface inline without naming a new class.
+1. **Static Nested Class (`public static class Spec`):** Lives inside `Car` only for **grouping/namespacing**. It does **not** need a `new Car()` instance and cannot touch `Car`'s instance fields. **Default choice** for helper/builder classes (`User.Builder`).
+2. **Non-static Inner Class (`public class Engine`):** Holds a hidden link to a specific `Car` instance (`myCar.new Engine()`), so it *can* read `Car`'s `private` fields. **Not suited for** general helpers (the hidden back-reference can accidentally keep the outer object in memory!). *(Deep dive in Part 4.)*
+3. **Anonymous Class (`new Drivable() { ... }`):** Creates a nameless one-off implementation inline without writing a named class.
+   - **Modern Alternative:** When an interface has **only ONE abstract method** (like `Drivable`), Java 8+ **Lambdas** (`() -> ...`, covered in Module `12.1`) replace anonymous classes cleanly in 1 line. Use anonymous classes only when overriding **2+ methods** or extending an abstract class.
 
 ```java
 public class Car {
     private String model = "Sedan";
 
-    public static class Spec { // 1. Static Nested Class
+    public static class Spec { // 1. Static Nested Class (independent of Car instance)
         public static int wheels = 4;
     }
 
-    public class Engine { // 2. Non-static Inner Class
+    public class Engine { // 2. Non-static Inner Class (tied to a Car object)
         public void start() {
             System.out.println("Starting engine for " + model);
         }
     }
 
     public static void main(String[] args) {
+        System.out.println("Wheels: " + Car.Spec.wheels); // No Car instance needed
+
         Car myCar = new Car();
         Car.Engine engine = myCar.new Engine();
-        engine.start();
+        engine.start(); // Starting engine for Sedan
 
         // 3. Anonymous Class implementing an interface on the fly:
         Drivable custom = new Drivable() {
@@ -2773,48 +2956,76 @@ public class Car {
                 System.out.println("Driving custom anonymous vehicle");
             }
         };
-        custom.drive();
+        custom.drive(); // Driving custom anonymous vehicle
     }
 }
 ```
 
 ### 8.6 Annotations: Compiler & Runtime Metadata
 
-Annotations (prefixed with `@`) attach metadata to classes, methods, or fields:
-- `@Override`: Compiler check ensuring a method actually overrides a parent method.
-- `@Deprecated`: Warns developers that a method is obsolete.
-- `@SuppressWarnings("unchecked")`: Suppresses specific compiler warnings.
-- Framework annotations (like Spring Boot's `@RestController` in Module 14 or JUnit's `@Test` in Part 2) are kept in bytecode and inspected at runtime.
+Regular comments (`// TODO`) are stripped out when Java compiles your file. **Annotations** (prefixed with `@`) attach **structured metadata** to classes, methods, or fields that the **compiler** or a **framework** can actually read and act upon.
+
+- **Important rule:** An annotation **does nothing by itself**—either `javac` checks it at compile time, or a library (like JUnit / Spring Boot) reads it at runtime via reflection.
+- **Built-in Compiler Annotations you use every day:**
+  - **`@Override`:** Compiler safety check guaranteeing a method matches a parent/interface method (`toStirng()` fails at compile time instead of compiling silently!).
+  - **`@Deprecated`:** Marks outdated methods so callers get IDE strikethrough & compiler warnings suggesting migration.
+  - **`@SuppressWarnings("unchecked")`:** Silences a known compiler warning on a specific line (keep scope small—avoid placing it on whole classes).
+- **Framework Runtime Annotations:** `@Test` (JUnit, Part 2) tells the test runner *"run this method"*; `@RestController` / `@Autowired` (Spring Boot, Module `14.4`) wires HTTP routes and dependencies automatically without XML config files.
+- **Not suited for:** Hiding complex business logic inside magic custom annotations when plain Java methods or composition are easier to trace and debug.
+
+```java
+class PriceTool {
+    @Deprecated
+    public double oldTotal(double price) {
+        return price * 1.1; // Outdated tax rate
+    }
+
+    public double newTotal(double price) {
+        return price * 1.18;
+    }
+
+    @Override
+    public String toString() { // Compiler verifies exact Object.toString() signature
+        return "PriceTool";
+    }
+}
+```
 
 ### 8.7 Sealed Classes, Interfaces & Pattern Matching `switch` (Java 17–21)
 
-In TypeScript, you represent a finite set of types with discriminated unions: `type Shape = Circle | Rectangle;`.
-In Java 17+, you use **`sealed`** and **`permits`**, and in Java 21+, **Pattern Matching `switch`** lets you switch directly on the object's type (with `null` handling too!):
+Normally, a Java `interface` is completely open: anyone anywhere can add a new implementation tomorrow, so a `switch` or `if/else` chain always forces you to write a `default:` fallback. Conversely, marking a class `final` allows **zero** subclasses.
+
+**`sealed` + `permits`** gives you the exact middle ground (**closed hierarchy**): *"ONLY these specific types may implement `Shape`—nobody else!"* *(Direct Java equivalent of TypeScript discriminated unions: `type Shape = Circle | Rectangle;`.)*
+
+- **How it works:**
+  - Every permitted subtype must declare whether it is **`final`** (no further subclasses), **`sealed`** (further controlled subclasses), or **`non-sealed`** (reopens hierarchy). Note: **`record`s are implicitly `final`**, so pairing `sealed interface` + `record` is super concise!
+  - **Pattern Matching `switch` (Java 21+):** Because `javac` knows *every* permitted subtype, `switch (shape)` is **exhaustive without needing `default:`** (and handles `case null` safely too!). If you later add `Triangle` to `permits`, the compiler flags every `switch` you forgot to update.
+
+- **Best suited for:** Modeling a fixed set of outcomes or domain variants where **each variant carries different fields** (e.g., `PaymentResult = Approved(txId) | Declined(reason)`, `Shape = Circle(radius) | Rectangle(w, h)`).
+- **Not suited for & Alternatives:**
+  - **Open plugin systems** where external code should freely add implementations → use a regular non-sealed **`interface`** (`8.3`).
+  - **Simple fixed constants with identical data** → use a much simpler **`enum`** (`7.11`).
 
 ```java
-public sealed interface Shape permits Circle, Rectangle {}
+sealed interface Shape permits Circle, Rectangle {}
 
-public final class Circle implements Shape {
-    private final double radius;
-    public Circle(double radius) { this.radius = radius; }
-    public double radius() { return radius; }
-}
+record Circle(double radius) implements Shape {}                  // Records are implicitly final!
+record Rectangle(double width, double height) implements Shape {}
 
-public final class Rectangle implements Shape {
-    private final double width, height;
-    public Rectangle(double width, double height) { this.width = width; this.height = height; }
-    public double width() { return width; }
-    public double height() { return height; }
-}
-
-// Exhaustive Pattern Matching Switch (no 'default' needed for sealed types!)
 public class ShapeCalculator {
     public static double calculateArea(Shape shape) {
+        // Exhaustive switch: compiler proves every Shape case is covered!
         return switch (shape) {
             case Circle c    -> 3.14159 * c.radius() * c.radius();
             case Rectangle r -> r.width() * r.height();
             case null        -> 0.0;
         };
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Circle area: " + calculateArea(new Circle(2.0)));         // 12.56636
+        System.out.println("Rect area:   " + calculateArea(new Rectangle(4.0, 5.0))); // 20.0
+        System.out.println("Null area:   " + calculateArea(null));                    // 0.0
     }
 }
 ```
@@ -2883,59 +3094,89 @@ class CheckoutService {
 
 ## Module 9: Generics & Wrapper Classes (Type-Safe Reusability)
 
-Now that you understand classes, objects, and inheritance, we can tackle two tightly connected Java features: **Wrapper Classes** and **Generics**. Together, they let you write reusable containers (like `Box<T>`) that work for any type while keeping Java's compile-time type safety.
+Now that you understand classes, objects, and inheritance, we can tackle two tightly connected Java features: **Wrapper Classes** and **Generics**. Together, they let you write reusable containers (like `Box<T>` or `List<T>`) that work for any type while catching type mismatches at **compile time**.
 
 ### 9.1 Wrapper Classes & Autoboxing
 
-Each of the 8 primitives has a matching "wrapper" object class in `java.lang`:
+Each of the 8 primitives has a matching **Wrapper Class** in `java.lang` (automatically imported):
 `int` $\leftrightarrow$ `Integer`, `double` $\leftrightarrow$ `Double`, `boolean` $\leftrightarrow$ `Boolean`, `char` $\leftrightarrow$ `Character`, `long` $\leftrightarrow$ `Long`, `byte` $\leftrightarrow$ `Byte`, `short` $\leftrightarrow$ `Short`, `float` $\leftrightarrow$ `Float`.
 
-**Why do wrappers exist?** Java's Generics (and Collections in Module 10) can only work with *objects*, not raw primitives. Java converts between primitives and wrappers automatically:
+- **Why do wrappers exist (The Need)?**
+  1. **Generics & Collections only hold objects:** Java's generics (`Box<int>` ❌) and collections (`ArrayList<int>` ❌ in Module 10) cannot store raw primitives—they require objects like `Integer`.
+  2. **Representing "missing / `null`" values:** A primitive `int` defaults to `0` and can never be `null`; an `Integer` can be `null` (useful for optional API fields or database columns).
+  3. **Utility helpers live on wrapper classes:** Methods like `Integer.parseInt("42")` or `Character.isDigit('7')` live on wrapper classes because raw primitives have no methods.
+
+- **How Autoboxing & Unboxing work:** Java automatically wraps a primitive into its object twin (**autoboxing**) and pulls the primitive back out (**unboxing**) when needed.
+
+- **Best suited for vs. Not suited for & Alternatives:**
+  - Use **primitives** (`int`, `double`, `boolean`) for math, loops, counters, and fixed arrays (`int[]`)—they use far less memory and **cannot** trigger a `NullPointerException`.
+  - Use **wrappers** (`Integer`, `Double`) inside Generics (`Box<Integer>`, `List<Integer>`) or when `null` genuinely means "absent" *(and see `Optional<T>` in Module `12.4` as a safer alternative to `null`!)*.
+  - **Null trap:** Unboxing a `null` wrapper (`Integer n = null; int x = n;`) compiles cleanly and **crashes at runtime** with `NullPointerException`!
 
 ```java
-Integer boxed = 42;    // Autoboxing: Java wraps 42 into an Integer object
-int primitive = boxed; // Unboxing: Java extracts 42 back out
+public class WrapperDemo {
+    public static void main(String[] args) {
+        Integer boxed = 42;    // Autoboxing: Java converts 42 -> Integer.valueOf(42)
+        int primitive = boxed; // Unboxing: Java calls boxed.intValue() -> 42
+        int parsed = Integer.parseInt("100");
+        System.out.println("primitive=" + primitive + ", parsed=" + parsed);
+
+        // The Integer Cache Trap (-128 to 127)
+        Integer a = 100, b = 100;
+        Integer x = 200, y = 200;
+        System.out.println("100 == 100: " + (a == b));      // true (cached!)
+        System.out.println("200 == 200: " + (x == y));      // false (different Heap objects!)
+        System.out.println("200.equals: " + x.equals(y));   // true (ALWAYS use .equals!)
+    }
+}
 ```
 
 > [!WARNING]
-> **⚠️ The Integer Cache Bug (-128 to 127):**
-> Java caches `Integer` objects for `-128` to `127`. **Always use `.equals()` to compare wrapper objects, never `==`.**
-
-```java
-Integer a = 100, b = 100;
-System.out.println(a == b);      // TRUE (same cached object!)
-Integer x = 200, y = 200;
-System.out.println(x == y);      // FALSE (distinct objects!)
-System.out.println(x.equals(y)); // TRUE (compares values!)
-```
+> **⚠️ Always Compare Wrapper Objects with `.equals()`, Never `==`:**
+> Java caches `Integer` objects only from **`-128` to `127`**, so `100 == 100` accidentally passes while `200 == 200` returns `false`!
 
 ### 9.2 Why Generics?
 
-Before Generics (pre-Java 5), reusable containers held raw `Object` references, forcing manual casts that could crash at runtime:
+Suppose you want a reusable `Box` that holds a value. Without Generics, you only have two flawed choices:
+1. **Alternative 1 — Duplicate classes (`StringBox`, `IntegerBox`, `UserBox`):** Massive copy-paste boilerplate for every single type.
+2. **Alternative 2 — Use `Object` everywhere (`ObjectBox`):** Accepts everything, **but loses type safety**—if someone accidentally puts `"Hello"` into a box expecting an `Integer`, it compiles fine and **crashes at runtime** with `ClassCastException`!
+
+**Generics (`<T>`)** give you both reusability *and* compile-time safety (just like `<T>` in TypeScript): you write `Box<T>` **once**, and the compiler guarantees a `Box<Integer>` can never hold a `String`.
 
 ```java
-// Pre-Generics (DANGEROUS):
-ObjectBox oldBox = new ObjectBox();
-oldBox.set("Hello");
-// Integer num = (Integer) oldBox.get(); // Crashes at RUNTIME: ClassCastException!
+class ObjectBox {
+    private Object item;
+    public void set(Object item) { this.item = item; }
+    public Object get() { return item; }
+}
+
+// Pre-Generics problem:
+// ObjectBox oldBox = new ObjectBox();
+// oldBox.set("Hello");
+// Integer num = (Integer) oldBox.get(); // Compiles, then CRASHES at runtime!
 ```
 
-With **Generics**, you parameterize a class with a placeholder type like `<T>`, so the compiler catches mismatches immediately.
-
 ### 9.3 Generic Classes & Generic Methods
+
+You can place generic type parameters at two levels:
+- **Generic Class (`class Box<T>`):** The placeholder `T` is fixed when you create an instance (`new Box<String>()` — the empty `<>` "diamond" lets Java infer `String` automatically on the right side).
+- **Generic Method (`public static <E> void printArray(E[] array)`):** The `<E>` goes *before the return type* so a single helper method works on `String[]`, `Integer[]`, or `Double[]` without needing a generic class!
+
+- **Not suited for:** You **cannot** pass raw primitives (`Box<int>` ❌) — always use Wrapper classes (`Box<Integer>` ✅).
 
 > [!NOTE]
 > **Standard Generic Type Parameter Conventions:**
 > - `T`: General Type | `E`: Element | `K`, `V`: Key & Value | `N`: Number | `R`: Return type
 
 ```java
-public class Box<T> {
+class Box<T> {
     private T item;
     public void set(T item) { this.item = item; }
     public T get() { return this.item; }
 }
 
-public class ArrayPrinter {
+public class GenericDemo {
+    // Generic Method: <E> is inferred automatically from whatever array you pass!
     public static <E> void printArray(E[] array) {
         for (E element : array) {
             System.out.print(element + " ");
@@ -2946,43 +3187,70 @@ public class ArrayPrinter {
     public static void main(String[] args) {
         Box<String> textBox = new Box<>();
         textBox.set("Hello");
-        // textBox.set(123); // COMPILE ERROR!
+        // textBox.set(123); // COMPILE ERROR: caught immediately before running!
+        System.out.println("Box value: " + textBox.get()); // Box value: Hello
 
         Integer[] nums = {1, 2, 3};
-        printArray(nums);
+        String[] words = {"Java", "Generics"};
+        printArray(nums);  // 1 2 3
+        printArray(words); // Java Generics
     }
 }
 ```
 
 ### 9.4 Bounded Generics & Wildcards (`? extends` / `? super`)
 
-- **Upper Bound (`<T extends Number>`):** Restricts `T` to `Number` or its subclasses (`Integer`, `Double`, etc.).
-- **Wildcards (`?`):**
-  - `? extends T` (Producer): Safely **read** values as `T`.
-  - `? super T` (Consumer): Safely **write** `T` values in.
+Unbounded `<T>` assumes `T` could be *anything* (`Object`), so inside a generic method you cannot call numeric methods like `.doubleValue()`. And surprisingly for beginners, even though `Integer` extends `Number`, **`Box<Integer>` is NOT a child of `Box<Number>`** (why? If it were, someone could sneak `3.14` into your `Box<Integer>`!).
+
+Java solves both needs cleanly:
+- **Upper Bound (`<T extends Number>`):** Locks `T` to `Number` or its subclasses (`Integer`, `Double`, `Long`) so you can safely call `Number` methods on `T`—while blocking unrelated types like `String`.
+- **Wildcards (`?`):** Let a method parameter flexibly accept `Box` instances of related types:
+  - **`Box<? extends Number>` (Producer / Read-Only):** Accepts `Box<Integer>`, `Box<Double>`, etc. You can safely **read** a `Number` out, **not** write values in.
+  - **`Box<? super Integer>` (Consumer / Write-Only):** Accepts `Box<Integer>`, `Box<Number>`, or `Box<Object>`. You can safely **write** an `Integer` into it (reading returns only `Object`).
 
 > [!NOTE]
-> **PECS Mnemonic:** **P**roducer **E**xtends, **C**onsumer **S**uper.
+> **PECS Mnemonic:** **P**roducer **E**xtends (read out), **C**onsumer **S**uper (write in). Keep simple `<T>` unless writing reusable library helpers that need flexible input types!
 
 ```java
 public class GenericBoundsDemo {
+    // Upper Bound: T must be Number or subclass (Integer, Double, etc.)
     public static <T extends Number> double doubleValue(T num) {
         return num.doubleValue() * 2;
     }
 
+    // Producer Extends: safe to READ as Number
     public static double readNumber(Box<? extends Number> box) {
-        return box.get().doubleValue(); // Safe to READ as Number
+        return box.get().doubleValue();
     }
 
+    // Consumer Super: safe to WRITE an Integer into Box<Integer>, Box<Number>, or Box<Object>
     public static void writeInteger(Box<? super Integer> box, Integer value) {
-        box.set(value); // Safe to WRITE an Integer
+        box.set(value);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Double 5: " + doubleValue(5)); // 10.0
+
+        Box<Integer> intBox = new Box<>();
+        intBox.set(25);
+        System.out.println("Read ? extends: " + readNumber(intBox)); // 25.0
+
+        Box<Number> numBox = new Box<>();
+        writeInteger(numBox, 99);
+        System.out.println("Wrote ? super:  " + numBox.get()); // 99
     }
 }
 ```
 
 ### 9.5 Type Erasure
 
-For backward compatibility, Java uses **Type Erasure**: at compile time, `javac` checks all generic types and then erases `<T>` to `Object` (or its upper bound). At runtime, `Box<String>` and `Box<Integer>` are both just `Box`. That's why you cannot write `new T()` directly.
+Unlike C++ templates (which generate separate compiled code per type), Java introduced Generics in Java 5 while keeping compiled bytecode backward-compatible with older JVMs.
+
+- **How it works:** At compile time, `javac` checks every `<T>` type mismatch and inserts invisible casts for you—then **erases** `<T>` down to `Object` (or its upper bound like `Number`) in `.class` bytecode. At runtime, `Box<String>` and `Box<Integer>` look identical (`Box`) to the JVM!
+- **Three Practical Limitations & Alternatives:**
+  1. **No primitives (`Box<int>` ❌):** Type erasure turns `T` into `Object`, which cannot hold raw `int` → use wrapper **`Box<Integer>`** ✅.
+  2. **Cannot create `new T()` ❌:** At runtime `T` is erased, so Java doesn't know which constructor to run → pass an already-built `T` into the constructor/method (or pass a factory lambda / `Supplier<T>` in Module `12.2`).
+  3. **Cannot check `if (obj instanceof Box<String>)` ❌:** Runtime doesn't remember `<String>` → check **`if (obj instanceof Box<?>)`** ✅.
 
 ---
 
