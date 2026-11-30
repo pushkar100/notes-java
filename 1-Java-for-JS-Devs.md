@@ -7,85 +7,86 @@
 ## Table of Contents
 
 ### Part 1: Core Master Curriculum (Modules 1–14)
-- [**Module 1: Foundations & The Mental Model**](#module-1-foundations-the-mental-model)
+- [**Module 1: Foundations & Your First Java Program**](#module-1-foundations-your-first-java-program)
   - [1.1 How Java Executes: The JVM, Bytecode & The JIT Compiler](#11-how-java-executes-the-jvm-bytecode-the-jit-compiler)
   - [1.2 Anatomy of a Java Program](#12-anatomy-of-a-java-program)
   - [1.3 Strict Rules: File Naming & Semicolons](#13-strict-rules-file-naming-semicolons)
   - [1.4 Console Output & Comments](#14-console-output-comments)
-  - [1.5 Console Input with `java.util.Scanner`](#15-console-input-with-javautilscanner)
-- [**Module 2: Variables, Types & The Memory Model**](#module-2-variables-types-the-memory-model)
+- [**Module 2: Variables, Primitive Types & Operators**](#module-2-variables-primitive-types-operators)
   - [2.1 Static Typing vs. Dynamic Typing](#21-static-typing-vs-dynamic-typing)
   - [2.2 The 8 Primitive Types](#22-the-8-primitive-types)
   - [2.3 Type Inference with `var` (Java 10+)](#23-type-inference-with-var-java-10)
   - [2.4 Type Casting: Widening vs. Narrowing](#24-type-casting-widening-vs-narrowing)
-  - [2.5 Variable Initialization Rules: Local vs. Instance Variables](#25-variable-initialization-rules-local-vs-instance-variables)
+  - [2.5 Local Variable Initialization Rules](#25-local-variable-initialization-rules)
   - [2.6 Operators Breakdown](#26-operators-breakdown)
-  - [2.7 Stack vs. Heap Memory: The Core Mental Model](#27-stack-vs-heap-memory-the-core-mental-model)
-  - [2.8 Garbage Collection & GC Roots (How Memory Is Freed)](#28-garbage-collection-gc-roots-how-memory-is-freed)
-  - [2.9 Wrapper Classes & Autoboxing](#29-wrapper-classes-autoboxing)
-  - [2.10 Pass-by-Value Mechanics (The Reference Pointer)](#210-pass-by-value-mechanics-the-reference-pointer)
-- [**Module 3: Strings & Text Manipulation**](#module-3-strings-text-manipulation)
-  - [3.1 `String` is an Immutable Object](#31-string-is-an-immutable-object)
-  - [3.2 The String Constant Pool & Equality](#32-the-string-constant-pool-equality)
-  - [3.3 Essential LeetCode String Methods](#33-essential-leetcode-string-methods)
-  - [3.4 Common String Utility Methods](#34-common-string-utility-methods)
-  - [3.5 High-Performance Text Assembly: `StringBuilder`](#35-high-performance-text-assembly-stringbuilder)
-  - [3.6 Modern Text Blocks (Java 15+)](#36-modern-text-blocks-java-15)
-- [**Module 4: Control Flow & Logic**](#module-4-control-flow-logic)
-  - [4.1 Conditionals (`if`, `else if`, `else`)](#41-conditionals-if-else-if-else)
-  - [4.2 Switch Statements & Modern Switch Expressions](#42-switch-statements-modern-switch-expressions)
-  - [4.3 Loops](#43-loops)
-  - [4.4 Loop Controls (`break`, `continue`, Labels)](#44-loop-controls-break-continue-labels)
-- [**Module 5: Methods (Functions in Java)**](#module-5-methods-functions-in-java)
-  - [5.1 Method Anatomy & Call Stack Mechanics](#51-method-anatomy-call-stack-mechanics)
-  - [5.2 Method Overloading](#52-method-overloading)
-  - [5.3 Varargs (Variable-Length Arguments)](#53-varargs-variable-length-arguments)
-  - [5.4 Early Returns in `void` Methods](#54-early-returns-in-void-methods)
-  - [5.5 Null Safety & `Optional<T>` (Java 8+)](#55-null-safety-optionalt-java-8)
-- [**Module 6: Arrays & Core Data Structures**](#module-6-arrays-core-data-structures)
-  - [6.1 Fixed-Size Arrays & Memory Allocation](#61-fixed-size-arrays-memory-allocation)
-  - [6.2 2D Arrays & Matrices](#62-2d-arrays-matrices)
-  - [6.3 Array Utilities (`java.util.Arrays`)](#63-array-utilities-javautilarrays)
-  - [6.4 Dynamic Arrays: `ArrayList<T>` vs. Primitive Arrays](#64-dynamic-arrays-arraylistt-vs-primitive-arrays)
-  - [6.5 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#65-canonical-leetcode-data-structures-listnode-treenode)
-- [**Module 7: Object-Oriented Programming Foundations**](#module-7-object-oriented-programming-foundations)
+- [**Module 3: Control Flow & Logic**](#module-3-control-flow-logic)
+  - [3.1 Conditionals (`if`, `else if`, `else`)](#31-conditionals-if-else-if-else)
+  - [3.2 Switch Statements & Modern Switch Expressions](#32-switch-statements-modern-switch-expressions)
+  - [3.3 Loops (`for`, `while`, `do-while`)](#33-loops-for-while-do-while)
+  - [3.4 Loop Controls (`break`, `continue`)](#34-loop-controls-break-continue)
+- [**Module 4: Methods (Functions in Java)**](#module-4-methods-functions-in-java)
+  - [4.1 Method Anatomy & Call Stack Mechanics](#41-method-anatomy-call-stack-mechanics)
+  - [4.2 Method Overloading](#42-method-overloading)
+  - [4.3 Early Returns in `void` Methods](#43-early-returns-in-void-methods)
+- [**Module 5: Arrays (Fixed-Size Arrays & 2D Matrices)**](#module-5-arrays-fixed-size-arrays-2d-matrices)
+  - [5.1 Fixed-Size Arrays & Memory Allocation](#51-fixed-size-arrays-memory-allocation)
+  - [5.2 Looping Over Arrays (`for` & Enhanced `for-each`)](#52-looping-over-arrays-for-enhanced-for-each)
+  - [5.3 2D Arrays, Matrices & Labeled `break`](#53-2d-arrays-matrices-labeled-break)
+  - [5.4 Array Utilities (`java.util.Arrays`)](#54-array-utilities-javautilarrays)
+  - [5.5 Varargs (Variable-Length Arguments)](#55-varargs-variable-length-arguments)
+- [**Module 6: Strings & Text Manipulation**](#module-6-strings-text-manipulation)
+  - [6.1 `String` is an Immutable Object](#61-string-is-an-immutable-object)
+  - [6.2 The String Constant Pool & Equality (`.equals()` vs `==`)](#62-the-string-constant-pool-equality-equals-vs-)
+  - [6.3 Essential LeetCode String Methods](#63-essential-leetcode-string-methods)
+  - [6.4 Common String Utility Methods](#64-common-string-utility-methods)
+  - [6.5 High-Performance Text Assembly: `StringBuilder`](#65-high-performance-text-assembly-stringbuilder)
+  - [6.6 Modern Text Blocks (Java 15+)](#66-modern-text-blocks-java-15)
+- [**Module 7: Object-Oriented Programming Foundations & Memory**](#module-7-object-oriented-programming-foundations-memory)
   - [7.1 Classes, Fields, Constructors & `this`](#71-classes-fields-constructors-this)
-  - [7.2 Access Modifiers & Encapsulation](#72-access-modifiers-encapsulation)
-  - [7.3 `static` Context vs. Instance Context](#73-static-context-vs-instance-context)
-  - [7.4 Modern Data Carriers: Records (Java 16+)](#74-modern-data-carriers-records-java-16)
-  - [7.5 The `equals()` and `hashCode()` Contract](#75-the-equals-and-hashcode-contract)
-  - [7.6 'final' Reference Immutability vs. Object State Mutability](#76-final-reference-immutability-vs-object-state-mutability)
-  - [7.7 The `toString()` Contract & Object Identity](#77-the-tostring-contract-object-identity)
-  - [7.8 Java Enums: Type-Safe Classes with Behavior](#78-java-enums-type-safe-classes-with-behavior)
-  - [7.9 Nested, Inner & Anonymous Classes](#79-nested-inner-anonymous-classes)
+  - [7.2 Stack vs. Heap Memory & Pass-by-Value Mechanics](#72-stack-vs-heap-memory-pass-by-value-mechanics)
+  - [7.3 Variable Initialization Rules: Local vs. Instance Fields](#73-variable-initialization-rules-local-vs-instance-fields)
+  - [7.4 Access Modifiers & Encapsulation](#74-access-modifiers-encapsulation)
+  - [7.5 `static` Context vs. Instance Context](#75-static-context-vs-instance-context)
+  - [7.6 Garbage Collection & GC Roots (How Memory Is Freed)](#76-garbage-collection-gc-roots-how-memory-is-freed)
+  - [7.7 `final` Reference Immutability vs. Object State Mutability](#77-final-reference-immutability-vs-object-state-mutability)
+  - [7.8 The `toString()`, `equals()` and `hashCode()` Contracts](#78-the-tostring-equals-and-hashcode-contracts)
+  - [7.9 Modern Data Carriers: Records (Java 16+)](#79-modern-data-carriers-records-java-16)
+  - [7.10 Java Enums: Type-Safe Classes with Behavior](#710-java-enums-type-safe-classes-with-behavior)
+  - [7.11 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#711-canonical-leetcode-data-structures-listnode-treenode)
 - [**Module 8: Advanced OOP, Polymorphism & Design**](#module-8-advanced-oop-polymorphism-design)
   - [8.1 Inheritance (`extends`, `super`, `@Override`)](#81-inheritance-extends-super-override)
-  - [8.2 Polymorphism & Dynamic Method Dispatch](#82-polymorphism-dynamic-method-dispatch)
+  - [8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`](#82-polymorphism-dynamic-method-dispatch-instanceof)
   - [8.3 Abstract Classes vs. Interfaces](#83-abstract-classes-vs-interfaces)
   - [8.4 Composition over Inheritance](#84-composition-over-inheritance)
-  - [8.5 Annotations: Compiler & Runtime Metadata](#85-annotations-compiler-runtime-metadata)
-  - [8.6 Sealed Classes & Interfaces (Java 17 LTS: Discriminated Unions)](#86-sealed-classes-interfaces-java-17-lts-discriminated-unions)
-- [**Module 9: Generics (Type-Safe Reusability)**](#module-9-generics-type-safe-reusability)
-  - [9.1 Why Generics?](#91-why-generics)
-  - [9.2 Generic Classes & Generic Methods](#92-generic-classes-generic-methods)
-  - [9.3 Bounded Generics & The PECS Rule](#93-bounded-generics-the-pecs-rule)
-  - [9.4 Type Erasure](#94-type-erasure)
+  - [8.5 Nested, Inner & Anonymous Classes](#85-nested-inner-anonymous-classes)
+  - [8.6 Annotations: Compiler & Runtime Metadata](#86-annotations-compiler-runtime-metadata)
+  - [8.7 Sealed Classes, Interfaces & Pattern Matching `switch` (Java 17–21)](#87-sealed-classes-interfaces-pattern-matching-switch-java-1721)
+- [**Module 9: Generics & Wrapper Classes (Type-Safe Reusability)**](#module-9-generics-wrapper-classes-type-safe-reusability)
+  - [9.1 Wrapper Classes & Autoboxing](#91-wrapper-classes-autoboxing)
+  - [9.2 Why Generics?](#92-why-generics)
+  - [9.3 Generic Classes & Generic Methods](#93-generic-classes-generic-methods)
+  - [9.4 Bounded Generics & Wildcards (`? extends` / `? super`)](#94-bounded-generics-wildcards-extends-super)
+  - [9.5 Type Erasure](#95-type-erasure)
 - [**Module 10: The Java Collections Framework (JCF)**](#module-10-the-java-collections-framework-jcf)
   - [10.1 The Collections Architecture](#101-the-collections-architecture)
-  - [10.2 Big-O Complexity Comparison Table](#102-big-o-complexity-comparison-table)
-  - [10.3 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)](#103-stacks-queues-use-arraydeque-not-javautilstack)
-  - [10.4 Heaps (`PriorityQueue`) in Java](#104-heaps-priorityqueue-in-java)
-  - [10.5 Collection Pitfalls & How to Iterate Maps](#105-collection-pitfalls-how-to-iterate-maps)
-  - [10.6 Sorting with `Comparable` vs `Comparator`](#106-sorting-with-comparable-vs-comparator)
-- [**Module 11: Exception Handling & Robust Code**](#module-11-exception-handling-robust-code)
+  - [10.2 Dynamic Arrays: `ArrayList<T>` vs. Primitive Arrays](#102-dynamic-arrays-arraylistt-vs-primitive-arrays)
+  - [10.3 Big-O Complexity Comparison Table](#103-big-o-complexity-comparison-table)
+  - [10.4 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)](#104-stacks-queues-use-arraydeque-not-javautilstack)
+  - [10.5 Heaps (`PriorityQueue`) in Java](#105-heaps-priorityqueue-in-java)
+  - [10.6 Iterating Maps & Collection Pitfalls](#106-iterating-maps-collection-pitfalls)
+  - [10.7 Sorting with `Comparable` vs `Comparator`](#107-sorting-with-comparable-vs-comparator)
+- [**Module 11: Exception Handling & Console Input**](#module-11-exception-handling-console-input)
   - [11.1 The Exception Hierarchy](#111-the-exception-hierarchy)
   - [11.2 `try`, `catch`, `finally` & Multi-Catch](#112-try-catch-finally-multi-catch)
-  - [11.3 Try-with-Resources & `AutoCloseable`](#113-try-with-resources-autocloseable)
-- [**Module 12: Functional Java: Lambdas & Streams**](#module-12-functional-java-lambdas-streams)
+  - [11.3 Throwing & Custom Exceptions](#113-throwing-custom-exceptions)
+  - [11.4 Try-with-Resources & `AutoCloseable`](#114-try-with-resources-autocloseable)
+  - [11.5 Console Input with `java.util.Scanner`](#115-console-input-with-javautilscanner)
+- [**Module 12: Functional Java: Lambdas, `Optional` & Streams**](#module-12-functional-java-lambdas-optional-streams)
   - [12.1 Lambdas & Single Abstract Method (SAM) Interfaces](#121-lambdas-single-abstract-method-sam-interfaces)
   - [12.2 Standard Functional Interfaces (`java.util.function`)](#122-standard-functional-interfaces-javautilfunction)
   - [12.3 Method References (`::`)](#123-method-references-)
-  - [12.4 The Stream API Pipeline](#124-the-stream-api-pipeline)
+  - [12.4 Null Safety with `Optional<T>`](#124-null-safety-with-optionalt)
+  - [12.5 The Stream API Pipeline](#125-the-stream-api-pipeline)
 - [**Module 13: Packages, Date/Time & Modern File I/O**](#module-13-packages-datetime-modern-file-io)
   - [13.1 Packages & Imports](#131-packages-imports)
   - [13.2 Modern Date & Time (`java.time`)](#132-modern-date-time-javatime)
@@ -169,11 +170,11 @@
 <!-- TOC --><a name="part-1-core-master-curriculum-modules-114"></a>
 # Part 1: Core Master Curriculum (Modules 1–14)
 
-## Module 1: Foundations & The Mental Model
+## Module 1: Foundations & Your First Java Program
 
-Welcome to Java! If you are coming from JavaScript, you are stepping from a flexible, dynamically typed language into a structured, strongly typed ecosystem. At first, Java can feel a bit more verbose—you have to declare types, wrap everything in classes, and compile your code before running it. **Why?** Because Java's compiler catches whole categories of bugs *before* your code ever runs, and its virtual machine optimizes your code to run at near-native speed.
+Welcome to Java! If you are coming from JavaScript, you are stepping from a flexible, dynamically typed language into a structured, strongly typed ecosystem. At first, Java can feel a bit more verbose—you have to wrap everything in a `class`, end statements with semicolons, and compile your code before running it. **Why?** Because Java's compiler catches whole categories of bugs *before* your code ever runs, and its virtual machine optimizes your code to run at near-native speed.
 
-In this first module, we'll build your core mental model: how Java code actually runs, what a minimal Java program looks like, and how to read and print text in the terminal.
+In this first module, we'll build your core mental model: how Java code actually runs, what a minimal Java program looks like, and how to print text to the terminal.
 
 ### 1.1 How Java Executes: The JVM, Bytecode & The JIT Compiler
 
@@ -193,40 +194,40 @@ flowchart LR
     F --> G["Native CPU Machine Code<br/>(x86 / ARM)"]
 ```
 
-1. **Compilation Phase (`javac`):** The Java Compiler (`javac`) checks your code for syntax and strict type correctness. If successful, it emits binary **bytecode** files with a `.class` extension. Bytecode is not machine code for your Intel, AMD, or Apple Silicon CPU; it is machine code for an idealized software computer: the **Java Virtual Machine (JVM)**.
+1. **Compilation Phase (`javac`):** The Java Compiler (`javac`) checks your code for syntax and type errors. If everything is valid, it produces a binary **bytecode** file ending in `.class`. Bytecode is not machine code for your specific CPU (Intel, AMD, or Apple Silicon); it is instructions for an idealized software computer called the **Java Virtual Machine (JVM)**.
 2. **Execution Phase (`java`):** When you run `java MyApp`, the JVM starts up:
    - **Class Loader:** Reads the `.class` files into memory.
-   - **Bytecode Verifier:** Validates that the bytecode adheres to memory-safety constraints (no buffer overflows, illegal pointer operations).
-   - **Interpreter:** Begins executing bytecode instruction-by-instruction immediately for fast startup.
-   - **JIT (Just-In-Time) Compiler:** Monitors "hot spots" (frequently executed loops and methods). Once identified, it compiles those hot bytecode blocks directly into high-speed native CPU machine instructions, caching them so they run as fast as compiled C/C++.
+   - **Bytecode Verifier:** Checks that the bytecode follows strict memory-safety rules.
+   - **Interpreter:** Starts running bytecode instructions right away for fast startup.
+   - **JIT (Just-In-Time) Compiler:** Watches for "hot spots" (code that runs repeatedly) and compiles them into native CPU machine code so they run at top speed.
 
 > [!NOTE]
 > **The "Write Once, Run Anywhere" (WORA) Promise:**
-> Because bytecode targets the JVM rather than physical hardware, you can compile a `.java` file on a Mac, send the `.class` file to an Ubuntu server or Windows machine, and it runs identically as long as a JVM is installed.
+> Because bytecode targets the JVM rather than physical hardware, you can compile a `.java` file on a Mac, copy the `.class` file to a Linux server or Windows machine, and it runs identically as long as a JVM is installed.
 
 ### 1.2 Anatomy of a Java Program
 
 Now that you know how `javac` and `java` run a program, let's look at the smallest possible Java file.
 
-In JavaScript, you can open a file and immediately write `console.log("Hello, World!");`. In Java, **every line of executable code must live inside a `class`**, and the JVM needs a specific starting method named `main` so it knows where to begin.
+In JavaScript, you can open a file and immediately write `console.log("Hello, World!");`. In Java, **every line of executable code must live inside a `class`**, and the JVM looks for a specific starting block named `main` so it knows where to begin:
 
 ```java
 // File: HelloWorld.java
 public class HelloWorld {
 
-    // The universal application entry point
+    // The entry point where the JVM starts running your program
     public static void main(String[] args) {
         System.out.println("Hello, World!");
     }
 }
 ```
 
-That `public static void main(String[] args)` line looks intimidating at first, so let's break down what each piece means:
-- `public`: Means this method is visible everywhere, so the JVM can find and run it from outside your code.
-- `static`: Means the method belongs directly to the `HelloWorld` class itself, so the JVM can run `HelloWorld.main()` right away without having to create an object instance first (we'll cover objects and `static` in Module 7).
-- `void`: The return type. It means `main` performs work but does not return any value back to the JVM.
-- `main`: The exact method name that the JVM looks for as the starting point of your program.
-- `String[] args`: A list (array) of text strings passed from the command line when launching the program (e.g., `java HelloWorld foo bar` passes `["foo", "bar"]`). We'll cover arrays in detail in Module 6.
+For now, treat `public static void main(String[] args)` as the standard wrapper every runnable Java program needs. Here is what each word does at a high level (we'll unpack each one in its own module later):
+- `public`: Makes this starting point visible to the JVM.
+- `static`: Lets the JVM run `main` right away on startup.
+- `void`: Means `main` performs work without returning a value to the JVM.
+- `main`: The exact name the JVM searches for to start execution.
+- `String[] args`: Holds any extra words typed after `java HelloWorld` in the terminal (we'll explore arrays in Module 5).
 
 ### 1.3 Strict Rules: File Naming & Semicolons
 
@@ -240,39 +241,28 @@ Before you write your first Java file, keep two non-negotiable compiler rules in
 With the program structure in place, let's look at how to print output—your equivalent of `console.log()`. Java provides three main ways to print through `System.out`:
 
 ```java
-// Prints text and automatically moves to a new line (equivalent to console.log)
-System.out.println("Hello with newline");
+public class PrintDemo {
+    public static void main(String[] args) {
+        // 1. Prints text and automatically moves to a new line (like console.log)
+        System.out.println("Hello with newline");
 
-// Prints text but keeps the cursor on the same line
-System.out.print("Part 1 - ");
-System.out.print("Part 2\n");
+        // 2. Prints text and keeps the cursor on the same line
+        System.out.print("Part 1 - ");
+        System.out.print("Part 2\n");
 
-// Formatted printing (similar to C's printf or template strings)
-String name = "Alex";
-int rank = 1;
-System.out.printf("User %s achieved rank #%d%n", name, rank);
+        // 3. Formatted printing (fills placeholders like %s, %d, %.2f)
+        System.out.printf("User %s achieved rank #%d with score %.1f%n", "Alex", 1, 98.5);
+    }
+}
 ```
 
 #### Format Specifiers Explained (`System.out.printf`)
-- `%s`: Replaces with a `String`.
-- `%d`: Replaces with an integer (`int`, `long`, `byte`, `short`).
-- `%.2f`: Replaces with a floating-point number (`double`, `float`) rounded to 2 decimal places.
-- `%-25s`: Left-aligns text within a 25-character wide field (ideal for table columns).
-- `%5d`: Right-aligns an integer within a 5-character wide field.
-- `%n`: A **platform-independent newline** (handles Windows `\r\n` vs Unix `\n` automatically).
-
-#### Standard Java Project Structure
-Java projects follow a universally standard directory layout:
-```text
-my-project/
-├── pom.xml                     <-- Maven dependencies and build configuration (like package.json)
-└── src/
-    ├── main/
-    │   ├── java/               <-- Production Java source code (.java files)
-    │   └── resources/          <-- Application config, static assets, SQL files
-    └── test/
-        └── java/               <-- Automated tests (using JUnit, covered in Part 2)
-```
+- `%s`: Replaces with text (`"Alex"`).
+- `%d`: Replaces with a whole number (`1`).
+- `%.2f`: Replaces with a decimal number rounded to 2 decimal places (`120.50`).
+- `%-25s`: Left-aligns text within a 25-character wide column (great for tables).
+- `%5d`: Right-aligns a whole number within a 5-character wide column.
+- `%n`: A **platform-independent newline** (handles Windows `\r\n` vs. Unix `\n` automatically).
 
 **Types of Comments:**
 ```java
@@ -283,114 +273,54 @@ my-project/
 */
 
 /**
- * 3. Javadoc comment: The compiler can extract these comments to generate
- * HTML documentation (similar to JSDoc in JavaScript).
- * @param query The search keyword.
- * @return The number of results found.
+ * 3. Javadoc comment: Special documentation comment (similar to JSDoc in JS).
+ * Tools can extract these comments to generate HTML documentation.
  */
-public int search(String query) {
-    return 0; // A simple method (function) — we'll cover methods in Module 5
-}
 ```
-
-### 1.5 Console Input with `java.util.Scanner`
-
-While `System.out.println` prints to the terminal, reading user input from the keyboard uses Java's built-in **`Scanner`** tool.
-
-> [!NOTE]
-> **Quick Preview of `import` and `new`:**
-> - `import java.util.Scanner;` loads the `Scanner` helper from Java's standard library (similar to `import` in JS; we'll cover packages and imports in Module 13).
-> - `new Scanner(System.in)` creates a `Scanner` connected to `System.in` (your keyboard). We'll dive into `new` and objects in Module 7.
-
-```java
-import java.util.Scanner;
-
-public class ConsoleInputDemo {
-    public static void main(String[] args) {
-        // Create a scanner connected to keyboard input (System.in)
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Enter your name: ");
-        String name = scanner.nextLine(); // Reads a full line of text
-
-        System.out.print("Enter your age: ");
-        int age = scanner.nextInt();       // Reads a whole number
-
-        System.out.printf("Hello %s, next year you will be %d!%n", name, age + 1);
-
-        scanner.close(); // Closes the input stream when we're done (more on closing resources in Module 11)
-    }
-}
-```
-
-> [!WARNING]
-> **⚠️ The Scanner `nextInt()` Newline Trap:**
-> When a user types `25` and presses Enter, the input stream receives `25\n`.
-> - `scanner.nextInt()` consumes `25` but leaves the newline `\n` sitting in the buffer!
-> - If you subsequently call `scanner.nextLine()`, it immediately consumes that leftover `\n` and returns an empty string without waiting for user input!
-> - **The Fix:** Always consume the leftover newline by calling an extra `scanner.nextLine()` right after `nextInt()`, `nextDouble()`, or `next()`.
-
 
 ---
 
 ### Module 1 Practice Challenges
 
-#### Challenge 1.1: Command-Line Argument Greeter
-**Problem:** Write a program that reads the first command-line argument passed to it. If an argument is provided, print `"Hello, <name>! Welcome to Java."`. If no arguments are provided, print `"Hello, Guest! Welcome to Java."`.
+#### Challenge 1.1: Multi-Line Welcome Banner
+**Problem:** Write a complete Java program named `WelcomeBanner` that prints a 3-line welcome banner to the console, keeping `"Java "` and `"Rocks!"` on the same line using `System.out.print`, followed by a blank line and `"Ready to code!"`.
 
 **Thought Process & Strategy (Step-by-Step):**
-1. **Identify the Input Source:** Command-line words typed after `java Greeter` are passed into the `String[] args` array.
-2. **Handle Empty Input Safely:** If the user runs `java Greeter` with zero inputs, `args` is empty. Trying to read `args[0]` when nothing is there causes a runtime crash (`ArrayIndexOutOfBoundsException` — Java's way of saying "that index doesn't exist"; we'll cover exceptions in Module 11). Checking `args.length > 0` first keeps us safe.
-3. **Branch Decision:** Just like in JavaScript, we can use an `if / else` check (covered in detail in Module 4). If `args.length > 0`, grab `args[0]`; otherwise use `"Guest"`.
+1. **File & Class Name:** Name the class `WelcomeBanner` (which would live in `WelcomeBanner.java`).
+2. **Same-Line Printing:** Use `System.out.print` twice so `"Java "` and `"Rocks!"` appear together, then `System.out.println()` to finish the line.
+3. **Final Line:** Print `"Ready to code!"` on a new line with `System.out.println`.
 
 ```java
-public class Greeter {
+public class WelcomeBanner {
     public static void main(String[] args) {
-        // args is never null, but its length may be 0 if no arguments are passed
-        if (args.length > 0) {
-            // Access the first command-line argument at index 0
-            String userName = args[0];
-            System.out.println("Hello, " + userName + "! Welcome to Java.");
-        } else {
-            // Default fallback when the user runs just: java Greeter
-            System.out.println("Hello, Guest! Welcome to Java.");
-        }
+        System.out.println("=== Welcome ===");
+        System.out.print("Java ");
+        System.out.println("Rocks!");
+        System.out.println(); // Prints a blank line
+        System.out.println("Ready to code!");
     }
 }
 // Time Complexity: O(1)
 // Space Complexity: O(1)
 ```
 
-#### Challenge 1.2: Formatted Invoice Summary
-**Problem:** Write a program that prints a formatted invoice receipt for 3 items with fixed names, quantities, and unit prices, formatted neatly into columns using `System.out.printf`.
+#### Challenge 1.2: Formatted Invoice Table
+**Problem:** Write a program named `InvoicePrinter` that prints a neatly aligned 2-item receipt table using `System.out.printf` and literal values.
 
 **Thought Process & Strategy (Step-by-Step):**
-1. **Define Fixed Column Widths:** To ensure columns align regardless of item name length, allocate 25 characters for item name, 5 characters for quantity, and 10 characters for price.
-2. **Choose Alignment:** Use left-alignment (`%-25s`) for text and right-alignment (`%5d`, `%10.2f`) for numbers and currency.
-3. **Calculate and Print:** Compute subtotal $\sum (qty \times price)$ and print the totals divider.
+1. **Define Fixed Column Widths:** Allocate 25 characters for item name, 5 for quantity, and 10 for price.
+2. **Choose Alignment:** Use left-alignment (`%-25s`) for text and right-alignment (`%5d`, `%10.2f`) for numbers.
+3. **Format Each Row:** Pass literal values directly into `System.out.printf`.
 
 ```java
 public class InvoicePrinter {
     public static void main(String[] args) {
-        String item1 = "Mechanical Keyboard";
-        int qty1 = 1;
-        double price1 = 120.50;
-
-        String item2 = "USB-C Cable";
-        int qty2 = 2;
-        double price2 = 15.25;
-
-        // Print header with column widths: %-25s = left-aligned 25 chars, %5s = right-aligned 5 chars
         System.out.printf("%-25s %5s %10s%n", "Item", "Qty", "Price");
         System.out.println("---------------------------------------------");
-
-        // Print each item row: %-25s for string, %5d for int, %10.2f for currency float
-        System.out.printf("%-25s %5d %10.2f%n", item1, qty1, price1);
-        System.out.printf("%-25s %5d %10.2f%n", item2, qty2, price2);
-
-        double total = (qty1 * price1) + (qty2 * price2);
+        System.out.printf("%-25s %5d %10.2f%n", "Mechanical Keyboard", 1, 120.50);
+        System.out.printf("%-25s %5d %10.2f%n", "USB-C Cable", 2, 15.25);
         System.out.println("---------------------------------------------");
-        System.out.printf("%-31s %10.2f%n", "Total Due:", total);
+        System.out.printf("%-31s %10.2f%n", "Total Due:", 151.00);
     }
 }
 // Time Complexity: O(1)
@@ -400,15 +330,15 @@ public class InvoicePrinter {
 
 ---
 
-## Module 2: Variables, Types & The Memory Model
+## Module 2: Variables, Primitive Types & Operators
 
-Now that you can compile and run a basic Java program, the next step is storing data. In JavaScript, you just write `let x = 5` and move on—JavaScript figures out the type at runtime. In Java, **you must tell the compiler what kind of data each variable holds** up front.
+Now that you can compile, run, and print from a basic Java program, the next step is storing data in variables. In JavaScript, you just write `let x = 5` and move on—JavaScript figures out the type at runtime. In Java, **you must tell the compiler what kind of data each variable holds** up front.
 
-This module explains *why* Java is strict about types, introduces Java's 8 built-in primitive types, and—most importantly—gives you a clear visual model of **Stack vs. Heap memory** that we will build on for the rest of the curriculum.
+This module explains *why* Java is strict about types, introduces Java's 8 built-in primitive types, and walks through type casting and operators.
 
 ### 2.1 Static Typing vs. Dynamic Typing
 
-In JavaScript, types belong to the *values*, not the variables—so a single variable can hold a number one moment and a string the next:
+In JavaScript, types belong to the *values*, not the variables—so a single variable can hold a number one moment and text the next:
 ```javascript
 let data = 42;         // data holds a number
 data = "now a string"; // completely valid in JS
@@ -416,45 +346,53 @@ data = "now a string"; // completely valid in JS
 In Java, types belong to the **variable container itself**. Think of declaring a variable in Java like labeling a physical storage box: once you label a box `int`, only integers can ever go inside it:
 ```java
 int count = 42;
-// count = "hello"; // COMPILE ERROR: incompatible types: String cannot be converted to int
+// count = 3.14; // COMPILE ERROR: incompatible types: possible lossy conversion from double to int
 ```
 While this feels strict at first, it means your editor and compiler catch typos and type mismatches instantly—before you ever run the program.
 
 ### 2.2 The 8 Primitive Types
 
-Java divides all data into two worlds: **Primitives** (simple, raw values) and **Objects** (complex structures). Let's start with the 8 primitives—think of these as the atomic building blocks for numbers, characters, and booleans:
+Java divides all data into two worlds: **Primitives** (simple, raw values) and **Objects** (complex structures we'll explore starting in Module 6). Let's start with the 8 primitives—the atomic building blocks for numbers, characters, and booleans:
 
 | Primitive | Size in Memory | Range / Value | Suffix / Notes |
 |---|---|---|---|
-| `byte` | 8 bits (1 byte) | -128 to 127 | For raw binary streams / networking |
+| `byte` | 8 bits (1 byte) | -128 to 127 | For raw binary data |
 | `short` | 16 bits (2 bytes) | -32,768 to 32,767 | Rarely used |
-| `int` | 32 bits (4 bytes) | -2,147,483,648 to 2,147,483,647 (~2.14B) | Default for integer arithmetic |
+| `int` | 32 bits (4 bytes) | -2,147,483,648 to 2,147,483,647 (~2.14B) | Default for whole numbers |
 | `long` | 64 bits (8 bytes) | -9 quintillion to +9 quintillion | Must append `L`: `10000000000L` |
 | `float` | 32 bits (4 bytes) | ~7 decimal digits of precision | Must append `f`: `3.1415f` |
-| `double` | 64 bits (8 bytes) | ~15-17 decimal digits of precision | Default for floating-point numbers |
+| `double` | 64 bits (8 bytes) | ~15-17 decimal digits of precision | Default for decimal numbers |
 | `boolean` | 1 bit (virtual) | `true` or `false` only | Strict: No truthy/falsy conversions |
 | `char` | 16 bits (2 bytes) | Single UTF-16 character (`'a'`, `'Z'`, `'\u0041'`) | Must use **single quotes** |
 
+```java
+int age = 28;
+long worldPopulation = 8000000000L; // 'L' required for numbers > ~2.14B
+float taxRate = 0.08f;              // 'f' required for float
+double pi = 3.14159;                // double is the default for decimals
+boolean isActive = true;
+char grade = 'A';                   // Single quotes for char!
+```
+
 > [!WARNING]
-> **⚠️ Suffix Gotchas for Beginners:**
+> **⚠️ Suffix & Division Gotchas for Beginners:**
 > 1. **Floating-point default:** Java treats decimal numbers as `double` by default. Writing `float price = 19.99;` causes a compile error. You must explicitly write `19.99f`.
 > 2. **Integer literal default:** Java treats all whole numbers as `int`. A number larger than 2.14 billion requires an `L` suffix: `long population = 8000000000L;`.
-> 3. **Integer division trap:** `int result = 5 / 2;` evaluates to `2`, NOT `2.5`. Java truncates the remainder in integer division. To get a decimal, cast or write a floating-point literal: `double result = 5.0 / 2;` (`2.5`).
+> 3. **Integer division trap:** `int result = 5 / 2;` evaluates to `2`, NOT `2.5`. Java drops the remainder in integer division. To get a decimal, use a `double` literal: `double result = 5.0 / 2;` (`2.5`).
 
 ### 2.3 Type Inference with `var` (Java 10+)
 
-For local variables inside a method, if the value on the right side makes the type obvious, Java lets you write `var` instead of repeating the type name:
+For local variables inside `main` (or any block), if the value on the right side makes the type obvious, Java lets you write `var` instead of repeating the type name:
 
 ```java
-var score = 100;           // Compiler infers 'int'
-var price = 19.99;         // Compiler infers 'double'
-var isReady = true;        // Compiler infers 'boolean'
-var greeting = "Hello";    // Compiler infers 'String'
+var score = 100;     // Compiler infers 'int'
+var price = 19.99;   // Compiler infers 'double'
+var isReady = true;  // Compiler infers 'boolean'
+var letter = 'J';    // Compiler infers 'char'
 ```
 
 > [!NOTE]
-> `var` in Java is **NOT** dynamic typing like JavaScript's `let` or `var`. You still cannot reassign `score = "hello"` later — once the compiler infers `int`, the variable's type is permanently locked. Also, `var` only works for local variables inside a method (not for method inputs/parameters or class fields).
-
+> `var` in Java is **NOT** dynamic typing like JavaScript's `let` or `var`. You still cannot reassign `score = 3.14` later—once the compiler infers `int`, the variable's type is permanently locked. Also, `var` only works for local variables that are immediately given a value.
 
 ### 2.4 Type Casting: Widening vs. Narrowing
 
@@ -482,19 +420,14 @@ flowchart LR
    int truncated = (int) pi; // Explicit narrowing: 3 (decimals dropped!)
    ```
 
-### 2.5 Variable Initialization Rules: Local vs. Instance Variables
+### 2.5 Local Variable Initialization Rules
 
-In JavaScript, an uninitialized variable simply holds `undefined`. Java does **not** have `undefined`, and its rules depend on *where* the variable is declared:
+In JavaScript, declaring `let count;` without a value simply gives it `undefined`. Java does **not** have `undefined`.
 
-> [!IMPORTANT]
-> **Initialization Rules Depend on Scope:**
-> - **Class/Instance Fields (variables declared directly inside a class, covered in Module 7):** Java automatically gives them default values (`0` for numbers, `false` for booleans, and `null` for objects).
-> - **Local Variables (variables declared inside `main` or any method):** Java **never** gives them a default value. Trying to read an uninitialized local variable causes an immediate compile-time error: `variable might not have been initialized`.
+For **local variables** (variables declared inside `main`), Java **never** assigns a default value. Trying to read an uninitialized local variable causes an immediate compile-time error:
 
 ```java
 public class InitDemo {
-    int classField; // Instance field: automatically defaults to 0
-
     public static void main(String[] args) {
         int localCount;
         // System.out.println(localCount); // COMPILE ERROR: variable localCount might not have been initialized
@@ -528,149 +461,8 @@ int y = x++; // Postfix: 'y' gets 5 first, then 'x' becomes 6 (x=6, y=5)
 
 // Ternary example:
 int score = 85;
-String grade = (score >= 60) ? "Pass" : "Fail"; // "Pass"
-```
-
-### 2.7 Stack vs. Heap Memory: The Core Mental Model
-
-So far we've talked about **Primitives** (`int`, `double`, `boolean`) and briefly mentioned **Objects** (like `String` and `Scanner`). Understanding *where* these two live in memory is the single most important mental model in Java—it explains why `==` behaves differently on objects, how Garbage Collection works, and how arguments are passed to methods.
-
-Think of Java's memory as two separate rooms:
-- The **Stack** is a fast, small workbench for the currently running method. It holds local primitive values directly (`int age = 25`), plus *bookmarks* (memory addresses) pointing to objects.
-- The **Heap** is a large shared warehouse where **all Objects** are actually built and stored.
-
-```mermaid
-flowchart LR
-    subgraph Stack["Stack Memory (Thread-Local, Fast)"]
-        direction TB
-        S1["int age = 25<br/>(Stores literal binary value)"]
-        S2["userRef = 0x7B02<br/>(Stores 64-bit Memory Address)"]
-    end
-    subgraph Heap["Heap Memory (Shared, Managed by GC)"]
-        H1["User Object Instance<br/>at 0x7B02<br/>{ name: 'Alice', role: 'Admin' }"]
-    end
-    S2 -->|"points to reference"| H1
-```
-
-- **Stack Memory:**
-  - Fast, thread-safe memory.
-  - Holds local primitive variables (like `int age = 25`) and active method calls.
-  - When a method finishes, its entire stack frame is instantly popped and cleared.
-- **Heap Memory:**
-  - Shared memory pool where **all Objects** live (like a `User` object, which is Java's equivalent of `{ name: "Alice" }` in JS — we'll build custom classes in Module 7).
-  - Variables on the stack do not hold the object itself; they hold a **reference pointer** (a memory address like `0x7B02`) pointing to the object on the heap.
-  - Objects remain on the heap until the **Garbage Collector (GC)** determines that no active references point to them.
-
-### 2.8 Garbage Collection & GC Roots (How Memory Is Freed)
-
-In C/C++, developers must manually manage and free memory (`malloc` / `free`). In JavaScript and Python, memory is collected automatically. Java also manages memory automatically via the **Garbage Collector (GC)**.
-
-Unlike naive runtimes that use simple reference counting (which fails on circular references), Java uses **Tracing Reachability from GC Roots**:
-
-```mermaid
-flowchart TD
-    subgraph GCRoots["GC Roots (Always Alive)"]
-        R1["Active Thread Stack Frame (Local Variables)"]
-        R2["Static Class Variables"]
-    end
-    subgraph HeapObjects["Heap Objects"]
-        O1["Active User Object (Reachable)"]
-        O2["Order Object (Reachable)"]
-        O3["Dead Cache Object<br/>(Unreachable -> COLLECTED!)"]
-    end
-    R1 --> O1
-    O1 --> O2
-    O3
-```
-
-- **What is a GC Root?** An anchor point known to be alive:
-  1. Local variables currently on any thread's execution stack frame.
-  2. `static` fields of loaded classes (global class-level variables that live for the entire lifetime of the app, covered in Module 7).
-  3. Active thread instances.
-- **The Reachability Algorithm:** The GC traverses the object graph starting at all GC Roots. Any object that cannot be reached through a chain of references from a GC Root is marked as **garbage** and its memory is reclaimed during the next GC cycle.
-
-> [!WARNING]
-> **⚠️ Java Memory Leaks Still Happen:**
-> If you keep adding items to a global `static` list (for example, `static ArrayList<String> cache = new ArrayList<>()` — a growable list we'll cover in Module 6) and never remove them, that `static` variable acts as a permanent GC Root. Those objects will **never** be garbage collected, eventually crashing your app with an `OutOfMemoryError`!
-
-
-### 2.9 Wrapper Classes & Autoboxing
-
-Each of the 8 primitives has a matching "wrapper" object class in `java.lang` (automatically available without an `import`):
-`int` $\leftrightarrow$ `Integer`, `double` $\leftrightarrow$ `Double`, `boolean` $\leftrightarrow$ `Boolean`, `char` $\leftrightarrow$ `Character`, `long` $\leftrightarrow$ `Long`, `byte` $\leftrightarrow$ `Byte`, `short` $\leftrightarrow$ `Short`, `float` $\leftrightarrow$ `Float`.
-
-**Why do wrappers exist?** Java's built-in collections (like `ArrayList`, covered in Module 6) can only store *objects*, not raw primitives. Wrapper classes let you wrap a primitive inside an object when needed, and Java converts between them automatically:
-```java
-Integer boxed = 42;    // Autoboxing: Java automatically wraps 42 into an Integer object
-int primitive = boxed; // Unboxing: Java automatically extracts 42 back out
-```
-
-> [!WARNING]
-> **⚠️ The Integer Cache Bug (-128 to 127):**
-> Java caches `Integer` object instances for values between `-128` and `127` to save memory.
-> ```java
-> Integer a = 100;
-> Integer b = 100;
-> System.out.println(a == b); // TRUE: Both point to the same cached object!
->
-> Integer x = 200;
-> Integer y = 200;
-> System.out.println(x == y);      // FALSE: Distinct heap objects at different addresses!
-> System.out.println(x.equals(y)); // TRUE: .equals() compares the actual values inside!
-> ```
-> **Never compare objects (including wrapper classes) with `==` (which checks memory addresses). Always use `.equals()` (which compares actual values).**
-
-### 2.10 Pass-by-Value Mechanics (The Reference Pointer)
-
-> [!IMPORTANT]
-> **Java is 100% Pass-By-Value.**
-> When you pass an argument to a method (Java's equivalent of a function, covered in Module 5), Java **always copies the value** on the stack:
-> - For primitives (like `int`), Java copies the raw number. Changing the copy inside the method does **not** change the original.
-> - For objects (like a `User` object with a `name` field — we'll build classes in Module 7), Java copies the **memory address**, NOT the object itself. So both variables point to the exact same object on the heap!
-
-```mermaid
-flowchart TD
-    subgraph Caller["main() Stack Frame"]
-        P1["User user = 0x55AA"]
-    end
-    subgraph Callee["modify(User u) Stack Frame"]
-        P2["User u = 0x55AA (COPIED Pointer)"]
-    end
-    subgraph Heap["Heap Object"]
-        Obj["User { name: 'Bob' } at 0x55AA"]
-    end
-    P1 --> Obj
-    P2 -->|"points to same instance"| Obj
-```
-
-```java
-// Suppose we have a simple User class with a 'name' field (covered in Module 7)
-public class PassByValueDemo {
-    public static void modifyPrimitive(int x) {
-        x = 999; // Only modifies the local copy; original variable is unchanged
-    }
-
-    public static void modifyObjectState(User u) {
-        u.name = "Alice"; // Follows the copied address and mutates the shared User on the Heap!
-    }
-
-    public static void reassignObject(User u) {
-        u = new User("Charlie"); // Points the local copy 'u' to a brand new User; caller still points to "Alice"!
-    }
-
-    public static void main(String[] args) {
-        int num = 10;
-        modifyPrimitive(num);
-        System.out.println(num); // Prints 10 (unchanged!)
-
-        User person = new User("Bob");
-        modifyObjectState(person);
-        System.out.println(person.name); // Prints "Alice" (mutated!)
-
-        reassignObject(person);
-        System.out.println(person.name); // Still prints "Alice"!
-    }
-}
+char grade = (score >= 60) ? 'P' : 'F'; // 'P'
+System.out.println("Grade: " + grade);
 ```
 
 ---
@@ -678,19 +470,20 @@ public class PassByValueDemo {
 ### Module 2 Practice Challenges
 
 #### Challenge 2.1: Temperature Precision Converter
-**Problem:** Write a helper method `double fahrenheitToCelsius(double fahrenheit)` (we'll cover methods in depth in Module 5) that accurately converts temperature without precision loss. Formula: $C = (F - 32) \times \frac{5}{9}$.
+**Problem:** Convert `98.6` degrees Fahrenheit to Celsius inside `main` without precision loss. Formula: $C = (F - 32) \times \frac{5}{9}$.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. **Store Input:** Declare `double fahrenheit = 98.6;`.
+2. **Avoid Integer Division:** Use `5.0 / 9.0` instead of `5 / 9` (which would evaluate to `0`!).
+3. **Print Formatted Result:** Use `System.out.printf` with `%.2f`.
 
 ```java
 public class TemperatureConverter {
-    public static double fahrenheitToCelsius(double fahrenheit) {
-        // Notice we write 5.0 / 9.0 instead of 5 / 9 to prevent integer truncation to 0!
-        return (fahrenheit - 32.0) * (5.0 / 9.0);
-    }
-
     public static void main(String[] args) {
-        double f = 98.6;
-        double c = fahrenheitToCelsius(f);
-        System.out.printf("%.1f F is %.2f C%n", f, c); // Output: 98.6 F is 37.00 C
+        double fahrenheit = 98.6;
+        // Write 5.0 / 9.0 instead of 5 / 9 to prevent integer truncation to 0!
+        double celsius = (fahrenheit - 32.0) * (5.0 / 9.0);
+        System.out.printf("%.1f F is %.2f C%n", fahrenheit, celsius); // 98.6 F is 37.00 C
     }
 }
 // Time Complexity: O(1)
@@ -701,13 +494,10 @@ public class TemperatureConverter {
 **Problem:** Given two integer variables `a` and `b`, swap their values without using any third temporary variable using bitwise XOR (`^`).
 
 **Thought Process & Strategy (Step-by-Step):**
-1. **Leverage XOR Properties:**
-   - $x \oplus x = 0$ (A number XORed with itself cancels out to 0).
-   - $x \oplus 0 = x$ (A number XORed with 0 stays unchanged).
-   - Commutative: Order of operations does not matter.
-2. **Step 1:** Set `a = a ^ b`. Now `a` holds the combined bitmask.
-3. **Step 2:** Set `b = a ^ b`. Substituting `a` gives `(a ^ b) ^ b = a ^ 0 = a`. Now `b` holds original `a`.
-4. **Step 3:** Set `a = a ^ b`. Substituting gives `(a ^ b) ^ a = b ^ 0 = b`. Now `a` holds original `b`.
+1. **Leverage XOR Properties:** $x \oplus x = 0$ and $x \oplus 0 = x$.
+2. **Step 1:** Set `a = a ^ b` (combined bitmask).
+3. **Step 2:** Set `b = a ^ b` (cancels out `b`, leaving original `a` in `b`).
+4. **Step 3:** Set `a = a ^ b` (cancels out original `a`, leaving original `b` in `a`).
 
 ```java
 public class BitwiseSwap {
@@ -717,14 +507,31 @@ public class BitwiseSwap {
 
         System.out.println("Before swap: a = " + a + ", b = " + b);
 
-        // Step 1: a becomes the combined bitmask of both numbers
         a = a ^ b;
-        // Step 2: XORing the mask with b cancels out b, leaving original a in b!
         b = a ^ b;
-        // Step 3: XORing the mask with new b (original a) leaves original b in a!
         a = a ^ b;
 
-        System.out.println("After swap:  a = " + a + ", b = " + b);
+        System.out.println("After swap:  a = " + a + ", b = " + b); // a = 27, b = 15
+    }
+}
+// Time Complexity: O(1)
+// Space Complexity: O(1)
+```
+
+#### Challenge 2.3: Even/Odd & Passing Check with Ternary
+**Problem:** Given `int number = 42;` and `int score = 75;`, use the ternary operator (`? :`) and relational/arithmetic operators to print `'E'` if `number` is even (`'O'` if odd), and `true`/`false` for whether `score` is passing (`>= 60`).
+
+```java
+public class TernaryCheck {
+    public static void main(String[] args) {
+        int number = 42;
+        int score = 75;
+
+        char parity = (number % 2 == 0) ? 'E' : 'O';
+        boolean passed = (score >= 60);
+
+        System.out.println("Parity: " + parity); // E
+        System.out.println("Passed: " + passed); // true
     }
 }
 // Time Complexity: O(1)
@@ -734,265 +541,13 @@ public class BitwiseSwap {
 
 ---
 
-## Module 3: Strings & Text Manipulation
+## Module 3: Control Flow & Logic
 
-In Module 2, we saw the difference between **Primitives** (stored directly on the Stack) and **Objects** (stored on the Heap, with a reference address on the Stack). Now let's put that mental model to work on the most common object you'll use in Java: **`String`**.
+Now that you can store primitives and evaluate expressions, let's control *how* your program makes decisions and repeats work. The good news: `if`, `else`, `switch`, `for`, and `while` in Java look almost identical to JavaScript! The main difference is that Java's strict type system removes JavaScript's "truthy/falsy" shortcuts and adds cleaner modern `switch` expressions.
 
-### 3.1 `String` is an Immutable Object
+### 3.1 Conditionals (`if`, `else if`, `else`)
 
-In JavaScript, strings feel like simple primitive values. In Java, `String` (notice the capital `S`) is a full **class** (`java.lang.String`), which means every string is an **object on the Heap**.
-
-More importantly, Java strings are **strictly immutable**: once a `String` is created on the Heap, its characters can never be changed. Calling a method like `.concat()` or `.toUpperCase()` doesn't edit the original string—it creates and returns a **brand-new `String` object**!
-
-```java
-String str = "Hello";
-str.concat(", World!"); // Creates a NEW String "Hello, World!", but we didn't save it!
-System.out.println(str); // Still prints "Hello"
-
-str = str.concat(", World!"); // Reassigns 'str' to point to the new String on the Heap
-System.out.println(str);      // Now prints "Hello, World!"
-```
-
-### 3.2 The String Constant Pool & Equality
-
-Remember in Module 2.9 when we saw that `==` compares **memory addresses** on objects, while `.equals()` compares **actual values**? That rule is *especially* important for `String`, because Java has a clever memory-saving trick called the **String Constant Pool**:
-
-When you write string literals like `"java"`, Java stores only *one* copy in the String Constant Pool and lets multiple variables share that same address. But if you force a new object with `new String("java")`, it gets a separate address on the Heap:
-
-```mermaid
-flowchart TD
-    subgraph Stack["Stack References"]
-        s1["s1 = 'java'"]
-        s2["s2 = 'java'"]
-        s3["s3 = new String('java')"]
-    end
-    subgraph Heap["Heap Memory"]
-        subgraph Pool["String Constant Pool"]
-            P["'java' at address 0x100"]
-        end
-        Obj["String Object at address 0x200<br/>char[] -> 'java'"]
-    end
-    s1 -->|"reuses"| P
-    s2 -->|"reuses"| P
-    s3 -->|"forced new instance"| Obj
-```
-
-> [!WARNING]
-> **⚠️ The String `==` Trap:**
-> - `s1 == s2` is `true` because both literal declarations share the exact same interned memory address `0x100`.
-> - `s1 == s3` is **`false`** because `new String()` forces a brand new object on the heap at `0x200`.
-> - `s1.equals(s3)` is **`true`** because `.equals()` compares character contents.
-> **Always use `.equals()` or `.equalsIgnoreCase()` for string comparisons.**
-
-### 3.3 Essential LeetCode String Methods
-
-Mastering these methods is critical for solving coding interview questions in Java:
-
-```java
-String s = "LeetCode Java";
-
-// 1. Character at index (0-indexed)
-char c = s.charAt(0); // 'L'
-
-// 2. Length of the string (Method call with parentheses, unlike array .length!)
-int len = s.length(); // 13
-
-// 3. Convert to a character array (covered in Module 6; great for in-place two-pointer problems!)
-char[] chars = s.toCharArray(); // ['L', 'e', 'e', 't', ...]
-
-// 4. Substring extraction: substring(startIndex, endIndexExclusive)
-String sub = s.substring(0, 4); // "Leet"
-
-// 5. Index search
-int idx = s.indexOf("Code"); // 4 (-1 if not found)
-
-// 6. Trimming & Case conversion
-String trimmed = "  abc  ".trim(); // "abc"
-String lower = s.toLowerCase();
-
-// 7. Converting numbers/chars to String
-String strVal = String.valueOf(123); // "123"
-```
-
-
-### 3.4 Common String Utility Methods
-
-```java
-String text = "Java,Python,JavaScript";
-
-// 1. Splitting by delimiter (returns a String array)
-String[] parts = text.split(","); // ["Java", "Python", "JavaScript"]
-
-// 2. Joining elements with a delimiter (Java 8+)
-String joined = String.join(" | ", parts); // "Java | Python | JavaScript"
-
-// 3. Substring existence checks
-boolean hasJava = text.contains("Java");      // true
-boolean starts = text.startsWith("Java");     // true
-boolean ends = text.endsWith("Script");       // true
-
-// 4. Replacing characters or substrings (returns a new String)
-String replaced = text.replace("Python", "Go"); // "Java,Go,JavaScript"
-```
-
-> [!NOTE]
-> **Regex Warning with `.split()`:**
-> `split()` takes a regular expression. To split on a period `.` or pipe `|` (special regex characters), escape them with double backslashes: `text.split("\\.")`.
-
-### 3.5 High-Performance Text Assembly: `StringBuilder`
-
-Because Strings are immutable, concatenating strings in a loop with `+` has an $O(n^2)$ time complexity due to creating a new copy at every step:
-
-```java
-// SLOW (Anti-pattern): Allocates 10,000 temporary String objects on Heap
-String s = "";
-for (int i = 0; i < 10000; i++) {
-    s += i;
-}
-
-// FAST (Best Practice): O(n) time, single dynamically resizing mutable buffer
-StringBuilder sb = new StringBuilder();
-for (int i = 0; i < 10000; i++) {
-    sb.append(i);
-}
-String result = sb.toString();
-```
-
-**Common `StringBuilder` Operations:**
-```java
-StringBuilder sb = new StringBuilder("Java");
-sb.append("Script");      // "JavaScript" (adds to the end)
-sb.insert(0, "Learn ");   // "Learn JavaScript" (inserts at index 0)
-sb.deleteCharAt(5);       // "LearnJavaScript" (removes char at index 5)
-sb.setCharAt(0, 'l');     // "learnJavaScript" (updates char at index 0)
-sb.reverse();             // "tpircSavaJnrael" (reverses in-place — LeetCode favorite!)
-String finalStr = sb.toString();
-```
-
-### 3.6 Modern Text Blocks (Java 15+)
-
-Similar to JavaScript template literals (backticks `` ` ``), Java 15 provides **Text Blocks** using triple double quotes:
-
-```java
-String json = """
-    {
-        "name": "Alex",
-        "role": "Engineer",
-        "active": true
-    }
-    """;
-```
-The compiler detects the indentation of the closing delimiter and automatically strips incidental leading whitespace.
-
----
-
-### Module 3 Practice Challenges
-
-#### Challenge 3.1 (LeetCode 125): Valid Palindrome
-**Problem:** A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Implement `isPalindrome(String s)`.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Optimize Space:** Avoid regex copying (`s.replaceAll(...)`) which allocates $O(n)$ extra memory. Use an in-place two-pointer approach ($O(1)$ space).
-2. **Two Pointers:** Place `left = 0` at the start and `right = s.length() - 1` at the end.
-3. **Skip Irrelevant Characters:** Advance `left` forward until it points to a letter or digit (via `Character.isLetterOrDigit()`). Decrement `right` backward similarly.
-4. **Compare Characters:** Convert both to lowercase (`Character.toLowerCase()`). If they mismatch, return `false`. If they match, advance both pointers inward until they meet.
-
-```java
-public class ValidPalindrome {
-    public static boolean isPalindrome(String s) {
-        // Two-pointer approach: one starting from head, one from tail
-        int left = 0;
-        int right = s.length() - 1;
-
-        while (left < right) {
-            // Skip non-alphanumeric characters on the left
-            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
-                left++;
-            }
-            // Skip non-alphanumeric characters on the right
-            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
-                right--;
-            }
-
-            // Compare lowercased characters
-            char leftChar = Character.toLowerCase(s.charAt(left));
-            char rightChar = Character.toLowerCase(s.charAt(right));
-
-            if (leftChar != rightChar) {
-                return false; // Mismatch found
-            }
-
-            left++;
-            right--;
-        }
-
-        return true; // All characters matched
-    }
-
-    public static void main(String[] args) {
-        String test = "A man, a plan, a canal: Panama";
-        System.out.println("Is palindrome: " + isPalindrome(test)); // true
-    }
-}
-// Time Complexity: O(n) - Single pass over string of length n
-// Space Complexity: O(1) - Constant auxiliary space
-```
-
-#### Challenge 3.2 (LeetCode 242): Valid Anagram
-**Problem:** Given two strings `s` and `t`, return `true` if `t` is an anagram of `s` (contains the exact same characters in any order), and `false` otherwise. Assume strings contain only lowercase English letters.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Initial Guard Check:** If `s.length() != t.length()`, they cannot be anagrams. Return `false` immediately.
-2. **Choose the Frequency Array:** Since characters are restricted to lowercase English letters (`a` to `z`), an `int[26]` array is faster and uses less memory than a `HashMap`.
-3. **Increment and Decrement:** In a single pass, increment counts for characters in `s` and decrement counts for characters in `t`.
-4. **Verify Zero Counts:** If `t` is a valid anagram, every index in `counts` must be `0`.
-
-```java
-public class ValidAnagram {
-    public static boolean isAnagram(String s, String t) {
-        // Anagrams must have identical length
-        if (s.length() != t.length()) {
-            return false;
-        }
-
-        // Fixed-size frequency bucket for 26 lowercase English letters ('a' through 'z')
-        int[] counts = new int[26];
-
-        // Increment for characters in s, decrement for characters in t
-        for (int i = 0; i < s.length(); i++) {
-            counts[s.charAt(i) - 'a']++;
-            counts[t.charAt(i) - 'a']--;
-        }
-
-        // If all character frequencies canceled out to 0, it is a valid anagram
-        for (int count : counts) {
-            if (count != 0) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public static void main(String[] args) {
-        System.out.println(isAnagram("anagram", "nagaram")); // true
-        System.out.println(isAnagram("rat", "car"));         // false
-    }
-}
-// Time Complexity: O(n) - Linear pass through strings
-// Space Complexity: O(1) - Array of size 26 is constant space
-```
-
-
----
-
-## Module 4: Control Flow & Logic
-
-Now that you can store numbers, booleans, and text, let's control *how* your program makes decisions and repeats work. The good news: `if`, `else`, `switch`, `for`, and `while` in Java look almost identical to JavaScript! The main difference is that Java's strict type system removes JavaScript's "truthy/falsy" shortcuts and adds some handy modern `switch` features.
-
-### 4.1 Conditionals (`if`, `else if`, `else`)
-
-In JavaScript, you can write `if (count)` and JS will treat `0`, `""`, `null`, `undefined`, and `NaN` as `false`. In Java, **every condition inside `if (...)` must strictly evaluate to a `boolean` (`true` or `false`)**. Passing a number or a string directly causes a compile error—you must write an explicit comparison like `count > 0` or `name != null`:
+In JavaScript, you can write `if (count)` and JS will treat `0`, `""`, `null`, `undefined`, and `NaN` as `false`. In Java, **every condition inside `if (...)` must strictly evaluate to a `boolean` (`true` or `false`)**. Passing a number directly causes a compile error—you must write an explicit comparison like `count > 0`:
 
 ```java
 int count = 5;
@@ -1007,10 +562,12 @@ if (count > 0) {
 }
 ```
 
-### 4.2 Switch Statements & Modern Switch Expressions
+### 3.2 Switch Statements & Modern Switch Expressions
+
+When you have many exact-match branches on an `int` or `char` (like menu options or status codes), `switch` is cleaner than a long `if / else if` chain.
 
 #### Traditional Switch (Java 7 and earlier)
-Traditional switch statements require explicit `break` statements to prevent fall-through bugs:
+Traditional `switch` statements require explicit `break` statements—otherwise execution "falls through" into the next `case`:
 ```java
 int code = 2;
 switch (code) {
@@ -1027,194 +584,187 @@ switch (code) {
 ```
 
 #### Modern Switch Expression (Java 14+)
-Modern switch expressions use arrows (`->`), prevent fall-through automatically, and can return values directly:
+Modern `switch` expressions use arrows (`->`), never fall through, and can return a value directly:
 ```java
 int code = 2;
-String status = switch (code) {
-    case 1 -> "Started";
-    case 2 -> "In Progress";
-    case 3, 4 -> "Review or Completed"; // Multi-case match
-    default -> "Unknown";
+int priority = switch (code) {
+    case 1 -> 10;
+    case 2 -> 20;
+    case 3, 4 -> 30; // Multi-case match
+    default -> 0;
 };
+System.out.println("Priority: " + priority); // 20
 ```
 
-If a branch requires multiple lines of logic before returning a value, use the **`yield`** keyword:
+If a branch needs multiple lines of code before returning a value, wrap it in `{ ... }` and use **`yield`**:
 ```java
-String result = switch (code) {
+int result = switch (code) {
     case 1 -> {
         System.out.println("Logging initial event...");
-        yield "Started";
+        yield 100;
     }
-    default -> "Other";
+    default -> 0;
 };
 ```
 
-#### Pattern Matching for Switch (Java 21+)
-You can also switch directly on what *type* an object is and handle `null` safely without a separate `if (obj == null)` check. Here `Object` is Java's universal parent type that can hold any object (like `any` in TypeScript — we'll cover `Object` and methods in Modules 5 & 7):
-```java
-public static String describe(Object obj) {
-    return switch (obj) {
-        case Integer i -> "Integer with value " + i;
-        case String s  -> "String of length " + s.length();
-        case null      -> "Null value passed!";
-        default        -> "Unknown object: " + obj.toString();
-    };
-}
-```
+### 3.3 Loops (`for`, `while`, `do-while`)
 
-### 4.3 Loops
-
-Java supports four standard loop constructs:
+Java supports three core loop constructs for repeating work (we'll add the enhanced `for-each` loop when we learn Arrays in Module 5):
 
 ```java
-// 1. Classic for-loop (ideal when tracking an index)
+// 1. Classic for-loop (ideal when you know how many times to repeat)
 for (int i = 0; i < 5; i++) {
-    System.out.print(i + " ");
+    System.out.print(i + " "); // 0 1 2 3 4
 }
+System.out.println();
 
-// 2. While loop (runs while condition is true)
+// 2. While loop (runs as long as the boolean condition is true)
 int target = 10;
 while (target > 0) {
+    System.out.print(target + " ");
     target /= 2;
 }
+System.out.println();
 
-// 3. Do-While loop (guaranteed to execute at least once)
+// 3. Do-While loop (guaranteed to execute at least once before checking)
 int attempts = 0;
 do {
     attempts++;
 } while (attempts < 1);
-
-// 4. Enhanced for-each loop (equivalent to JS 'for...of'; we'll cover arrays like String[] in Module 6)
-String[] languages = {"Java", "JavaScript", "Python"};
-for (String lang : languages) {
-    System.out.println(lang);
-}
+System.out.println("Attempts: " + attempts); // 1
 ```
 
-### 4.4 Loop Controls (`break`, `continue`, Labels)
+### 3.4 Loop Controls (`break`, `continue`)
 
-- `break`: Immediately terminates the innermost loop.
-- `continue`: Skips the remaining statements in the current iteration and moves to the next iteration.
-- **Labeled Loops:** In 2D grid/matrix algorithms (a 2D array `int[][]` is an array of arrays, covered in Module 6), you sometimes need to break out of both the inner and outer loops at the same time:
+- `break`: Immediately exits the loop.
+- `continue`: Skips the rest of the current iteration and jumps to the next one.
 
 ```java
-int[][] matrix = {
-    {1, 2, 3},
-    {4, 5, 6}
-};
-int target = 5;
-
-searchMatrix:
-for (int r = 0; r < matrix.length; r++) {
-    for (int c = 0; c < matrix[r].length; c++) {
-        if (matrix[r][c] == target) {
-            System.out.println("Found at row " + r + ", col " + c);
-            break searchMatrix; // Breaks BOTH loops instantly!
-        }
+for (int i = 1; i <= 6; i++) {
+    if (i == 2) {
+        continue; // Skip printing 2
     }
+    if (i == 5) {
+        break; // Stop the loop completely at 5
+    }
+    System.out.print(i + " "); // Prints: 1 3 4
 }
 ```
 
 ---
 
-### Module 4 Practice Challenges
+### Module 3 Practice Challenges
 
-#### Challenge 4.1 (LeetCode 136): Single Number
-**Problem:** Given a non-empty array of integers `nums`, every element appears twice except for one unique element. Find that single one in $O(n)$ time and $O(1)$ extra space.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Recognize Duplicate Cancellation:** In an array where every duplicate appears twice, XORing all elements together cancels out all pairs ($x \oplus x = 0$).
-2. **Retain the Unique Value:** Because $x \oplus 0 = x$, the single unique element remains in the accumulator.
-3. **Iterate in Linear Time:** Loop through `nums` with an accumulator `result = 0` applying `result ^= num`.
-
-```java
-public class SingleNumber {
-    public static int findSingleNumber(int[] nums) {
-        int result = 0;
-
-        // XOR property 1: x ^ x = 0 (identical numbers cancel each other out)
-        // XOR property 2: x ^ 0 = x
-        // XOR is commutative: order of operations does not matter!
-        for (int num : nums) {
-            result ^= num;
-        }
-
-        return result; // All duplicates cancel out, leaving only the unique number
-    }
-
-    public static void main(String[] args) {
-        int[] nums = {4, 1, 2, 1, 2};
-        System.out.println("Single number: " + findSingleNumber(nums)); // 4
-    }
-}
-// Time Complexity: O(n) - Single pass through array
-// Space Complexity: O(1) - Single variable storage
-```
-
-#### Challenge 4.2: Modern FizzBuzz Generator
-**Problem:** Implement a method `fizzBuzz(int n)` that prints numbers from 1 to `n`. For multiples of 3, print `"Fizz"`; for multiples of 5, print `"Buzz"`; for multiples of both, print `"FizzBuzz"`; otherwise print the number. Use a modern switch expression.
+#### Challenge 3.1: FizzBuzz Generator
+**Problem:** Print numbers from `1` to `15`. For multiples of 3, print `"Fizz"`; for multiples of 5, print `"Buzz"`; for multiples of both, print `"FizzBuzz"`; otherwise print the number.
 
 **Thought Process & Strategy (Step-by-Step):**
-1. **Identify Multiples:** Check divisibility with `i % 3` and `i % 5`.
-2. **Switch Expression Branching:** Switch on `i % 3`. If `0`, check `i % 5 == 0` for `"FizzBuzz"`, otherwise `"Fizz"`. For default, check `i % 5 == 0` for `"Buzz"`, otherwise convert `i` to string.
-3. **Print Sequentially:** Loop from 1 to `n`.
+1. **Loop 1 to 15:** Use a standard `for` loop.
+2. **Check Divisibility:** Check `i % 3 == 0 && i % 5 == 0` *first* so multiples of 15 don't get caught by the `i % 3 == 0` branch.
+3. **Print Directly:** Use `System.out.println` inside each `if / else if / else` branch.
 
 ```java
 public class FizzBuzzDemo {
-    public static void fizzBuzz(int n) {
-        for (int i = 1; i <= n; i++) {
-            int mod3 = i % 3;
-            int mod5 = i % 5;
-
-            // Pattern matching / record simulation or structured evaluation
-            String output = switch (mod3) {
-                case 0 -> (mod5 == 0) ? "FizzBuzz" : "Fizz";
-                default -> (mod5 == 0) ? "Buzz" : String.valueOf(i);
-            };
-
-            System.out.println(output);
-        }
-    }
-
     public static void main(String[] args) {
-        fizzBuzz(15);
+        int n = 15;
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 && i % 5 == 0) {
+                System.out.println("FizzBuzz");
+            } else if (i % 3 == 0) {
+                System.out.println("Fizz");
+            } else if (i % 5 == 0) {
+                System.out.println("Buzz");
+            } else {
+                System.out.println(i);
+            }
+        }
     }
 }
 // Time Complexity: O(n)
 // Space Complexity: O(1)
 ```
 
+#### Challenge 3.2: Reverse an Integer
+**Problem:** Given `int num = 12345;`, reverse its digits mathematically using a `while` loop so the result is `54321`.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. **Extract Last Digit:** `num % 10` gives the rightmost digit.
+2. **Append to Result:** Multiply `reversed` by 10 and add the digit (`reversed = reversed * 10 + digit`).
+3. **Shrink Input:** Divide `num` by 10 (`num /= 10`) until `num == 0`.
+
+```java
+public class ReverseInteger {
+    public static void main(String[] args) {
+        int num = 12345;
+        int reversed = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            reversed = reversed * 10 + digit;
+            num /= 10;
+        }
+
+        System.out.println("Reversed: " + reversed); // 54321
+    }
+}
+// Time Complexity: O(log10(n)) - One iteration per digit
+// Space Complexity: O(1)
+```
+
+#### Challenge 3.3: Prime Number Checker
+**Problem:** Given `int candidate = 29;`, determine if it is prime using a `for` loop and `break`.
+
+```java
+public class PrimeChecker {
+    public static void main(String[] args) {
+        int candidate = 29;
+        boolean isPrime = candidate > 1;
+
+        for (int d = 2; d * d <= candidate; d++) {
+            if (candidate % d == 0) {
+                isPrime = false;
+                break; // Found a divisor, no need to keep checking
+            }
+        }
+
+        System.out.println(candidate + " is prime? " + isPrime); // true
+    }
+}
+// Time Complexity: O(sqrt(n))
+// Space Complexity: O(1)
+```
+
 
 ---
 
-## Module 5: Methods (Functions in Java)
+## Module 4: Methods (Functions in Java)
 
-Up to this point, most of our code has lived inside `main`. To organize real programs, we break logic into reusable building blocks—what JavaScript calls **functions** and Java calls **methods** (because they live inside a class).
+Up to this point, all of our code has lived inside `main`. To organize real programs, we break logic into reusable building blocks—what JavaScript calls **functions** and Java calls **methods** (because they live inside a class).
 
-In this module, you'll see how Java passes data and tracks method calls on the **Stack** (connecting back to Module 2.7), how Java lets multiple methods share the same name (**overloading**), and how modern Java avoids `null` crashes with **`Optional`**.
+In this module, you'll see how Java defines methods, how the JVM tracks active method calls on the **Call Stack**, and how Java lets multiple methods share the same name (**overloading**).
 
-### 5.1 Method Anatomy & Call Stack Mechanics
+### 4.1 Method Anatomy & Call Stack Mechanics
 
 Every method in Java declares:
-1. **Access & modifiers** (e.g., `public static`),
-2. **Return type** (e.g., `double`, `String`, or `void` if it returns nothing),
-3. **Name** and **typed parameters** (e.g., `calculateTax(double subtotal, double taxRate)`).
+1. **Modifiers** (for now, `public static` so `main` can call it directly—we'll explain `public` and `static` deeply in Module 7),
+2. **Return type** (`int`, `double`, `boolean`, or `void` if it returns nothing),
+3. **Method name** and **typed parameters** (e.g., `(double subtotal, double taxRate)`).
 
-When you call a method, the JVM pushes a fresh **Stack Frame** onto the thread's call stack to hold its local variables and parameters:
+When you call a method, the JVM pushes a fresh **Stack Frame** onto the thread's call stack to hold its local primitive variables and parameters:
 
 ```mermaid
 flowchart TD
     subgraph CallStack["Thread Call Stack"]
-        F3["calculateTax() Frame [taxRate = 0.08, subtotal = 100]"]
+        F3["calculateTax() Frame [taxRate = 0.08, subtotal = 100.0]"]
         F2["processOrder() Frame [orderId = 42]"]
-        F1["main() Frame [args]"]
+        F1["main() Frame"]
     end
     F1 --> F2
     F2 --> F3
 ```
 
-When `calculateTax()` returns, its stack frame is instantly destroyed, returning control and the return value to `processOrder()`.
-- **`StackOverflowError`:** Happens if a recursive method calls itself endlessly without a stopping condition, running out of stack memory (we'll cover errors/exceptions in Module 11).
+When `calculateTax()` returns, its stack frame is instantly popped off and destroyed, handing the return value back to `processOrder()`.
+- **`StackOverflowError`:** Happens if a recursive method calls itself endlessly without a stopping condition (base case), running out of stack memory.
 
 ```java
 public class CallStackDemo {
@@ -1233,34 +783,281 @@ public class CallStackDemo {
 }
 ```
 
-### 5.2 Method Overloading
+### 4.2 Method Overloading
 
-In JavaScript, you cannot define two functions with the same name (the second overwrites the first). You simulate different signatures by checking `arguments.length` or optional undefined parameters.
+In JavaScript, you cannot define two functions with the same name (the second overwrites the first). You simulate different signatures by checking `arguments.length` or optional parameters.
 
-In Java, **Method Overloading** is a core compile-time feature. Multiple methods in the same class can share the exact same name, as long as their parameter lists differ in count or types:
+In Java, **Method Overloading** is a built-in feature. Multiple methods in the same class can share the exact same name, as long as their parameter lists differ in **count** or **types**:
 
 ```java
 public class Calculator {
     // Overload 1: Two integers
-    public int add(int a, int b) {
+    public static int add(int a, int b) {
         return a + b;
     }
 
     // Overload 2: Three integers
-    public int add(int a, int b, int c) {
+    public static int add(int a, int b, int c) {
         return a + b + c;
     }
 
     // Overload 3: Two doubles
-    public double add(double a, double b) {
+    public static double add(double a, double b) {
         return a + b;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(add(2, 3));       // Calls Overload 1 -> 5
+        System.out.println(add(1, 2, 3));    // Calls Overload 2 -> 6
+        System.out.println(add(2.5, 3.5));   // Calls Overload 3 -> 6.0
     }
 }
 ```
 
-### 5.3 Varargs (Variable-Length Arguments)
+### 4.3 Early Returns in `void` Methods
 
-Similar to JavaScript rest parameters (`...args`), Java provides **Varargs** (`Type... name`):
+In a `void` method, you do not return a value, but you can use **`return;`** to exit the method early as a guard clause:
+
+```java
+public class PaymentDemo {
+    public static void processTransaction(double amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid amount. Aborting.");
+            return; // Exits the method immediately
+        }
+        System.out.println("Processing payment of $" + amount);
+    }
+
+    public static void main(String[] args) {
+        processTransaction(-10.0); // Prints "Invalid amount. Aborting."
+        processTransaction(49.99); // Prints "Processing payment of $49.99"
+    }
+}
+```
+
+---
+
+### Module 4 Practice Challenges
+
+#### Challenge 4.1: Overloaded Area Calculator
+**Problem:** Write a class `AreaCalculator` with three overloaded `area` methods:
+1. `area(int side)` for a square,
+2. `area(int width, int height)` for a rectangle,
+3. `area(double radius)` for a circle ($3.14159 \times r^2$).
+
+```java
+public class AreaCalculator {
+    public static int area(int side) {
+        return side * side;
+    }
+
+    public static int area(int width, int height) {
+        return width * height;
+    }
+
+    public static double area(double radius) {
+        return 3.14159 * radius * radius;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Square (4): " + area(4));           // 16
+        System.out.println("Rectangle (4x5): " + area(4, 5));   // 20
+        System.out.printf("Circle (3.0): %.2f%n", area(3.0));   // 28.27
+    }
+}
+// Time Complexity: O(1)
+// Space Complexity: O(1)
+```
+
+#### Challenge 4.2: Recursive Factorial (Call Stack Practice)
+**Problem:** Write a recursive method `long factorial(int n)` that computes $n!$ using a base case (`n <= 1`) and a recursive call.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. **Base Case:** If `n <= 1`, return `1L` so recursion stops and doesn't cause a `StackOverflowError`.
+2. **Recursive Step:** Return `n * factorial(n - 1)`. Each call waits on the Call Stack until the base case returns.
+
+```java
+public class FactorialDemo {
+    public static long factorial(int n) {
+        if (n <= 1) {
+            return 1L;
+        }
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("5! = " + factorial(5)); // 120
+        System.out.println("0! = " + factorial(0)); // 1
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(n) - n frames on the Call Stack
+```
+
+#### Challenge 4.3: Prime Range Printer
+**Problem:** Extract a reusable `boolean isPrime(int n)` method, then call it in a loop from `main` to print all prime numbers between `1` and `20`.
+
+```java
+public class PrimeRange {
+    public static boolean isPrime(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        for (int d = 2; d * d <= n; d++) {
+            if (n % d == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        for (int i = 1; i <= 20; i++) {
+            if (isPrime(i)) {
+                System.out.print(i + " "); // 2 3 5 7 11 13 17 19
+            }
+        }
+    }
+}
+// Time Complexity: O(n * sqrt(n))
+// Space Complexity: O(1)
+```
+
+
+---
+
+## Module 5: Arrays (Fixed-Size Arrays & 2D Matrices)
+
+So far, our variables and methods have worked with single values (`int`, `double`, `boolean`, `char`). Now let's look at how Java stores *sequences* of values.
+
+If you're used to JavaScript's `[]` arrays—which automatically grow, shrink, and hold mixed types—Java splits that concept into two tools:
+1. **Fixed-Size Arrays (`int[]`, `double[]`, `char[]`)**: Ultra-fast, fixed-capacity blocks of memory (covered in this module).
+2. **Dynamic Lists (`ArrayList<T>`)**: Resizable lists that feel much closer to JS arrays (covered in Module 10 after we learn OOP and Generics).
+
+### 5.1 Fixed-Size Arrays & Memory Allocation
+
+In JavaScript, an array like `[1, "two", true]` can mix types and resize on the fly. In Java, a standard array is **fixed in capacity** (once created, its length never changes) and **strictly homogeneous** (every item must be the exact same type).
+
+Why does Java keep fixed arrays around? **Speed and memory layout.** Because the size and item type are fixed, Java allocates one **contiguous block of memory**, so jumping to *any* index takes a single instant math step ($O(1)$):
+
+```mermaid
+flowchart LR
+    subgraph ArrayMemory["Contiguous Memory Block for int[4]"]
+        direction LR
+        I0["Index 0: 10<br/>Address 0x1000"]
+        I1["Index 1: 20<br/>Address 0x1004"]
+        I2["Index 2: 30<br/>Address 0x1008"]
+        I3["Index 3: 40<br/>Address 0x100C"]
+    end
+```
+
+$$\text{MemoryAddress}(i) = \text{BaseAddress} + (i \times \text{ElementSize})$$
+
+```java
+// 1. Allocation by size: elements automatically initialize to type defaults (0 for int)
+int[] scores = new int[4];
+scores[0] = 10;
+scores[1] = 20;
+
+// 2. Literal initialization:
+int[] primes = {2, 3, 5, 7, 11};
+int totalPrimes = primes.length; // Array length is a property (.length), NOT a method!
+System.out.println("First prime: " + primes[0] + ", Count: " + totalPrimes);
+```
+
+### 5.2 Looping Over Arrays (`for` & Enhanced `for-each`)
+
+Now that you know what an array is, you can iterate over it in two ways:
+1. **Classic `for` loop:** Use when you need the index `i` (e.g., to modify elements or check neighbors).
+2. **Enhanced `for-each` loop (`for (type item : array)`):** Equivalent to JavaScript's `for...of`—cleanest when you only need to read each value.
+
+```java
+int[] nums = {10, 20, 30, 40};
+
+// 1. Classic index loop (can read and modify elements)
+for (int i = 0; i < nums.length; i++) {
+    System.out.println("Index " + i + ": " + nums[i]);
+}
+
+// 2. Enhanced for-each loop (read-only traversal)
+int sum = 0;
+for (int n : nums) {
+    sum += n;
+}
+System.out.println("Sum: " + sum); // 100
+```
+
+### 5.3 2D Arrays, Matrices & Labeled `break`
+
+Matrices are arrays of arrays. In LeetCode (grid traversal, dynamic programming), 2D arrays are fundamental:
+
+```java
+// 3 rows, 4 columns matrix (all initialized to 0)
+int[][] grid = new int[3][4];
+int rowCount = grid.length;    // 3
+int colCount = grid[0].length; // 4
+
+// Initializing with data:
+int[][] matrix = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+int cell = matrix[1][2]; // Row 1, Col 2 -> 6
+```
+
+**Labeled `break` for 2D Search:**
+A normal `break` only exits the *inner* loop. When searching a 2D matrix, you can label the outer loop to break out of **both** loops at once:
+
+```java
+int target = 5;
+searchMatrix:
+for (int r = 0; r < matrix.length; r++) {
+    for (int c = 0; c < matrix[r].length; c++) {
+        if (matrix[r][c] == target) {
+            System.out.println("Found at row " + r + ", col " + c);
+            break searchMatrix; // Breaks BOTH loops instantly!
+        }
+    }
+}
+```
+
+### 5.4 Array Utilities (`java.util.Arrays`)
+
+Directly printing an array (`System.out.println(arr)`) prints an internal hash like `[I@28d93b30` instead of the numbers. Always use the helper methods in `java.util.Arrays`:
+
+```java
+import java.util.Arrays;
+
+public class ArraysDemo {
+    public static void main(String[] args) {
+        int[] arr = {5, 3, 8, 1, 2};
+
+        // 1. In-place sorting (O(n log n))
+        Arrays.sort(arr); // [1, 2, 3, 5, 8]
+
+        // 2. Readable string representation:
+        System.out.println(Arrays.toString(arr)); // "[1, 2, 3, 5, 8]"
+
+        // 3. Deep string representation for 2D arrays:
+        int[][] grid = {{1, 2}, {3, 4}};
+        System.out.println(Arrays.deepToString(grid)); // "[[1, 2], [3, 4]]"
+
+        // 4. Binary search (array MUST be sorted first!):
+        int index = Arrays.binarySearch(arr, 5); // 3
+
+        // 5. Copy array:
+        int[] copy = Arrays.copyOf(arr, arr.length);
+
+        // 6. Fill array with a specific value:
+        Arrays.fill(copy, -1); // [-1, -1, -1, -1, -1]
+    }
+}
+```
+
+### 5.5 Varargs (Variable-Length Arguments)
+
+Similar to JavaScript rest parameters (`...args`), Java provides **Varargs** (`Type... name`) so a method can accept any number of arguments of that type. Under the hood, Java packs those arguments into a standard array (`int[] nums`):
 
 ```java
 public class MathUtils {
@@ -1274,9 +1071,9 @@ public class MathUtils {
     }
 
     public static void main(String[] args) {
-        sum(1, 2, 3);    // 6
-        sum(10, 20);      // 30
-        sum();            // 0 (nums is an empty array int[0])
+        System.out.println(sum(1, 2, 3)); // 6
+        System.out.println(sum(10, 20));  // 30
+        System.out.println(sum());        // 0 (nums is an empty int[0])
     }
 }
 ```
@@ -1284,82 +1081,46 @@ public class MathUtils {
 > [!IMPORTANT]
 > **Varargs Rules:**
 > 1. A method can have only **one** varargs parameter.
-> 2. The varargs parameter **must be the last parameter** in the signature (`void log(String tag, int level, String... messages)`).
-
-
-### 5.4 Early Returns in `void` Methods
-
-In a `void` method, you do not return a value, but you can use **`return;`** to terminate method execution early as a guard clause:
-
-```java
-public void processTransaction(double amount) {
-    if (amount <= 0) {
-        System.err.println("Invalid amount. Aborting.");
-        return; // Exits the method immediately
-    }
-    System.out.println("Processing payment of $" + amount);
-}
-```
-
-### 5.5 Null Safety & `Optional<T>` (Java 8+)
-
-In Java, returning `null` from a method forces the caller to write defensive `if (res != null)` checks everywhere. Forgetting to do so results in a runtime crash (`NullPointerException`).
-
-To make "might be missing" explicit in a method's return type, modern Java uses **`Optional<T>`** — think of it as a safe box that either holds a value or is empty. (Here `<String>` means "an `Optional` box that holds a `String`" — we'll cover `<T>` Generics in Module 9.)
-
-```java
-import java.util.Optional;
-
-public class UserRepository {
-    public Optional<String> findEmailById(String userId) {
-        if ("user123".equals(userId)) {
-            return Optional.of("user@example.com"); // Box contains a value
-        }
-        return Optional.empty(); // Explicitly empty box (no null!)
-    }
-}
-```
-
-**Consuming `Optional` Safely:**
-```java
-Optional<String> emailOpt = repo.findEmailById("user123");
-
-// 1. Simple beginner-friendly check:
-if (emailOpt.isPresent()) {
-    System.out.println("Found: " + emailOpt.get());
-}
-
-// 2. Fallback default if absent:
-String email = emailOpt.orElse("default@example.com");
-
-// 3. Preview of Module 11 & 12 (Lambdas '->' and Method References '::'):
-// Compute fallback lazily (only runs if empty):
-String emailLazy = emailOpt.orElseGet(() -> fetchDefaultFromConfig());
-
-// Throw an exception if absent:
-String userEmail = emailOpt.orElseThrow(() -> new IllegalArgumentException("User not found"));
-
-// Transform the value if present:
-emailOpt.map(String::toUpperCase)
-        .ifPresent(System.out::println);
-```
+> 2. The varargs parameter **must be the last parameter** in the signature (`void log(int level, int... codes)`).
 
 ---
 
 ### Module 5 Practice Challenges
 
-#### Challenge 5.1 (LeetCode 704): Binary Search with Midpoint Overflow Protection
+#### Challenge 5.1 (LeetCode 136): Single Number
+**Problem:** Given a non-empty array of integers `nums`, every element appears twice except for one unique element. Find that single one in $O(n)$ time and $O(1)$ extra space.
+
+**Thought Process & Strategy (Step-by-Step):**
+1. **Recognize Duplicate Cancellation:** XORing identical numbers cancels them out ($x \oplus x = 0$).
+2. **Retain the Unique Value:** Because $x \oplus 0 = x$, the single unique element remains in `result`.
+3. **Iterate with `for-each`:** Loop through `nums` applying `result ^= num`.
+
+```java
+public class SingleNumber {
+    public static int findSingleNumber(int[] nums) {
+        int result = 0;
+        for (int num : nums) {
+            result ^= num;
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {4, 1, 2, 1, 2};
+        System.out.println("Single number: " + findSingleNumber(nums)); // 4
+    }
+}
+// Time Complexity: O(n) - Single pass through array
+// Space Complexity: O(1) - Single variable storage
+```
+
+#### Challenge 5.2 (LeetCode 704): Binary Search with Midpoint Overflow Protection
 **Problem:** Given a sorted array of integers `nums` and a `target` value, write a method `search(int[] nums, int target)` that returns the index of target if found, or `-1` if not found, in $O(\log n)$ runtime.
 
 **Thought Process & Strategy (Step-by-Step):**
-1. **Precondition:** Input array is sorted in ascending order.
-2. **Maintain Boundaries:** Use `left = 0` and `right = nums.length - 1`.
-3. **Midpoint Overflow Protection:** In Java, writing `(left + right) / 2` causes integer overflow if `left + right > 2,147,483,647`. Writing `left + (right - left) / 2` avoids overflow.
-4. **Halve Search Range:** Compare `nums[mid]` to target:
-   - If equal: return `mid`.
-   - If smaller: target is in right half (`left = mid + 1`).
-   - If larger: target is in left half (`right = mid - 1`).
-5. **Exit Condition:** If `left > right`, target is absent; return `-1`.
+1. **Maintain Boundaries:** Use `left = 0` and `right = nums.length - 1`.
+2. **Midpoint Overflow Protection:** Writing `(left + right) / 2` can overflow `int` if both are large; `left + (right - left) / 2` is mathematically identical and overflow-safe.
+3. **Halve Search Range:** Compare `nums[mid]` to `target` and move `left` or `right`.
 
 ```java
 public class BinarySearch {
@@ -1368,20 +1129,18 @@ public class BinarySearch {
         int right = nums.length - 1;
 
         while (left <= right) {
-            // CRITICAL: Writing (left + right) / 2 can OVERFLOW the 32-bit int limit if both are large!
-            // Using left + (right - left) / 2 is mathematically identical and overflow-safe.
             int mid = left + (right - left) / 2;
 
             if (nums[mid] == target) {
-                return mid; // Target located
+                return mid;
             } else if (nums[mid] < target) {
-                left = mid + 1; // Discard left half
+                left = mid + 1;
             } else {
-                right = mid - 1; // Discard right half
+                right = mid - 1;
             }
         }
 
-        return -1; // Target not present
+        return -1;
     }
 
     public static void main(String[] args) {
@@ -1390,287 +1149,12 @@ public class BinarySearch {
         System.out.println("Index of 2: " + search(sorted, 2)); // -1
     }
 }
-// Time Complexity: O(log n) - Search space halved at each iteration
-// Space Complexity: O(1) - Constant auxiliary pointers
-```
-
-#### Challenge 5.2: Safe Configuration Lookup Pipeline
-**Problem:** Implement a service that retrieves a user's role from a configuration map, strips surrounding whitespace, transforms it to uppercase, and returns a fallback `"GUEST"` if the role is missing or empty.
-
-```java
-import java.util.Map;
-import java.util.Optional;
-
-public class ConfigService {
-    private final Map<String, String> userRoles = Map.of(
-        "admin_user", "  administrator ",
-        "editor_user", " editor "
-    );
-
-    public String resolveUserRole(String userId) {
-        return Optional.ofNullable(userRoles.get(userId)) // Wraps potential null in Optional
-            .map(String::trim)                            // Trim leading/trailing whitespace
-            .filter(role -> !role.isEmpty())              // Discard if empty string
-            .map(String::toUpperCase)                     // Convert to uppercase
-            .orElse("GUEST");                             // Safe default fallback
-    }
-
-    public static void main(String[] args) {
-        ConfigService svc = new ConfigService();
-        System.out.println(svc.resolveUserRole("admin_user"));   // "ADMINISTRATOR"
-        System.out.println(svc.resolveUserRole("unknown_user")); // "GUEST"
-    }
-}
-// Time Complexity: O(1) map lookup
+// Time Complexity: O(log n)
 // Space Complexity: O(1)
 ```
 
-
----
-
-## Module 6: Arrays & Core Data Structures
-
-So far, our variables and methods have worked with single values (`int`, `String`, `boolean`). Now let's look at how Java stores *lists* of values.
-
-If you're used to JavaScript's `[]` arrays—which automatically grow, shrink, and hold mixed types—Java splits that concept into two tools:
-1. **Primitive/Fixed Arrays (`int[]`, `String[]`)**: Ultra-fast, fixed-size blocks of memory.
-2. **Dynamic Lists (`ArrayList<T>`)**: Resizable lists that feel much closer to JS arrays.
-
-### 6.1 Fixed-Size Arrays & Memory Allocation
-
-In JavaScript, an array like `[1, "two", true]` can mix types and resize on the fly. In Java, a standard array is **fixed in capacity** (once created, its length never changes) and **strictly homogeneous** (every item must be the exact same type).
-
-Why does Java keep fixed arrays around? **Speed and memory layout.** Because the size and item type are fixed, Java allocates one **contiguous block of memory** on the Heap, so jumping to *any* index takes a single instant math step ($O(1)$):
-
-```mermaid
-flowchart LR
-    subgraph ArrayMemory["Contiguous Heap Memory Block for int[4]"]
-        direction LR
-        I0["Index 0: 10<br/>Address 0x1000"]
-        I1["Index 1: 20<br/>Address 0x1004"]
-        I2["Index 2: 30<br/>Address 0x1008"]
-        I3["Index 3: 40<br/>Address 0x100C"]
-    end
-```
-
-Because elements are stored in a **contiguous block of memory**, accessing any index is a constant-time $O(1)$ calculation:
-$$\text{MemoryAddress}(i) = \text{BaseAddress} + (i \times \text{ElementSize})$$
-
-```java
-// Allocation: specifies size; elements initialize to type defaults (0 for int)
-int[] scores = new int[4];
-scores[0] = 10;
-scores[1] = 20;
-
-// Literal initialization:
-String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri"};
-int totalDays = days.length; // Array length is a public final field, NOT a method!
-```
-
-### 6.2 2D Arrays & Matrices
-
-Matrices are arrays of arrays. In LeetCode (grid traversal, dynamic programming), 2D arrays are fundamental:
-
-```java
-// 3 rows, 4 columns matrix
-int[][] grid = new int[3][4];
-
-int rowCount = grid.length;       // 3
-int colCount = grid[0].length;    // 4
-
-// Initializing with data:
-int[][] matrix = {
-    {1, 2, 3},
-    {4, 5, 6},
-    {7, 8, 9}
-};
-int cell = matrix[1][2]; // Row 1, Col 2 -> 6
-```
-
-### 6.3 Array Utilities (`java.util.Arrays`)
-
-Directly printing an array (`System.out.println(matrix)`) prints its internal class hash (e.g. `[[I@28d93b30`). Always use the static helper methods in `java.util.Arrays`:
-
-```java
-import java.util.Arrays;
-
-int[] arr = {5, 3, 8, 1, 2};
-
-// 1. In-place sorting (Dual-Pivot Quicksort: O(n log n))
-Arrays.sort(arr); // [1, 2, 3, 5, 8]
-
-// 2. Readable string representation:
-System.out.println(Arrays.toString(arr)); // "[1, 2, 3, 5, 8]"
-
-// 3. Deep string representation for multidimensional arrays:
-int[][] grid = {{1, 2}, {3, 4}};
-System.out.println(Arrays.deepToString(grid)); // "[[1, 2], [3, 4]]"
-
-// 4. Binary search (array MUST be sorted first!):
-int index = Arrays.binarySearch(arr, 5); // 3
-
-// 5. Fill array with a specific value:
-Arrays.fill(arr, -1); // [-1, -1, -1, -1, -1]
-
-// 6. Deep copy:
-int[] copy = Arrays.copyOf(arr, arr.length);
-```
-
-### 6.4 Dynamic Arrays: `ArrayList<T>` vs. Primitive Arrays
-
-When you need an array that grows and shrinks dynamically, use **`ArrayList<T>`**:
-
-| Feature | Primitive Array (`int[]`) | `ArrayList<T>` |
-|---|---|---|
-| **Capacity** | Fixed at creation | Dynamically resizes automatically ($1.5\times$ growth) |
-| **Primitives** | Stores raw primitives directly (`int`) | Requires Wrapper classes (`Integer`) |
-| **Performance** | Maximum speed, zero object overhead | Slight overhead due to object wrappers |
-| **Length** | `arr.length` (field) | `list.size()` (method) |
-| **Element Access** | `arr[i]` | `list.get(i)` and `list.set(i, val)` |
-
-```java
-import java.util.ArrayList;
-import java.util.List;
-
-// 'List' is the general list interface and 'ArrayList' is the resizable array implementation
-// (We'll cover interfaces in Module 8 and <String> generics in Module 9)
-List<String> fruits = new ArrayList<>();
-fruits.add("Apple");
-fruits.add("Banana");
-fruits.add(0, "Mango"); // Insert at index 0 (shifts elements right: O(n))
-
-fruits.remove(1); // Removes "Apple"
-String item = fruits.get(0); // "Mango"
-boolean exists = fruits.contains("Banana"); // true
-```
-
-### 6.5 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`
-
-On LeetCode, nearly every Linked List and Binary Tree question uses small helper classes. In JavaScript, you can create a node with a plain object literal `{ val: 1, next: null }`. In Java, every object needs a `class` blueprint (we'll cover classes, fields, and constructors in detail in Module 7):
-
-#### 1. Singly-Linked List: `ListNode`
-```java
-public class ListNode {
-    public int val;
-    public ListNode next;
-
-    public ListNode() {}
-    public ListNode(int val) { this.val = val; }
-    public ListNode(int val, ListNode next) { this.val = val; this.next = next; }
-}
-```
-
-**The Sentinel / Dummy Head Pattern (LeetCode Essential):**
-When building or modifying linked lists (e.g. LeetCode 21: Merge Two Sorted Lists), always initialize a **Dummy Head** to avoid edge-case checks for empty lists:
-```java
-ListNode dummy = new ListNode(0); // Placeholder start
-ListNode current = dummy;
-// current.next = new ListNode(value); current = current.next;
-return dummy.next; // Returns the real head of the new list
-```
-
-#### 2. Binary Tree: `TreeNode`
-```java
-public class TreeNode {
-    public int val;
-    public TreeNode left;
-    public TreeNode right;
-
-    public TreeNode() {}
-    public TreeNode(int val) { this.val = val; }
-    public TreeNode(int val, TreeNode left, TreeNode right) {
-        this.val = val;
-        this.left = left;
-        this.right = right;
-    }
-}
-```
-
-**Standard Level-Order Traversal (BFS) using a Queue:**
-*(Note: `Queue` and `ArrayDeque` are Java's built-in queue types — we'll explore them in Module 10.)*
-```java
-import java.util.ArrayDeque;
-import java.util.Queue;
-
-public void levelOrder(TreeNode root) {
-    if (root == null) return;
-
-    Queue<TreeNode> queue = new ArrayDeque<>();
-    queue.offer(root);
-
-    while (!queue.isEmpty()) {
-        int levelSize = queue.size();
-        for (int i = 0; i < levelSize; i++) {
-            TreeNode node = queue.poll();
-            System.out.print(node.val + " ");
-
-            if (node.left != null) queue.offer(node.left);
-            if (node.right != null) queue.offer(node.right);
-        }
-        System.out.println(); // Next level
-    }
-}
-```
-
----
-
-### Module 6 Practice Challenges
-
-#### Challenge 6.1 (LeetCode 1): Two Sum
-**Problem:** Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`. Assume exactly one solution exists, and you cannot use the same element twice.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Complement Formulation:** For any number $x$, we require $complement = target - x$.
-2. **Hash Table Lookup:** Rather than checking all pairs in $O(n^2)$ time, store visited numbers in a `HashMap<Integer, Integer>` (Java's key-value dictionary, like a JS `Map` or `{}` — covered in Module 10).
-3. **One-Pass Scan:** For each element at index `i`:
-   - Check if `complement` is already in the map.
-   - If found: return `[map.get(complement), i]` immediately.
-   - If not found: record `map.put(nums[i], i)`.
-
-```java
-import java.util.HashMap;
-import java.util.Map;
-
-public class TwoSum {
-    public static int[] twoSum(int[] nums, int target) {
-        // Map to store: number -> index
-        Map<Integer, Integer> complementMap = new HashMap<>();
-
-        for (int i = 0; i < nums.length; i++) {
-            int currentNum = nums[i];
-            int complement = target - currentNum;
-
-            // Check if complement was already seen in our forward pass
-            if (complementMap.containsKey(complement)) {
-                return new int[] { complementMap.get(complement), i };
-            }
-
-            // Record current number and its index
-            complementMap.put(currentNum, i);
-        }
-
-        throw new IllegalArgumentException("No two sum solution found");
-    }
-
-    public static void main(String[] args) {
-        int[] nums = {2, 7, 11, 15};
-        int[] result = twoSum(nums, 9);
-        System.out.println("Indices: [" + result[0] + ", " + result[1] + "]"); // [0, 1]
-    }
-}
-// Time Complexity: O(n) - Single linear pass
-// Space Complexity: O(n) - Stores up to n elements in HashMap
-```
-
-#### Challenge 6.2 (LeetCode 53): Maximum Subarray (Kadane's Algorithm)
-**Problem:** Given an integer array `nums`, find the subarray with the largest sum, and return its sum.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Dynamic Programming Decision:** At each element `nums[i]`, decide whether to:
-   - Add `nums[i]` to the existing running subarray sum.
-   - Or discard the previous negative sum and start a fresh subarray at `nums[i]`.
-   - Formula: `currentSum = Math.max(nums[i], currentSum + nums[i])`.
-2. **Maintain Global Max:** Update `maxSoFar = Math.max(maxSoFar, currentSum)` at each iteration.
+#### Challenge 5.3 (LeetCode 53): Maximum Subarray (Kadane's Algorithm)
+**Problem:** Given an integer array `nums`, find the contiguous subarray with the largest sum, and return its sum.
 
 ```java
 public class MaxSubarray {
@@ -1678,12 +1162,9 @@ public class MaxSubarray {
         int maxSoFar = nums[0];
         int currentRunningSum = nums[0];
 
-        // Traverse starting from second element
         for (int i = 1; i < nums.length; i++) {
-            // Decision: Start a fresh subarray at nums[i], or extend the existing subarray?
+            // Either start a fresh subarray at nums[i], or extend the existing one
             currentRunningSum = Math.max(nums[i], currentRunningSum + nums[i]);
-
-            // Update overall global maximum
             maxSoFar = Math.max(maxSoFar, currentRunningSum);
         }
 
@@ -1692,30 +1173,291 @@ public class MaxSubarray {
 
     public static void main(String[] args) {
         int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
-        System.out.println("Max subarray sum: " + maxSubArray(nums)); // 6 (Subarray [4, -1, 2, 1])
+        System.out.println("Max subarray sum: " + maxSubArray(nums)); // 6
     }
 }
-// Time Complexity: O(n) - One pass over array
-// Space Complexity: O(1) - Two tracking integer variables
+// Time Complexity: O(n)
+// Space Complexity: O(1)
 ```
 
 
 ---
 
-## Module 7: Object-Oriented Programming Foundations
+## Module 6: Strings & Text Manipulation
 
-Throughout Modules 1–6, we've been *using* Java's built-in classes like `Scanner`, `String`, and `ArrayList`, and we've previewed custom objects like `User`, `ListNode`, and `TreeNode`. Now it's time to learn how to **design and build your own classes** from scratch.
+Now that you know primitives, control flow, methods, and arrays (like `char[]`), let's look at how Java handles text with **`String`**.
+
+### 6.1 `String` is an Immutable Object
+
+In JavaScript, strings feel like simple primitive values. In Java, `String` (notice the capital `S`) is a full **class** (`java.lang.String`), which means every string is an **object** rather than a raw primitive.
+
+More importantly, Java strings are **strictly immutable**: once a `String` is created, its characters can never be changed. Calling a method like `.concat()` or `.toUpperCase()` doesn't edit the original string—it creates and returns a **brand-new `String` object**:
+
+```java
+String str = "Hello";
+str.concat(", World!"); // Creates a NEW String "Hello, World!", but we didn't save it!
+System.out.println(str); // Still prints "Hello"
+
+str = str.concat(", World!"); // Reassigns 'str' to point to the new String
+System.out.println(str);      // Now prints "Hello, World!"
+```
+
+### 6.2 The String Constant Pool & Equality (`.equals()` vs `==`)
+
+Because strings are used everywhere, Java has a clever memory-saving trick called the **String Constant Pool**: when you write string literals like `"java"`, Java stores only *one* shared copy in the pool. If you force a brand-new object with `new String("java")`, it gets its own separate location in memory:
+
+```mermaid
+flowchart TD
+    subgraph Variables["Variables"]
+        s1["s1 = 'java'"]
+        s2["s2 = 'java'"]
+        s3["s3 = new String('java')"]
+    end
+    subgraph Memory["Memory"]
+        subgraph Pool["String Constant Pool"]
+            P["'java' at address 0x100"]
+        end
+        Obj["Separate String at address 0x200<br/>'java'"]
+    end
+    s1 -->|"reuses"| P
+    s2 -->|"reuses"| P
+    s3 -->|"forced new instance"| Obj
+```
+
+> [!WARNING]
+> **⚠️ The String `==` Trap:**
+> - `s1 == s2` is `true` because both literals share the exact same memory address `0x100`.
+> - `s1 == s3` is **`false`** because `==` compares memory addresses, and `s3` is at `0x200`.
+> - `s1.equals(s3)` is **`true`** because `.equals()` compares the actual characters inside!
+> **Always use `.equals()` or `.equalsIgnoreCase()` for string comparisons.**
+
+### 6.3 Essential LeetCode String Methods
+
+Mastering these methods is critical for solving coding interview questions in Java:
+
+```java
+String s = "LeetCode Java";
+
+// 1. Character at index (0-indexed)
+char c = s.charAt(0); // 'L'
+
+// 2. Length of the string (Method call with parentheses, unlike array .length!)
+int len = s.length(); // 13
+
+// 3. Convert to a character array (great for in-place two-pointer problems!)
+char[] chars = s.toCharArray(); // ['L', 'e', 'e', 't', ...]
+
+// 4. Substring extraction: substring(startIndex, endIndexExclusive)
+String sub = s.substring(0, 4); // "Leet"
+
+// 5. Index search
+int idx = s.indexOf("Code"); // 4 (-1 if not found)
+
+// 6. Trimming & Case conversion
+String trimmed = "  abc  ".trim(); // "abc"
+String lower = s.toLowerCase();    // "leetcode java"
+
+// 7. Converting numbers/chars to String
+String strVal = String.valueOf(123); // "123"
+```
+
+### 6.4 Common String Utility Methods
+
+```java
+String text = "Java,Python,JavaScript";
+
+// 1. Splitting by delimiter (returns a String[] array)
+String[] parts = text.split(","); // ["Java", "Python", "JavaScript"]
+
+// 2. Joining elements with a delimiter (Java 8+)
+String joined = String.join(" | ", parts); // "Java | Python | JavaScript"
+
+// 3. Substring existence checks
+boolean hasJava = text.contains("Java");  // true
+boolean starts = text.startsWith("Java"); // true
+boolean ends = text.endsWith("Script");   // true
+
+// 4. Replacing characters or substrings (returns a new String)
+String replaced = text.replace("Python", "Go"); // "Java,Go,JavaScript"
+```
+
+> [!NOTE]
+> **Regex Warning with `.split()`:**
+> `split()` takes a regular expression. To split on a period `.` or pipe `|` (special regex characters), escape them with double backslashes: `text.split("\\.")`.
+
+### 6.5 High-Performance Text Assembly: `StringBuilder`
+
+Because Strings are immutable, concatenating strings in a `for` loop with `+` has an $O(n^2)$ time complexity due to creating a new copy at every step:
+
+```java
+// SLOW (Anti-pattern): Allocates 10,000 temporary String objects
+String s = "";
+for (int i = 0; i < 10000; i++) {
+    s += i;
+}
+
+// FAST (Best Practice): O(n) time, single dynamically resizing mutable buffer
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 10000; i++) {
+    sb.append(i);
+}
+String result = sb.toString();
+```
+
+**Common `StringBuilder` Operations:**
+```java
+StringBuilder builder = new StringBuilder("Java");
+builder.append("Script");    // "JavaScript" (adds to the end)
+builder.insert(0, "Learn "); // "Learn JavaScript" (inserts at index 0)
+builder.deleteCharAt(5);     // "LearnJavaScript" (removes char at index 5)
+builder.setCharAt(0, 'l');   // "learnJavaScript" (updates char at index 0)
+builder.reverse();           // "tpircSavaJnrael" (reverses in-place — LeetCode favorite!)
+String finalStr = builder.toString();
+```
+
+### 6.6 Modern Text Blocks (Java 15+)
+
+Similar to JavaScript template literals (backticks `` ` ``), Java 15 provides **Text Blocks** using triple double quotes:
+
+```java
+String json = """
+    {
+        "name": "Alex",
+        "role": "Engineer",
+        "active": true
+    }
+    """;
+```
+The compiler detects the indentation of the closing delimiter and automatically strips incidental leading whitespace.
+
+---
+
+### Module 6 Practice Challenges
+
+#### Challenge 6.1 (LeetCode 125): Valid Palindrome
+**Problem:** A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Implement `isPalindrome(String s)`.
+
+```java
+public class ValidPalindrome {
+    public static boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length() - 1;
+
+        while (left < right) {
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
+
+            char leftChar = Character.toLowerCase(s.charAt(left));
+            char rightChar = Character.toLowerCase(s.charAt(right));
+
+            if (leftChar != rightChar) {
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+        String test = "A man, a plan, a canal: Panama";
+        System.out.println("Is palindrome: " + isPalindrome(test)); // true
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+```
+
+#### Challenge 6.2 (LeetCode 242): Valid Anagram
+**Problem:** Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise. Assume strings contain only lowercase English letters.
+
+```java
+public class ValidAnagram {
+    public static boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        int[] counts = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            counts[s.charAt(i) - 'a']++;
+            counts[t.charAt(i) - 'a']--;
+        }
+
+        for (int count : counts) {
+            if (count != 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAnagram("anagram", "nagaram")); // true
+        System.out.println(isAnagram("rat", "car"));         // false
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+```
+
+#### Challenge 6.3: Run-Length String Compression
+**Problem:** Compress a string like `"aaabbc"` into `"a3b2c1"` using `StringBuilder`. If the input is empty, return `""`.
+
+```java
+public class StringCompressor {
+    public static String compress(String s) {
+        if (s.length() == 0) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int count = 1;
+
+        for (int i = 1; i <= s.length(); i++) {
+            if (i < s.length() && s.charAt(i) == s.charAt(i - 1)) {
+                count++;
+            } else {
+                sb.append(s.charAt(i - 1)).append(count);
+                count = 1;
+            }
+        }
+
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(compress("aaabbc")); // "a3b2c1"
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(n)
+```
+
+
+---
+
+## Module 7: Object-Oriented Programming Foundations & Memory
+
+Throughout Modules 1–6, we've been *using* Java's built-in classes like `String` and `StringBuilder`. Now it's time to learn how to **design and build your own classes** from scratch, and to understand how Java manages objects in memory (**Stack vs. Heap**, **Pass-by-Value**, and **Garbage Collection**).
 
 In JavaScript, you can create an object on the fly with `{ balance: 100 }`. In Java, **every object starts with a `class`**—a blueprint that defines what data (fields) an object holds and what actions (methods) it can perform.
 
 ### 7.1 Classes, Fields, Constructors & `this`
 
-A **Class** is the blueprint, and an **Object** is a concrete instance built from that blueprint on the Heap using `new`. When you call `new BankAccount(...)`, Java runs a special setup method called a **constructor** to initialize the object's starting state.
+A **Class** is the blueprint, and an **Object** is a concrete instance built from that blueprint using `new`. When you call `new BankAccount(...)`, Java runs a special setup method called a **constructor** to initialize the object's starting state.
 
 > [!NOTE]
 > **The Default 0-Argument Constructor Rule:**
 > If you write **no constructors** in your class, the Java compiler automatically inserts an invisible `public ClassName() {}` constructor.
-> However, the moment you declare **any constructor with parameters**, Java **removes** that default constructor! If you still need a 0-arg constructor (e.g., for JSON libraries like Jackson), you must write it yourself.
+> However, the moment you declare **any constructor with parameters**, Java **removes** that default constructor! If you still need a 0-arg constructor, you must write it yourself.
 
 ```java
 public class BankAccount {
@@ -1748,16 +1490,95 @@ public class BankAccount {
 }
 ```
 
-### 7.2 Access Modifiers & Encapsulation
+### 7.2 Stack vs. Heap Memory & Pass-by-Value Mechanics
 
-Encapsulation hides the internal state of an object and enforces invariants through method boundaries. Java provides four access levels:
+Now that you know how objects are created with `new`, let's see *where* they live in memory:
+- The **Stack** is a fast, small workbench for the currently running method. It holds local primitive values directly (`int age = 25`), plus *bookmarks* (memory addresses) pointing to objects.
+- The **Heap** is a large shared warehouse where **all Objects** (like `BankAccount` or `User`) are actually built and stored.
+
+```mermaid
+flowchart LR
+    subgraph Stack["Stack Memory (Thread-Local, Fast)"]
+        direction TB
+        S1["int age = 25<br/>(Stores literal binary value)"]
+        S2["userRef = 0x7B02<br/>(Stores 64-bit Memory Address)"]
+    end
+    subgraph Heap["Heap Memory (Shared, Managed by GC)"]
+        H1["User Object Instance<br/>at 0x7B02<br/>{ name: 'Alice' }"]
+    end
+    S2 -->|"points to reference"| H1
+```
+
+> [!IMPORTANT]
+> **Java is 100% Pass-By-Value.**
+> When you pass an argument to a method, Java **always copies the value** on the Stack:
+> - For primitives (like `int`), Java copies the raw number. Changing the copy inside the method does **not** change the original.
+> - For objects (like `User`), Java copies the **memory address**, NOT the object itself. So both variables point to the exact same object on the Heap!
+
+```java
+class User {
+    String name;
+    User(String name) { this.name = name; }
+}
+
+public class PassByValueDemo {
+    public static void modifyPrimitive(int x) {
+        x = 999; // Only modifies the local copy; original variable is unchanged
+    }
+
+    public static void modifyObjectState(User u) {
+        u.name = "Alice"; // Follows the copied address and mutates the shared User on the Heap!
+    }
+
+    public static void reassignObject(User u) {
+        u = new User("Charlie"); // Points local 'u' to a new User; caller still points to "Alice"!
+    }
+
+    public static void main(String[] args) {
+        int num = 10;
+        modifyPrimitive(num);
+        System.out.println(num); // Prints 10 (unchanged!)
+
+        User person = new User("Bob");
+        modifyObjectState(person);
+        System.out.println(person.name); // Prints "Alice" (mutated!)
+
+        reassignObject(person);
+        System.out.println(person.name); // Still prints "Alice"!
+    }
+}
+```
+
+### 7.3 Variable Initialization Rules: Local vs. Instance Fields
+
+In Module 2.5, we saw that **local variables** inside a method never get default values. **Instance fields** (variables declared directly inside a class) follow a different rule:
+
+- **Instance Fields (Inside a class):** The JVM automatically initializes them to defaults (`0` for numbers, `false` for booleans, `null` for objects).
+- **Local Variables (Inside a method):** Never initialized by the JVM; reading before assigning causes a compile error.
+
+```java
+public class FieldInitDemo {
+    int count;       // Instance field: defaults to 0
+    boolean active;  // Instance field: defaults to false
+    String label;    // Instance field: defaults to null
+
+    public static void main(String[] args) {
+        FieldInitDemo demo = new FieldInitDemo();
+        System.out.println(demo.count + ", " + demo.active + ", " + demo.label); // 0, false, null
+    }
+}
+```
+
+### 7.4 Access Modifiers & Encapsulation
+
+Encapsulation hides the internal state of an object and enforces rules through method boundaries. Java provides four access levels:
 
 | Modifier | Visibility Scope | Best Used For |
 |---|---|---|
 | **`private`** | Inside the class only | All instance fields, private helpers |
 | *(default / package-private)* | Inside the same folder/package | Package-internal utilities |
 | **`protected`** | Same package + Subclasses | Methods intended to be customized by children |
-| **`public`** | Everywhere across the application | API contracts, DTOs, public services |
+| **`public`** | Everywhere across the application | Public APIs, services, constructors |
 
 ```java
 public class UserAccount {
@@ -1769,93 +1590,90 @@ public class UserAccount {
         this.password = password;
     }
 
-    // Public method provides controlled access to private data
     public boolean checkPassword(String attempt) {
         return this.password.equals(attempt);
     }
-}
 
-// In another class:
-UserAccount acc = new UserAccount("alex", "secret123");
-System.out.println(acc.username); // OK: 'username' is public
-// System.out.println(acc.password); // COMPILE ERROR: 'password' has private access!
-System.out.println(acc.checkPassword("secret123")); // OK: returns true
+    public static void main(String[] args) {
+        UserAccount acc = new UserAccount("alex", "secret123");
+        System.out.println(acc.username); // OK: 'username' is public
+        // System.out.println(acc.password); // COMPILE ERROR if accessed from another class!
+        System.out.println(acc.checkPassword("secret123")); // true
+    }
+}
 ```
 
-### 7.3 `static` Context vs. Instance Context
+### 7.5 `static` Context vs. Instance Context
 
-Remember `public static void main` from Module 1.2? Now you can see *why* `static` matters. Every field or method in a class falls into one of two buckets:
+Remember `public static void main` from Module 1.2? Now you can see *why* `static` matters:
 - **`static` members** belong to the **Class Blueprint itself**—there is only *one* shared copy for the entire program (great for counters, constants, or utility methods like `Math.max()`).
 - **Instance members** belong to each individual **Object** created with `new`—every object gets its own copy.
 
 ```java
 public class Session {
-    public static int activeSessionCount = 0; // Shared counter
-    public String sessionId;                   // Unique per instance
+    public static int activeSessionCount = 0; // Shared across all Sessions
+    public String sessionId;                   // Unique per Session object
 
     public Session(String id) {
         this.sessionId = id;
-        activeSessionCount++; // Increments shared global counter
+        activeSessionCount++;
     }
 }
 ```
 
 > [!NOTE]
 > **Why `static` methods cannot access `this` or instance fields:**
-> Static methods run without any object instance. Since no instance exists, calling `this.sessionId` from a static method produces a compile error: *"non-static variable cannot be referenced from a static context"*.
+> Static methods run without any object instance. Calling `this.sessionId` from a `static` method produces a compile error: *"non-static variable cannot be referenced from a static context"*.
 
-### 7.4 Modern Data Carriers: Records (Java 16+)
+### 7.6 Garbage Collection & GC Roots (How Memory Is Freed)
 
-In JavaScript, creating a data holder is as easy as `{ id: 1, name: "Alex" }`. In traditional Java, creating a simple Data Transfer Object (DTO) required writing:
-- `private final` fields
-- Constructor
-- Getters for every field
-- `equals()` and `hashCode()`
-- `toString()`
-
-Modern Java introduces **`record`**, eliminating this boilerplate:
-
-```java
-// One single line defines an immutable data carrier!
-public record UserDto(String id, String name, String email) {}
-
-// Usage:
-UserDto user = new UserDto("101", "Alex", "alex@mail.com");
-System.out.println(user.name());  // Accessor method (omits 'get' prefix)
-System.out.println(user.email());
-System.out.println(user);         // UserDto[id=101, name=Alex, email=alex@mail.com]
-```
-Records are automatically `final`, provide value-based `.equals()` and `.hashCode()`, and prevent field mutation.
-
-### 7.5 The `equals()` and `hashCode()` Contract
-
-Every class in Java inherits from `java.lang.Object`. By default:
-- `equals()` checks if two references share the same memory address (`this == obj`).
-- `hashCode()` returns an integer derived from the object's internal memory address.
+In C/C++, developers must manually free memory. Like JavaScript, Java frees unused Heap objects automatically using the **Garbage Collector (GC)** via **Tracing Reachability from GC Roots**:
 
 ```mermaid
 flowchart TD
-    K["Key: User('alex@mail.com')"] --> H["hashCode() % BucketCount"]
-    H --> B2["Bucket #2 (Linked List / Tree)"]
-    subgraph Buckets["HashMap Internal Bucket Array"]
-        B0["Bucket #0: null"]
-        B1["Bucket #1: null"]
-        B2
-        B3["Bucket #3: null"]
+    subgraph GCRoots["GC Roots (Always Alive)"]
+        R1["Active Thread Stack Frame (Local Variables)"]
+        R2["Static Class Variables"]
     end
-    B2 --> C1["Check node.equals(key)"]
-    C1 -->|"True"| Done["Found Entry!"]
+    subgraph HeapObjects["Heap Objects"]
+        O1["Active User Object (Reachable)"]
+        O2["Order Object (Reachable)"]
+        O3["Unreferenced Object<br/>(Unreachable -> COLLECTED!)"]
+    end
+    R1 --> O1
+    O1 --> O2
+    O3
 ```
 
+- **GC Roots** are anchors known to be alive: local variables on active call stacks and `static` class fields.
+- Any Heap object that cannot be reached from a GC Root is marked as **garbage** and reclaimed.
+
 > [!WARNING]
-> **⚠️ The Golden Hash Contract:**
-> 1. **If `a.equals(b)` is `true`, then `a.hashCode() == b.hashCode()` MUST be true.**
-> 2. If you override `equals()`, you **MUST always override `hashCode()`**.
-> If you violate this contract, hash-based collections like `HashSet` and `HashMap` (covered in Module 10) will calculate different bucket indexes for two identical objects, causing `map.get(existingKey)` to return `null`!
+> **⚠️ Java Memory Leaks Still Happen:**
+> If you store objects inside a `public static User[] cache = new User[10000];` and never clear those slots, the `static` field acts as a permanent GC Root. Those objects will **never** be garbage collected!
 
-*(Note: `@Override` below is an annotation — covered in Module 8 — that tells the compiler we are intentionally replacing a built-in `Object` method.)*
+### 7.7 `final` Reference Immutability vs. Object State Mutability
 
-**Idiomatic Implementation using `java.util.Objects`:**
+One of the most common beginner misunderstandings in Java is assuming `final` freezes an object's contents (just like `const` in JavaScript does *not* freeze an array or object):
+
+```java
+final int[] scores = {10, 20, 30};
+
+// 1. MUTATION IS ALLOWED: The array contents on the Heap can change!
+scores[0] = 99;
+System.out.println(scores[0]); // 99
+
+// 2. REASSIGNMENT IS FORBIDDEN: The pointer on the Stack cannot change
+// scores = new int[]{1, 2}; // COMPILE ERROR: cannot assign a value to final variable
+```
+
+### 7.8 The `toString()`, `equals()` and `hashCode()` Contracts
+
+Every class in Java automatically inherits basic methods from a built-in root class called `java.lang.Object`:
+1. **`toString()`:** Called automatically when you print an object (`System.out.println(emp)`). By default, it prints an unhelpful memory-style code like `Employee@1b6d3586`.
+2. **`equals()`:** By default, compares memory addresses (`this == obj`), just like `==`. Override it to compare actual field values.
+3. **`hashCode()`:** Returns an integer hash used by hash-based collections (which we'll use in Module 10). **Golden Rule:** If `a.equals(b)` is `true`, then `a.hashCode() == b.hashCode()` **must** also be `true`!
+
 ```java
 import java.util.Objects;
 
@@ -1863,13 +1681,15 @@ public class Employee {
     private String id;
     private String department;
 
+    public Employee(String id, String department) {
+        this.id = id;
+        this.department = department;
+    }
+
     @Override
     public boolean equals(Object o) {
-        // 1. Same memory reference check (fast path)
         if (this == o) return true;
-        // 2. Null check & exact class comparison
         if (o == null || getClass() != o.getClass()) return false;
-        // 3. Cast and compare significant fields
         Employee employee = (Employee) o;
         return Objects.equals(id, employee.id) &&
                Objects.equals(department, employee.department);
@@ -1877,70 +1697,35 @@ public class Employee {
 
     @Override
     public int hashCode() {
-        // Generates hash from the exact same fields compared in equals()
         return Objects.hash(id, department);
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{id='" + id + "', department='" + department + "'}";
     }
 }
 ```
 
+### 7.9 Modern Data Carriers: Records (Java 16+)
 
-### 7.6 'final' Reference Immutability vs. Object State Mutability
-
-One of the most common beginner misunderstandings in Java is assuming `final` makes an object immutable:
-
-```java
-// 'final' on a reference variable:
-final List<String> shoppingList = new ArrayList<>();
-
-// 1. MUTATION IS ALLOWED: The object on the Heap is NOT frozen!
-shoppingList.add("Milk");
-shoppingList.add("Eggs");
-System.out.println(shoppingList); // [Milk, Eggs]
-
-// 2. REASSIGNMENT IS FORBIDDEN: The reference pointer on the stack cannot change
-// shoppingList = new ArrayList<>(); // COMPILE ERROR: cannot assign a value to final variable
-```
-
-> [!NOTE]
-> **Reference vs. State:**
-> - `final` locks the **pointer variable on the Stack** (it can never point to a different heap address).
-> - `final` does **not** freeze the internal state of the object residing on the Heap.
-
-### 7.7 The `toString()` Contract & Object Identity
-
-Whenever you pass an object to `System.out.println(myObject)` or concatenate it with a String (`"User: " + myObject`), Java automatically invokes its `.toString()` method.
-
-By default, `java.lang.Object` implements `toString()` as:
-`getClass().getName() + "@" + Integer.toHexString(hashCode())`
+In JavaScript, creating a data holder is as easy as `{ id: 1, name: "Alex" }`. In traditional Java, writing a simple data class meant writing `private final` fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`. Modern Java introduces **`record`**, generating all of that in one line:
 
 ```java
-public class User {
-    private String name = "Alex";
-}
+public record UserDto(String id, String name, String email) {}
 
-User u = new User();
-System.out.println(u); // Prints something like: User@1b6d3586 (Unhelpful!)
+// Usage:
+// UserDto user = new UserDto("101", "Alex", "alex@mail.com");
+// System.out.println(user.name());  // "Alex" (accessor omits 'get')
+// System.out.println(user);         // UserDto[id=101, name=Alex, email=alex@mail.com]
 ```
 
-Always override `toString()` in your domain classes for clean debugging and logging:
-```java
-@Override
-public String toString() {
-    return "User{name='" + name + "'}";
-}
-// Now System.out.println(u) prints: User{name='Alex'}
-```
+### 7.10 Java Enums: Type-Safe Classes with Behavior
 
-### 7.8 Java Enums: Type-Safe Classes with Behavior
-
-In TypeScript or C#, an `enum` is merely a numeric or string lookup table. In Java, **an `enum` is a specialized, full-fledged Class**:
-- It can have fields, constructors, and methods.
-- It can implement interfaces.
-- The JVM guarantees that only one instance of each enum constant ever exists in memory (making them ideal for singletons and state machines).
+In TypeScript, an `enum` is a numeric or string lookup table. In Java, **an `enum` is a specialized Class**—it can have fields, constructors, and methods:
 
 ```java
 public enum OrderStatus {
-    // Enum constants (each invokes the private constructor below)
     PENDING(100, "Order Placed"),
     PROCESSING(200, "In Warehouse"),
     SHIPPED(300, "On the Way"),
@@ -1949,7 +1734,6 @@ public enum OrderStatus {
     private final int code;
     private final String description;
 
-    // Enum constructors are strictly private
     OrderStatus(int code, String description) {
         this.code = code;
         this.description = description;
@@ -1957,89 +1741,47 @@ public enum OrderStatus {
 
     public int getCode() { return code; }
     public String getDescription() { return description; }
-
-    public boolean isFinished() {
-        return this == DELIVERED;
-    }
+    public boolean isFinished() { return this == DELIVERED; }
 }
-
-// Usage in code and modern switch:
-OrderStatus status = OrderStatus.SHIPPED;
-System.out.println(status.getDescription()); // "On the Way"
-
-String nextAction = switch (status) {
-    case PENDING -> "Review payment";
-    case PROCESSING, SHIPPED -> "Track delivery";
-    case DELIVERED -> "Send feedback survey";
-};
 ```
 
-### 7.9 Nested, Inner & Anonymous Classes
+### 7.11 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`
 
-Java allows defining a class inside another class:
+On LeetCode, Linked List and Binary Tree problems use self-referential classes (a node holding a reference to the next node):
 
-#### 1. Static Nested Class (Independent helper)
-Does not need an instance of the outer class. Commonly used for DTOs or the **Builder Pattern**:
 ```java
-public class HttpRequest {
-    private String url;
+// 1. Singly-Linked List Node
+public class ListNode {
+    public int val;
+    public ListNode next;
 
-    public static class Builder { // Static Nested Class
-        private String url;
-        public Builder url(String url) { this.url = url; return this; }
-        public HttpRequest build() { return new HttpRequest(); }
+    public ListNode() {}
+    public ListNode(int val) { this.val = val; }
+    public ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+}
+
+// 2. Binary Tree Node
+public class TreeNode {
+    public int val;
+    public TreeNode left;
+    public TreeNode right;
+
+    public TreeNode() {}
+    public TreeNode(int val) { this.val = val; }
+    public TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
     }
 }
-// Instantiation:
-HttpRequest.Builder b = new HttpRequest.Builder();
-```
-
-#### 2. Inner Class (Non-static: tightly coupled)
-Has an implicit reference to the enclosing outer instance and can directly access outer `private` fields (`OuterClass.this.field`):
-```java
-public class Car {
-    private String model = "Sedan";
-
-    public class Engine { // Non-static Inner Class
-        public void start() {
-            System.out.println("Starting engine for " + model); // Accesses outer private field!
-        }
-    }
-}
-// Instantiation requires an outer Car instance first:
-Car myCar = new Car();
-Car.Engine engine = myCar.new Engine();
-engine.start(); // "Starting engine for Sedan"
-```
-
-#### 3. Anonymous Class (On-the-fly implementation)
-Creates a one-off implementation of an interface or class inline without writing a separate named class (here `Runnable` is a built-in Java interface with a single `run()` method):
-```java
-// Anonymous class style (in Module 12 we'll see how lambdas make this even shorter):
-Runnable r = new Runnable() {
-    @Override
-    public void run() {
-        System.out.println("Running in anonymous class");
-    }
-};
-r.run();
 ```
 
 ---
 
 ### Module 7 Practice Challenges
 
-#### Challenge 7.1: Immutable Value Object Pattern
-**Problem:** Build an immutable `Money` value object representing a currency and amount. Enforce that:
-1. Two `Money` instances with the same currency and amount are equal via `.equals()`.
-2. Amounts cannot be negative.
-3. Adding two `Money` instances returns a *new* `Money` instance and throws an exception if currencies do not match.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Enforce Immutability:** Declare class `final` and all fields `private final`.
-2. **Defensive Validation in Constructor:** Reject negative amounts with `IllegalArgumentException` and ensure `currency` is not null via `Objects.requireNonNull()`.
-3. **Return New Instances on Mutation:** In `add()`, calculate sum and return `new Money(this.amount + other.amount, this.currency)`.
-4. **Override `equals()` and `hashCode()`:** Compare amounts using `Double.compare()` and currencies using `.equals()`.
+#### Challenge 7.1: Immutable `Money` Value Object
+**Problem:** Build an immutable `Money` class with `amount` and `currency`. If `amount < 0` in the constructor, clamp it to `0.0`. Implement `add(Money other)` to return a new `Money` if currencies match, or `null` if they don't. Override `equals()`, `hashCode()`, and `toString()`.
 
 ```java
 import java.util.Objects;
@@ -2049,22 +1791,16 @@ public final class Money {
     private final String currency;
 
     public Money(double amount, String currency) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Amount cannot be negative: " + amount);
-        }
-        this.amount = amount;
-        this.currency = Objects.requireNonNull(currency, "Currency cannot be null");
+        this.amount = (amount < 0) ? 0.0 : amount;
+        this.currency = (currency == null) ? "USD" : currency;
     }
 
     public Money add(Money other) {
-        if (!this.currency.equals(other.currency)) {
-            throw new IllegalArgumentException("Cannot add distinct currencies: " + this.currency + " vs " + other.currency);
+        if (other == null || !this.currency.equals(other.currency)) {
+            return null;
         }
         return new Money(this.amount + other.amount, this.currency);
     }
-
-    public double getAmount() { return amount; }
-    public String getCurrency() { return currency; }
 
     @Override
     public boolean equals(Object o) {
@@ -2088,13 +1824,43 @@ public final class Money {
     public static void main(String[] args) {
         Money m1 = new Money(50.0, "USD");
         Money m2 = new Money(25.0, "USD");
-        Money total = m1.add(m2);
-
-        System.out.println("Total: " + total); // 75.00 USD
-        System.out.println("Equality: " + m1.equals(new Money(50.0, "USD"))); // true
+        System.out.println("Total: " + m1.add(m2)); // 75.00 USD
+        System.out.println("Equal: " + m1.equals(new Money(50.0, "USD"))); // true
     }
 }
-// Time Complexity: O(1) for all operations
+// Time Complexity: O(1)
+// Space Complexity: O(1)
+```
+
+#### Challenge 7.2 (LeetCode 206): Reverse a Linked List
+**Problem:** Given the `head` of a singly linked list (`ListNode`), reverse the list iteratively and return the new head.
+
+```java
+public class ReverseLinkedList {
+    public static ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while (curr != null) {
+            ListNode nextTemp = curr.next; // Save next node
+            curr.next = prev;              // Reverse pointer
+            prev = curr;                   // Advance prev
+            curr = nextTemp;               // Advance curr
+        }
+
+        return prev;
+    }
+
+    public static void main(String[] args) {
+        ListNode head = new ListNode(1, new ListNode(2, new ListNode(3)));
+        ListNode reversed = reverseList(head);
+        while (reversed != null) {
+            System.out.print(reversed.val + " "); // 3 2 1
+            reversed = reversed.next;
+        }
+    }
+}
+// Time Complexity: O(n)
 // Space Complexity: O(1)
 ```
 
@@ -2103,13 +1869,13 @@ public final class Money {
 
 ## Module 8: Advanced OOP, Polymorphism & Design
 
-In Module 7, you learned how to build standalone classes with encapsulation, `equals()`/`hashCode()`, and `record`s. Real applications, however, are made of *families* of related classes—like `Employee` and `Manager`, or different payment/notification strategies that share a common contract.
+In Module 7, you learned how to build standalone classes with encapsulation, `equals()`/`hashCode()`, and `record`s. Real applications, however, are made of *families* of related classes—like `Employee` and `Manager`, or different notification strategies that share a common contract.
 
-In this module, we'll look at how Java connects classes together through **Inheritance** and **Interfaces**, why **Polymorphism** lets you write flexible code against a parent type, and why experienced Java developers prefer **Composition** over deep inheritance trees.
+In this module, we'll look at how Java connects classes together through **Inheritance** and **Interfaces**, why **Polymorphism** lets you write flexible code against a parent type, and how **Nested/Anonymous classes** and **Sealed types** fit in.
 
 ### 8.1 Inheritance (`extends`, `super`, `@Override`)
 
-Inheritance lets a child class (subclass) reuse fields and methods from a parent class (superclass) and customize what's different. Java supports **single inheritance** for classes—meaning a class can `extend` only *one* parent class (preventing the ambiguity of multiple parents).
+Inheritance lets a child class (subclass) reuse fields and methods from a parent class (superclass) and customize what's different. Java supports **single inheritance** for classes—meaning a class can `extend` only *one* parent class.
 
 ```java
 public class Employee {
@@ -2141,31 +1907,24 @@ public class Manager extends Employee {
 }
 ```
 
-### 8.2 Polymorphism & Dynamic Method Dispatch
+### 8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`
 
-Polymorphism allows a superclass reference to transparently point to any subclass object at runtime:
+Polymorphism allows a superclass reference to point to any subclass object at runtime:
 
 ```java
 Employee emp1 = new Employee("Alice", 70000);
 Employee emp2 = new Manager("Bob", 90000, 20000); // Upcasting to Employee
 
-// The JVM resolves the method at RUNTIME based on the actual Heap object (Dynamic Dispatch):
-System.out.println(emp1.calculateCompensation()); // 70000.0 (Calls Employee method)
-System.out.println(emp2.calculateCompensation()); // 110000.0 (Calls Manager method!)
+// The JVM picks the method at RUNTIME based on the actual Heap object (Dynamic Dispatch):
+System.out.println(emp1.calculateCompensation()); // 70000.0 (Employee)
+System.out.println(emp2.calculateCompensation()); // 110000.0 (Manager!)
 ```
 
 **Pattern Matching for `instanceof` (Java 16+):**
 ```java
-// Traditional Java:
-if (emp2 instanceof Manager) {
-    Manager m = (Manager) emp2; // Clumsy manual casting
-    System.out.println("Manager bonus: " + m.calculateCompensation());
-}
-
-// Modern Java 16+:
 if (emp2 instanceof Manager m) {
-    // 'm' is automatically cast and in scope here!
-    System.out.println("Manager bonus: " + m.calculateCompensation());
+    // 'm' is automatically cast to Manager and in scope here!
+    System.out.println("Manager compensation: " + m.calculateCompensation());
 }
 ```
 
@@ -2189,13 +1948,11 @@ public interface Drivable {
 public interface Flyable {
     void fly();
 
-    // Default method (provides optional shared behavior without breaking implementers):
     default void hover() {
         System.out.println("Hovering in mid-air");
     }
 }
 
-// FlyingCar implements multiple interfaces:
 public class FlyingCar implements Drivable, Flyable {
     @Override
     public void drive() { System.out.println("Driving on road"); }
@@ -2207,37 +1964,7 @@ public class FlyingCar implements Drivable, Flyable {
 
 ### 8.4 Composition over Inheritance
 
-```mermaid
-classDiagram
-    class Vehicle {
-        +drive()
-    }
-    class SportsCar {
-        <<Is-A (Rigid Inheritance)>>
-    }
-    Vehicle <|-- SportsCar
-
-    class NotificationService {
-        <<Has-A (Flexible Composition)>>
-        -MessageSender sender
-        +notifyUser()
-    }
-    class MessageSender {
-        <<interface>>
-        +send()
-    }
-    class EmailSender {
-        +send()
-    }
-    class SmsSender {
-        +send()
-    }
-    NotificationService o-- MessageSender
-    MessageSender <|.. EmailSender
-    MessageSender <|.. SmsSender
-```
-
-Instead of locking `NotificationService` to a single parent class with `extends`, we give it a `MessageSender` field so we can swap email, SMS, or push notifications at runtime:
+Instead of locking a class to a single parent with `extends`, **Composition** ("Has-A") gives a class an interface field so you can swap implementations at runtime:
 
 ```java
 interface MessageSender {
@@ -2262,30 +1989,63 @@ class NotificationService {
 }
 ```
 
-### 8.5 Annotations: Compiler & Runtime Metadata
+> [!TIP]
+> **Favor Composition Over Inheritance:**
+> Inheritance creates tight coupling ("Fragile Base Class problem"). Composition injects dependencies via interfaces, making code modular, swappable, and easy to test.
 
-Annotations (prefixed with `@`) attach metadata to classes, methods, or fields without altering their core logic.
+### 8.5 Nested, Inner & Anonymous Classes
+
+Java allows defining a class inside another class:
+
+1. **Static Nested Class:** Independent helper that doesn't need an outer instance (great for Builders).
+2. **Inner Class (Non-static):** Tied to an outer instance and can read its `private` fields.
+3. **Anonymous Class:** Creates a one-off implementation of an interface inline without naming a new class.
 
 ```java
-// Common Built-in Annotations:
-@Override        // Compiler check: ensures method actually overrides superclass
-@Deprecated      // Warning: informs developers that the method is obsolete
-@SuppressWarnings("unchecked") // Suppresses specific compiler lint warnings
+public class Car {
+    private String model = "Sedan";
+
+    public static class Spec { // 1. Static Nested Class
+        public static int wheels = 4;
+    }
+
+    public class Engine { // 2. Non-static Inner Class
+        public void start() {
+            System.out.println("Starting engine for " + model);
+        }
+    }
+
+    public static void main(String[] args) {
+        Car myCar = new Car();
+        Car.Engine engine = myCar.new Engine();
+        engine.start();
+
+        // 3. Anonymous Class implementing an interface on the fly:
+        Drivable custom = new Drivable() {
+            @Override
+            public void drive() {
+                System.out.println("Driving custom anonymous vehicle");
+            }
+        };
+        custom.drive();
+    }
+}
 ```
 
-**How Annotations Work:**
-1. **Compile-time annotations (e.g., `@Override`):** Examined by `javac` during compilation and discarded.
-2. **Runtime annotations (e.g., `@Entity` and `@RestController` in Spring Boot from Module 14, or `@Test` in JUnit from Part 2):** Retained in `.class` bytecode and inspected at runtime by frameworks.
+### 8.6 Annotations: Compiler & Runtime Metadata
 
-### 8.6 Sealed Classes & Interfaces (Java 17 LTS: Discriminated Unions)
+Annotations (prefixed with `@`) attach metadata to classes, methods, or fields:
+- `@Override`: Compiler check ensuring a method actually overrides a parent method.
+- `@Deprecated`: Warns developers that a method is obsolete.
+- `@SuppressWarnings("unchecked")`: Suppresses specific compiler warnings.
+- Framework annotations (like Spring Boot's `@RestController` in Module 14 or JUnit's `@Test` in Part 2) are kept in bytecode and inspected at runtime.
 
-In TypeScript, you represent a finite set of types with discriminated unions:
-`type Shape = Circle | Rectangle;`
+### 8.7 Sealed Classes, Interfaces & Pattern Matching `switch` (Java 17–21)
 
-In Java 17+, you accomplish this with **`sealed`** classes and interfaces using the **`permits`** keyword:
+In TypeScript, you represent a finite set of types with discriminated unions: `type Shape = Circle | Rectangle;`.
+In Java 17+, you use **`sealed`** and **`permits`**, and in Java 21+, **Pattern Matching `switch`** lets you switch directly on the object's type (with `null` handling too!):
 
 ```java
-// Only Circle and Rectangle are permitted to implement Shape!
 public sealed interface Shape permits Circle, Rectangle {}
 
 public final class Circle implements Shape {
@@ -2300,48 +2060,33 @@ public final class Rectangle implements Shape {
     public double width() { return width; }
     public double height() { return height; }
 }
-```
 
-**Compiler-Exhaustive Pattern Matching:**
-Because the compiler knows all permitted subtypes of `Shape`, you can switch over it **without needing a `default` branch**:
-```java
-public static double calculateArea(Shape shape) {
-    // Compiler verifies that Circle and Rectangle are fully handled!
-    return switch (shape) {
-        case Circle c    -> Math.PI * c.radius() * c.radius();
-        case Rectangle r -> r.width() * r.height();
-    };
+// Exhaustive Pattern Matching Switch (no 'default' needed for sealed types!)
+public class ShapeCalculator {
+    public static double calculateArea(Shape shape) {
+        return switch (shape) {
+            case Circle c    -> 3.14159 * c.radius() * c.radius();
+            case Rectangle r -> r.width() * r.height();
+            case null        -> 0.0;
+        };
+    }
 }
 ```
-
-
-> [!TIP]
-> **Favor Composition Over Inheritance:**
-> Inheritance creates tight coupling. If a superclass changes its implementation, subclasses can break unexpectedly ("Fragile Base Class problem").
-> Composition ("Has-A") injects dependencies via interfaces, making implementations modular, swappable, and effortlessly mockable for unit testing.
 
 ---
 
 ### Module 8 Practice Challenges
 
 #### Challenge 8.1 (Design Pattern): Strategy Pattern for Pricing Discounts
-**Problem:** Build a dynamic checkout system where different discount algorithms (`NoDiscount`, `PercentageDiscount`, `FlatDiscount`) can be selected and applied at runtime using an interface.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Strategy Interface:** Create `DiscountStrategy` with `double applyDiscount(double originalPrice)`.
-2. **Implementations:** Create `PercentageDiscount` and `FlatDiscount` classes implementing the interface.
-3. **Context Class (Composition):** `CheckoutService` holds a `DiscountStrategy` reference and delegates calculation.
-4. **Runtime Swapping:** Provide a `setStrategy()` setter to alter pricing behavior dynamically.
+**Problem:** Build a dynamic checkout system where different discount algorithms (`PercentageDiscount`, `FlatDiscount`) can be selected and swapped at runtime using an interface and composition.
 
 ```java
-// 1. The Strategy Interface
 interface DiscountStrategy {
     double applyDiscount(double originalPrice);
 }
 
-// 2. Concrete Strategy A: Percentage off
 class PercentageDiscount implements DiscountStrategy {
-    private final double percent; // e.g. 0.20 for 20%
+    private final double percent;
     public PercentageDiscount(double percent) { this.percent = percent; }
 
     @Override
@@ -2350,7 +2095,6 @@ class PercentageDiscount implements DiscountStrategy {
     }
 }
 
-// 3. Concrete Strategy B: Flat dollar off
 class FlatDiscount implements DiscountStrategy {
     private final double amount;
     public FlatDiscount(double amount) { this.amount = amount; }
@@ -2361,7 +2105,6 @@ class FlatDiscount implements DiscountStrategy {
     }
 }
 
-// 4. Context class utilizing composition
 class CheckoutService {
     private DiscountStrategy strategy;
 
@@ -2369,7 +2112,6 @@ class CheckoutService {
         this.strategy = strategy;
     }
 
-    // Allows changing strategy dynamically at runtime
     public void setStrategy(DiscountStrategy strategy) {
         this.strategy = strategy;
     }
@@ -2379,10 +2121,10 @@ class CheckoutService {
     }
 
     public static void main(String[] args) {
-        CheckoutService checkout = new CheckoutService(new PercentageDiscount(0.15)); // 15% off
+        CheckoutService checkout = new CheckoutService(new PercentageDiscount(0.15));
         System.out.println("Total (15% off $100): " + checkout.calculateTotal(100.0)); // 85.0
 
-        checkout.setStrategy(new FlatDiscount(25.0)); // Switch to $25 off
+        checkout.setStrategy(new FlatDiscount(25.0));
         System.out.println("Total ($25 off $100): " + checkout.calculateTotal(100.0));  // 75.0
     }
 }
@@ -2393,48 +2135,59 @@ class CheckoutService {
 
 ---
 
-## Module 9: Generics (Type-Safe Reusability)
+## Module 9: Generics & Wrapper Classes (Type-Safe Reusability)
 
-Remember those angle brackets `<String>` and `<Integer>` we saw back in `ArrayList<String>` (Module 6.4) and `Optional<String>` (Module 5.5)? That feature is called **Generics**, and it solves a classic tension in statically typed languages: *how do you write one reusable container or method that works for any type, without losing compile-time type safety?*
+Now that you understand classes, objects, and inheritance, we can tackle two tightly connected Java features: **Wrapper Classes** and **Generics**. Together, they let you write reusable containers (like `Box<T>`) that work for any type while keeping Java's compile-time type safety.
 
-### 9.1 Why Generics?
+### 9.1 Wrapper Classes & Autoboxing
 
-Before Generics (pre-Java 5), collections like `ArrayList` simply stored everything as `Object` (Java's universal parent type). That meant you could accidentally put a `String` into a list of numbers, and Java wouldn't notice until your app crashed at runtime when you tried to cast it back:
+Each of the 8 primitives has a matching "wrapper" object class in `java.lang`:
+`int` $\leftrightarrow$ `Integer`, `double` $\leftrightarrow$ `Double`, `boolean` $\leftrightarrow$ `Boolean`, `char` $\leftrightarrow$ `Character`, `long` $\leftrightarrow$ `Long`, `byte` $\leftrightarrow$ `Byte`, `short` $\leftrightarrow$ `Short`, `float` $\leftrightarrow$ `Float`.
+
+**Why do wrappers exist?** Java's Generics (and Collections in Module 10) can only work with *objects*, not raw primitives. Java converts between primitives and wrappers automatically:
+```java
+Integer boxed = 42;    // Autoboxing: Java wraps 42 into an Integer object
+int primitive = boxed; // Unboxing: Java extracts 42 back out
+```
+
+> [!WARNING]
+> **⚠️ The Integer Cache Bug (-128 to 127):**
+> Java caches `Integer` objects for `-128` to `127`.
+> ```java
+> Integer a = 100, b = 100;
+> System.out.println(a == b);      // TRUE (same cached object!)
+> Integer x = 200, y = 200;
+> System.out.println(x == y);      // FALSE (distinct objects!)
+> System.out.println(x.equals(y)); // TRUE (compares values!)
+> ```
+> **Always use `.equals()` to compare wrapper objects, never `==`.**
+
+### 9.2 Why Generics?
+
+Before Generics (pre-Java 5), reusable containers held raw `Object` references, forcing manual casts that could crash at runtime:
 
 ```java
 // Pre-Generics (DANGEROUS):
-List oldList = new ArrayList();
-oldList.add("Hello");
-Integer num = (Integer) oldList.get(0); // Crashes at RUNTIME: ClassCastException!
-
-// With Generics (TYPE-SAFE):
-List<String> modernList = new ArrayList<>();
-modernList.add("Hello");
-// modernList.add(100); // FAILS AT COMPILE TIME!
+ObjectBox oldBox = new ObjectBox();
+oldBox.set("Hello");
+// Integer num = (Integer) oldBox.get(); // Crashes at RUNTIME: ClassCastException!
 ```
 
-### 9.2 Generic Classes & Generic Methods
+With **Generics**, you parameterize a class with a placeholder type like `<T>`, so the compiler catches mismatches immediately.
 
-You can parameterize classes and methods with placeholder types `<T>`, `<E>` (Element), `<K, V>` (Key, Value):
+### 9.3 Generic Classes & Generic Methods
 
 > [!NOTE]
 > **Standard Generic Type Parameter Conventions:**
-> - `T`: General Type
-> - `E`: Element (used in Collections like `List<E>`)
-> - `K`, `V`: Key and Value (used in Maps)
-> - `N`: Number
-> - `R`: Return type (used in functions)
+> - `T`: General Type | `E`: Element | `K`, `V`: Key & Value | `N`: Number | `R`: Return type
 
 ```java
-// Generic Box container
 public class Box<T> {
     private T item;
-
     public void set(T item) { this.item = item; }
     public T get() { return this.item; }
 }
 
-// Generic Method: Operates on any type
 public class ArrayPrinter {
     public static <E> void printArray(E[] array) {
         for (E element : array) {
@@ -2442,61 +2195,54 @@ public class ArrayPrinter {
         }
         System.out.println();
     }
+
+    public static void main(String[] args) {
+        Box<String> textBox = new Box<>();
+        textBox.set("Hello");
+        // textBox.set(123); // COMPILE ERROR!
+
+        Integer[] nums = {1, 2, 3};
+        printArray(nums);
+    }
 }
 ```
 
-### 9.3 Bounded Generics & The PECS Rule
+### 9.4 Bounded Generics & Wildcards (`? extends` / `? super`)
 
-- **Upper Bound (`<T extends Number>`):** Restricts `T` to `Number` or any of its subclasses (`Integer`, `Double`, etc.).
-- **Wildcard (`?`):** Represents an unknown type.
-  - `? extends T` (Upper bounded wildcard - Producer): You can safely **read** elements as `T`, but cannot write into it.
-  - `? super T` (Lower bounded wildcard - Consumer): You can safely **write** `T` into it.
+- **Upper Bound (`<T extends Number>`):** Restricts `T` to `Number` or its subclasses (`Integer`, `Double`, etc.).
+- **Wildcards (`?`):**
+  - `? extends T` (Producer): Safely **read** values as `T`.
+  - `? super T` (Consumer): Safely **write** `T` values in.
 
 > [!NOTE]
 > **PECS Mnemonic:** **P**roducer **E**xtends, **C**onsumer **S**uper.
-> - If you only read data out of a collection, use `? extends T`.
-> - If you only insert data into a collection, use `? super T`.
 
 ```java
-// 1. Bounded Generic: Only accepts Number types (Integer, Double, etc.)
-public static <T extends Number> double doubleValue(T num) {
-    return num.doubleValue() * 2;
-}
-
-// 2. Producer (? extends Number): Safe to READ numbers from any List<Integer> or List<Double>
-public static double sumNumbers(List<? extends Number> numbers) {
-    double sum = 0;
-    for (Number n : numbers) {
-        sum += n.doubleValue();
+public class GenericBoundsDemo {
+    public static <T extends Number> double doubleValue(T num) {
+        return num.doubleValue() * 2;
     }
-    return sum;
-}
 
-// 3. Consumer (? super Integer): Safe to WRITE Integers into List<Integer>, List<Number>, or List<Object>
-public static void addDefaults(List<? super Integer> list) {
-    list.add(1);
-    list.add(2);
+    public static double readNumber(Box<? extends Number> box) {
+        return box.get().doubleValue(); // Safe to READ as Number
+    }
+
+    public static void writeInteger(Box<? super Integer> box, Integer value) {
+        box.set(value); // Safe to WRITE an Integer
+    }
 }
 ```
 
-### 9.4 Type Erasure
+### 9.5 Type Erasure
 
-To maintain backward compatibility with older JVM bytecode, Java uses **Type Erasure**. At compile-time, the compiler verifies all type safety checks and then **erases** generic types to their raw bounds (`Object` or the upper bound).
-- At runtime on the JVM, `List<String>` and `List<Integer>` are both simply raw `List` objects.
-- This is why you cannot write `new T()` or `new T[10]` directly.
+For backward compatibility, Java uses **Type Erasure**: at compile time, `javac` checks all generic types and then erases `<T>` to `Object` (or its upper bound). At runtime, `Box<String>` and `Box<Integer>` are both just `Box`. That's why you cannot write `new T()` directly.
 
 ---
 
 ### Module 9 Practice Challenges
 
 #### Challenge 9.1: Type-Safe Generic `Pair<K, V>`
-**Problem:** Build an immutable, generic `Pair<K, V>` data structure with accessor methods and a static factory method `Pair.of(k, v)`.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Class Declaration:** Define `public final class Pair<K, V>` with two generic type parameters.
-2. **Immutable Fields:** Make fields `private final K first;` and `private final V second;`.
-3. **Static Factory Method:** Provide `<K, V> Pair<K, V> of(K first, V second)` for concise instantiation without `new`.
-4. **Value Equality:** Implement `equals()` and `hashCode()` using `Objects.equals()` and `Objects.hash()`.
+**Problem:** Build an immutable, generic `Pair<K, V>` class with `getFirst()`, `getSecond()`, a static factory `Pair.of(k, v)`, `equals()`, `hashCode()`, and `toString()`.
 
 ```java
 import java.util.Objects;
@@ -2550,15 +2296,15 @@ public final class Pair<K, V> {
 
 ## Module 10: The Java Collections Framework (JCF)
 
-Now that you understand **Interfaces** (Module 8) and **Generics** (Module 9), everything in Java's **Collections Framework** clicks into place! Every collection in Java is simply an interface (like `List<T>`, `Set<T>`, or `Map<K, V>`) paired with one or more concrete implementations (like `ArrayList<T>` or `HashMap<K, V>`) that trade off speed, memory, and ordering.
+Now that you understand **Interfaces** (Module 8), `equals()`/`hashCode()` (Module 7), **Wrapper classes**, and **Generics** (Module 9), everything in Java's **Collections Framework** clicks into place! Every collection in Java is simply an interface paired with concrete implementations that trade off speed, memory, and ordering.
 
 ### 10.1 The Collections Architecture
 
-In JavaScript, you mostly use `Array`, `Set`, and `Map`/`Object`. Java provides a rich family of specialized collections under `java.util`:
+In JavaScript, you mostly use `Array`, `Set`, and `Map`/`Object`. Java provides specialized collections under `java.util`:
 - **`List<T>`** (e.g., `ArrayList`): Ordered, allows duplicates — like a JS `Array`.
-- **`Set<T>`** (e.g., `HashSet`, `TreeSet`): Unordered or sorted, no duplicates — like a JS `Set`.
+- **`Set<T>`** (e.g., `HashSet`, `TreeSet`): Unique items only — like a JS `Set`.
 - **`Queue<T>` / `Deque<T>`** (e.g., `ArrayDeque`, `PriorityQueue`): FIFO queues, LIFO stacks, and heaps.
-- **`Map<K, V>`** (e.g., `HashMap`, `TreeMap`): Key-value pairs — like a JS `Map` or plain `{}` dictionary.
+- **`Map<K, V>`** (e.g., `HashMap`, `TreeMap`): Key-value pairs — like a JS `Map` or `{}` dictionary.
 
 ```mermaid
 classDiagram
@@ -2585,118 +2331,125 @@ classDiagram
     Map <|.. TreeMap
 ```
 
-### 10.2 Big-O Complexity Comparison Table
+### 10.2 Dynamic Arrays: `ArrayList<T>` vs. Primitive Arrays
+
+When you need a list that grows and shrinks dynamically, use **`ArrayList<T>`**:
+
+| Feature | Primitive Array (`int[]`) | `ArrayList<T>` |
+|---|---|---|
+| **Capacity** | Fixed at creation | Dynamically resizes ($1.5\times$ growth) |
+| **Primitives** | Stores raw primitives (`int`) | Requires Wrapper classes (`Integer`) |
+| **Length** | `arr.length` (field) | `list.size()` (method) |
+| **Element Access** | `arr[i]` | `list.get(i)` and `list.set(i, val)` |
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+List<String> fruits = new ArrayList<>();
+fruits.add("Apple");
+fruits.add("Banana");
+fruits.add(0, "Mango"); // Insert at index 0 (shifts elements right: O(n))
+
+fruits.remove(1); // Removes "Apple"
+String item = fruits.get(0); // "Mango"
+boolean exists = fruits.contains("Banana"); // true
+```
+
+### 10.3 Big-O Complexity Comparison Table
 
 | Collection | Underlying Data Structure | Access | Search | Insert | Delete | Ordering |
 |---|---|---|---|---|---|---|
 | **`ArrayList`** | Dynamically resizing array | **$O(1)$** | $O(n)$ | $O(1)$ amortized | $O(n)$ | Insertion order |
-| **`LinkedList`** | Doubly-linked list | $O(n)$ | $O(n)$ | **$O(1)$** at head/tail | **$O(1)$** at node | Insertion order |
+| **`LinkedList`** | Doubly-linked list | $O(n)$ | $O(n)$ | **$O(1)$** at ends | **$O(1)$** at node | Insertion order |
 | **`HashSet`** | Hash Table (Buckets) | N/A | **$O(1)$** | **$O(1)$** | **$O(1)$** | Unordered |
-| **`TreeSet`** | Red-Black Self-Balancing Tree | N/A | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | Sorted natural/comparator |
-| **`HashMap`** | Hash Table + Linked Lists/Trees | **$O(1)$** key | $O(1)$ key | **$O(1)$** | **$O(1)$** | Unordered |
+| **`TreeSet`** | Red-Black Tree | N/A | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | Sorted |
+| **`HashMap`** | Hash Table | **$O(1)$** key | $O(1)$ key | **$O(1)$** | **$O(1)$** | Unordered |
 | **`TreeMap`** | Red-Black Tree | $O(\log n)$ key | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | Sorted by key |
-| **`PriorityQueue`**| Binary Min-Heap (Array-backed) | $O(1)$ peek | $O(n)$ | **$O(\log n)$** offer | **$O(\log n)$** poll | Priority order |
+| **`PriorityQueue`**| Binary Min-Heap | $O(1)$ peek | $O(n)$ | **$O(\log n)$** offer | **$O(\log n)$** poll | Priority order |
 | **`ArrayDeque`** | Circular array buffer | $O(1)$ ends | $O(n)$ | **$O(1)$** ends | **$O(1)$** ends | Insertion order |
 
-### 10.3 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)
+### 10.4 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)
 
-> [!WARNING]
-> **⚠️ LeetCode Pro-Tip:**
-> Never use `java.util.Stack`. It is a legacy class from Java 1.0 that extends `Vector` and synchronizes all methods, incurring severe performance overhead.
-> **Always use `ArrayDeque` as your Stack and Queue:**
-> ```java
-> Deque<Integer> stack = new ArrayDeque<>();
-> stack.push(10);        // Push to top
-> int top = stack.pop(); // Pop from top
-> int peek = stack.peek();
->
-> Queue<Integer> queue = new ArrayDeque<>();
-> queue.offer(10);       // Enqueue to tail
-> int head = queue.poll(); // Dequeue from head
-> ```
-
-### 10.4 Heaps (`PriorityQueue`) in Java
-
-By default, Java's `PriorityQueue` is a **Min-Heap** (smallest element at the head).
+Never use `java.util.Stack` (a slow legacy class). **Always use `ArrayDeque` for Stacks and Queues**—including BFS traversal on `TreeNode` from Module 7:
 
 ```java
-import java.util.PriorityQueue;
-import java.util.Collections;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Queue;
 
-// 1. Min-Heap (Default)
+Deque<Integer> stack = new ArrayDeque<>();
+stack.push(10);        // Push to top
+int top = stack.pop(); // Pop from top
+
+Queue<Integer> queue = new ArrayDeque<>();
+queue.offer(10);         // Enqueue to tail
+int head = queue.poll(); // Dequeue from head
+```
+
+### 10.5 Heaps (`PriorityQueue`) in Java
+
+By default, Java's `PriorityQueue` is a **Min-Heap** (smallest element at the head). Pass `Collections.reverseOrder()` for a **Max-Heap**:
+
+```java
+import java.util.Collections;
+import java.util.PriorityQueue;
+
 PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 minHeap.offer(10);
 minHeap.offer(5);
 minHeap.offer(20);
-System.out.println(minHeap.poll()); // 5 (smallest removed first)
+System.out.println(minHeap.poll()); // 5
 
-// 2. Max-Heap (Reversed)
 PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
 maxHeap.offer(10);
 maxHeap.offer(5);
 maxHeap.offer(20);
-System.out.println(maxHeap.poll()); // 20 (largest removed first)
+System.out.println(maxHeap.poll()); // 20
 ```
 
+### 10.6 Iterating Maps & Collection Pitfalls
 
-### 10.5 Collection Pitfalls & How to Iterate Maps
-
-#### 1. How to Iterate Over a `Map`
-The most efficient and idiomatic pattern to loop over key-value pairs is **`map.entrySet()`**:
-
+1. **Iterating a `Map` with `entrySet()`:**
 ```java
 Map<String, Integer> stock = Map.of("Apples", 50, "Oranges", 30);
-
 for (Map.Entry<String, Integer> entry : stock.entrySet()) {
     System.out.println(entry.getKey() + " -> " + entry.getValue());
 }
 ```
 
-#### 2. The `ConcurrentModificationException` Trap
-> [!WARNING]
-> **Never modify a Collection while iterating over it with a for-each loop!**
-> ```java
-> List<String> list = new ArrayList<>(List.of("A", "B", "C"));
-> for (String s : list) {
->     if (s.equals("B")) list.remove(s); // CRASHES: ConcurrentModificationException!
-> }
-> ```
-> **The Fix:** Use modern `removeIf()` (where `s -> s.equals("B")` is a lambda expression — Java's arrow function, covered in Module 12):
-> ```java
-> list.removeIf(s -> s.equals("B")); // Safe and clean
-> ```
+2. **Safe Removal During Iteration (`Iterator`):**
+Removing from a collection inside a `for-each` loop throws a `ConcurrentModificationException`. Use an explicit `Iterator` (we'll also see an even shorter lambda version `removeIf` in Module 12):
+```java
+List<String> list = new ArrayList<>(List.of("A", "B", "C"));
+Iterator<String> it = list.iterator();
+while (it.hasNext()) {
+    if (it.next().equals("B")) {
+        it.remove(); // Safe!
+    }
+}
+```
 
-#### 3. Queue & Heap Method Differences
-| Operation | Throws Exception if Empty/Full | Returns Special Value (`false` / `null`) |
-|---|---|---|
-| **Insert** | `add(e)` | `offer(e)` (Best practice) |
-| **Remove** | `remove()` | `poll()` (Best practice) |
-| **Examine**| `element()` | `peek()` (Best practice) |
+### 10.7 Sorting with `Comparable` vs `Comparator`
 
-### 10.6 Sorting with `Comparable` vs `Comparator`
-
-- **`Comparable<T>`:** Implemented on the class itself (`compareTo(T o)`). Defines the natural default sort order.
-- **`Comparator<T>`:** Passed externally as a lambda (`(a, b) -> ...`, covered in Module 12). Defines custom or multi-level sorting.
+- **`Comparable<T>`:** Implemented on the class itself (`compareTo(T o)`) to define natural default order.
+- **`Comparator<T>`:** Passed externally (for example, as an anonymous class; we'll see lambdas in Module 12) to define custom sorting.
 
 ```java
-// 1. Comparable: Natural order defined inside the class
 record Player(String name, int score) implements Comparable<Player> {
     @Override
     public int compareTo(Player other) {
-        return Integer.compare(this.score, other.score); // Sort by score ascending
+        return Integer.compare(this.score, other.score);
     }
 }
 
-// 2. Comparator: Custom 2D Array Sorting (LeetCode Interval pattern)
+// Custom sorting with Comparator (anonymous class):
 int[][] intervals = {{1, 3}, {8, 10}, {2, 6}};
-
-// Sort intervals by start time ascending:
-Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
-
-// Sort by start time ascending; break ties by end time descending:
-Arrays.sort(intervals, (a, b) -> {
-    if (a[0] != b[0]) return Integer.compare(a[0], b[0]);
-    return Integer.compare(b[1], a[1]);
+Arrays.sort(intervals, new Comparator<int[]>() {
+    @Override
+    public int compare(int[] a, int[] b) {
+        return Integer.compare(a[0], b[0]);
+    }
 });
 ```
 
@@ -2704,14 +2457,39 @@ Arrays.sort(intervals, (a, b) -> {
 
 ### Module 10 Practice Challenges
 
-#### Challenge 10.1 (LeetCode 20): Valid Parentheses
-**Problem:** Given a string `s` containing just the characters `'('`, `')'`, `'{'`, `'}'`, `'['` and `']'`, determine if the input string is valid.
+#### Challenge 10.1 (LeetCode 1): Two Sum
+**Problem:** Given an array of integers `nums` and an integer `target`, return indices of the two numbers that add up to `target` (or `new int[0]` if none exist).
 
-**Thought Process & Strategy (Step-by-Step):**
-1. **Choose Data Structure:** Matching nested brackets follows Last-In, First-Out (LIFO), making a **Stack** (`ArrayDeque`) the optimal choice.
-2. **Push Expected Matches:** When an opening bracket is seen, push its corresponding *closing bracket* onto the stack (`'('` $\rightarrow$ `')'`, etc.).
-3. **Match on Closing Brackets:** When a closing bracket appears, pop the top of the stack. If the stack is empty or the popped character does not match, return `false`.
-4. **Final Check:** If the stack is empty after processing the entire string, all brackets were properly matched.
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class TwoSum {
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> complementMap = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (complementMap.containsKey(complement)) {
+                return new int[] { complementMap.get(complement), i };
+            }
+            complementMap.put(nums[i], i);
+        }
+
+        return new int[0];
+    }
+
+    public static void main(String[] args) {
+        int[] result = twoSum(new int[]{2, 7, 11, 15}, 9);
+        System.out.println("Indices: [" + result[0] + ", " + result[1] + "]"); // [0, 1]
+    }
+}
+// Time Complexity: O(n)
+// Space Complexity: O(n)
+```
+
+#### Challenge 10.2 (LeetCode 20): Valid Parentheses
+**Problem:** Given a string `s` containing `'('`, `')'`, `'{'`, `'}'`, `'['` and `']'`, determine if the input string is valid using `ArrayDeque`.
 
 ```java
 import java.util.ArrayDeque;
@@ -2719,23 +2497,18 @@ import java.util.Deque;
 
 public class ValidParentheses {
     public static boolean isValid(String s) {
-        // Use ArrayDeque as a fast, unsynchronized stack
         Deque<Character> stack = new ArrayDeque<>();
 
         for (char c : s.toCharArray()) {
-            // Push expected closing bracket onto stack when open bracket is seen
             if (c == '(') stack.push(')');
             else if (c == '{') stack.push('}');
             else if (c == '[') stack.push(']');
-            else {
-                // If closing bracket matches nothing or stack is empty, invalid!
-                if (stack.isEmpty() || stack.pop() != c) {
-                    return false;
-                }
+            else if (stack.isEmpty() || stack.pop() != c) {
+                return false;
             }
         }
 
-        return stack.isEmpty(); // Valid if all opened brackets were closed
+        return stack.isEmpty();
     }
 
     public static void main(String[] args) {
@@ -2743,49 +2516,41 @@ public class ValidParentheses {
         System.out.println(isValid("(]"));     // false
     }
 }
-// Time Complexity: O(n) - Single scan over string
-// Space Complexity: O(n) - Stack stores up to n/2 brackets
+// Time Complexity: O(n)
+// Space Complexity: O(n)
 ```
 
-#### Challenge 10.2 (LeetCode 347): Top K Frequent Elements
-**Problem:** Given an integer array `nums` and an integer `k`, return the `k` most frequent elements using a Min-Heap.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Frequency Counting:** Count frequencies in a `HashMap<Integer, Integer>` via `countMap.put(num, countMap.getOrDefault(num, 0) + 1)`.
-2. **Min-Heap of Size k:** Use a Min-Heap sorted by frequency (`Comparator.comparingInt(countMap::get)`). Keeping only $k$ elements in the heap reduces time complexity to $O(n \log k)$ (faster than sorting all $n$ elements in $O(n \log n)$).
-3. **Evict Infrequent Elements:** For every unique number, add it to the heap. If heap size exceeds $k$, `poll()` evicts the least frequent element.
-4. **Extract Results:** The $k$ remaining elements in the heap are the top $k$ frequent elements.
+#### Challenge 10.3 (LeetCode 347): Top K Frequent Elements
+**Problem:** Given an integer array `nums` and an integer `k`, return the `k` most frequent elements using a `HashMap` and a `PriorityQueue` Min-Heap.
 
 ```java
 import java.util.*;
 
 public class TopKFrequent {
     public static int[] topKFrequent(int[] nums, int k) {
-        // Step 1: Count element frequencies
         Map<Integer, Integer> countMap = new HashMap<>();
         for (int num : nums) {
             countMap.put(num, countMap.getOrDefault(num, 0) + 1);
         }
 
-        // Step 2: Min-Heap storing elements based on frequency count
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>(
-            Comparator.comparingInt(countMap::get)
-        );
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>(new Comparator<Integer>() {
+            @Override
+            public int compare(Integer a, Integer b) {
+                return Integer.compare(countMap.get(a), countMap.get(b));
+            }
+        });
 
-        // Step 3: Maintain heap of size k
         for (int num : countMap.keySet()) {
             minHeap.offer(num);
             if (minHeap.size() > k) {
-                minHeap.poll(); // Evicts least frequent element
+                minHeap.poll();
             }
         }
 
-        // Step 4: Extract k elements from heap
         int[] result = new int[k];
         for (int i = 0; i < k; i++) {
             result[i] = minHeap.poll();
         }
-
         return result;
     }
 
@@ -2794,20 +2559,20 @@ public class TopKFrequent {
         System.out.println(Arrays.toString(topKFrequent(nums, 2))); // [2, 1]
     }
 }
-// Time Complexity: O(n log k) - Maintaining a heap of size k
-// Space Complexity: O(n) - Frequency map storage
+// Time Complexity: O(n log k)
+// Space Complexity: O(n)
 ```
 
 
 ---
 
-## Module 11: Exception Handling & Robust Code
+## Module 11: Exception Handling & Console Input
 
-Earlier in this guide, we ran into crashes like `ArrayIndexOutOfBoundsException` (Module 1) and `NullPointerException` (Module 5). In JavaScript, any error can be thrown and caught with a single `try / catch` block. Java takes a more structured approach: it separates **unrecoverable JVM failures**, **programmer bugs**, and **expected external failures** (like a missing file) right into the type system.
+In JavaScript, any error can be thrown and caught with a single `try / catch` block. Java separates **unrecoverable JVM failures**, **programmer bugs**, and **expected external failures** (like a missing file or bad user input) right into the type system.
 
 ### 11.1 The Exception Hierarchy
 
-In Java, every error or exception is an object inheriting from `java.lang.Throwable`. Knowing which branch an exception belongs to tells you whether you *should* catch it, *must* catch it, or *fix the bug* instead:
+In Java, all errors and exceptions inherit from `java.lang.Throwable`:
 
 ```mermaid
 flowchart TD
@@ -2824,9 +2589,9 @@ flowchart TD
     Exception --> Unchecked
 ```
 
-- **`Error`:** Fatal conditions from which a program cannot recover (e.g., `OutOfMemoryError`). Never catch `Error`.
-- **`RuntimeException` (Unchecked):** Bugs resulting from programmer error (e.g. `NullPointerException`, `IndexOutOfBoundsException`). Handling is optional.
-- **Checked `Exception`:** Anticipated environmental errors (e.g., `IOException`, `FileNotFoundException`). The compiler **forces** you to wrap them in `try-catch` or declare `throws` on the method signature.
+- **`Error`:** Fatal JVM conditions (e.g., `OutOfMemoryError`). Never catch `Error`.
+- **`RuntimeException` (Unchecked):** Logic bugs (e.g., `NullPointerException`, `ArrayIndexOutOfBoundsException`). Handling is optional.
+- **Checked `Exception`:** Expected environmental errors (e.g., `IOException`). The compiler **forces** you to handle them with `try-catch` or declare `throws`.
 
 ### 11.2 `try`, `catch`, `finally` & Multi-Catch
 
@@ -2837,48 +2602,66 @@ try {
 } catch (NumberFormatException e) {
     System.err.println("Failed to parse number: " + e.getMessage());
 } catch (NullPointerException | ArrayIndexOutOfBoundsException e) {
-    // Multi-catch: Pipe '|' operator handles multiple unrelated exceptions
     System.err.println("Reference or index flaw: " + e.getMessage());
 } finally {
-    // ALWAYS executes, even if a return statement or exception occurred
-    System.out.println("Execution block completed");
+    System.out.println("Always executes!");
 }
 ```
 
-### 11.3 Try-with-Resources & `AutoCloseable`
+### 11.3 Throwing & Custom Exceptions
 
-Opening files, sockets, or database connections requires closing them to avoid memory and file handle leaks.
-Any class that implements **`java.lang.AutoCloseable`** placed inside parentheses `try (...)` is **guaranteed to be closed automatically**:
+You can signal invalid states with `throw new ...` or define your own checked exception by extending `Exception`.
+
+### 11.4 Try-with-Resources & `AutoCloseable`
+
+Any resource implementing **`java.lang.AutoCloseable`** placed inside `try (...)` is **closed automatically** when the block exits—preventing memory and file-handle leaks:
 
 ```java
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-// 'reader' will be closed automatically when exiting the block!
 try (BufferedReader reader = new BufferedReader(new FileReader("config.txt"))) {
-    String line = reader.readLine();
-    System.out.println(line);
+    System.out.println(reader.readLine());
 } catch (IOException e) {
     System.err.println("File read failed: " + e.getMessage());
 }
 ```
 
+### 11.5 Console Input with `java.util.Scanner`
+
+Now that you know objects (`new`), `AutoCloseable` (`try-with-resources`), and exceptions, reading keyboard input with `java.util.Scanner` is completely clear:
+
+```java
+import java.util.Scanner;
+
+public class ConsoleInputDemo {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Enter your name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter your age: ");
+            int age = scanner.nextInt();
+
+            System.out.printf("Hello %s, next year you will be %d!%n", name, age + 1);
+        }
+    }
+}
+```
+
+> [!WARNING]
+> **⚠️ The Scanner `nextInt()` Newline Trap:**
+> Typing `25` and pressing Enter sends `25\n`. `nextInt()` reads `25` and leaves `\n` in the buffer, so a subsequent `nextLine()` will immediately read an empty string. **Fix:** Call an extra `scanner.nextLine()` right after `nextInt()` or `nextDouble()`.
+
 ---
 
 ### Module 11 Practice Challenges
 
-#### Challenge 11.1: Custom Business Exception Hierarchy
-**Problem:** Build a banking transfer method `transfer(Account from, Account to, double amount)` that validates funds. If insufficient funds exist, throw a custom checked exception `InsufficientFundsException` containing the missing balance.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Checked Exception Design:** Extend `Exception` (not `RuntimeException`) so the compiler enforces that callers must anticipate and handle insufficient funds.
-2. **Attach Error Metadata:** Store `shortfall = amount - balance` inside the exception to provide context to the caller.
-3. **Validate Before Mutating:** Check balance first. If inadequate, throw immediately before altering account balances.
-4. **Handle with Try-Catch:** Wrap the withdrawal call in a `try-catch` block inspecting `e.getShortfall()`.
+#### Challenge 11.1: Custom Business Exception (`InsufficientFundsException`)
+**Problem:** Build a `BankAccount` whose `withdraw(double amount)` method throws a custom checked `InsufficientFundsException` storing the shortfall when `amount > balance`.
 
 ```java
-// Custom Checked Exception (extends Exception)
 class InsufficientFundsException extends Exception {
     private final double shortfall;
 
@@ -2890,32 +2673,45 @@ class InsufficientFundsException extends Exception {
     public double getShortfall() { return shortfall; }
 }
 
-class BankAccount {
+class SafeBankAccount {
     private double balance;
-
-    public BankAccount(double balance) { this.balance = balance; }
+    public SafeBankAccount(double balance) { this.balance = balance; }
 
     public void withdraw(double amount) throws InsufficientFundsException {
         if (amount > balance) {
-            double diff = amount - balance;
-            throw new InsufficientFundsException("Insufficient account balance", diff);
+            throw new InsufficientFundsException("Insufficient balance", amount - balance);
         }
         balance -= amount;
     }
 
-    public double getBalance() { return balance; }
-}
-
-public class BankTransferDemo {
     public static void main(String[] args) {
-        BankAccount account = new BankAccount(100.0);
-
+        SafeBankAccount account = new SafeBankAccount(100.0);
         try {
-            System.out.println("Attempting to withdraw $150...");
             account.withdraw(150.0);
         } catch (InsufficientFundsException e) {
-            System.err.println("Transaction Failed: " + e.getMessage());
-            System.err.println("Shortfall: $" + e.getShortfall());
+            System.err.println(e.getMessage() + " (Shortfall: $" + e.getShortfall() + ")");
+        }
+    }
+}
+// Time Complexity: O(1)
+// Space Complexity: O(1)
+```
+
+#### Challenge 11.2: Safe Console Integer Reader
+**Problem:** Read an integer from `Scanner` inside a `try-with-resources` block, catching `InputMismatchException` if the user types non-numeric text.
+
+```java
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class SafeIntReader {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Enter an integer: ");
+            int value = scanner.nextInt();
+            System.out.println("You entered: " + value);
+        } catch (InputMismatchException e) {
+            System.err.println("Invalid input: please enter a whole number.");
         }
     }
 }
@@ -2926,19 +2722,18 @@ public class BankTransferDemo {
 
 ---
 
-## Module 12: Functional Java: Lambdas & Streams
+## Module 12: Functional Java: Lambdas, `Optional` & Streams
 
-Coming from JavaScript, you're probably used to passing arrow functions into `.filter()`, `.map()`, and `.reduce()` on arrays. Historically, Java required writing verbose anonymous classes (like the `Runnable` example in Module 7.9) just to pass a tiny piece of behavior.
-
-In Java 8, Java introduced **Lambdas**, **Method References**, and the **Stream API**—bringing that same clean, declarative functional style into Java without giving up static type safety.
+Coming from JavaScript, you're used to passing arrow functions into `.filter()`, `.map()`, and `.reduce()`. In Java 8+, **Lambdas**, **Method References**, **`Optional<T>`**, and the **Stream API** bring that same clean functional style into Java without giving up static type safety.
 
 ### 12.1 Lambdas & Single Abstract Method (SAM) Interfaces
 
-In JavaScript, functions are standalone first-class values. In Java, remember that everything still lives inside classes and interfaces—so a **lambda** is actually shorthand for implementing a **Functional Interface** (an interface with *exactly one* abstract method, also called a SAM interface):
+In Java, a **lambda** is shorthand for implementing a **Functional Interface** (an interface with *exactly one* abstract method, replacing verbose anonymous classes from Module 8.5):
 
 ```java
 // Lambda syntax: (parameters) -> expression
 Runnable task = () -> System.out.println("Async work");
+task.run();
 ```
 
 ### 12.2 Standard Functional Interfaces (`java.util.function`)
@@ -2955,38 +2750,55 @@ Runnable task = () -> System.out.println("Async work");
 import java.util.function.*;
 
 Predicate<Integer> isEven = n -> n % 2 == 0;
-System.out.println(isEven.test(4));           // true
+System.out.println(isEven.test(4));       // true
 
 Function<String, Integer> strLen = s -> s.length();
-System.out.println(strLen.apply("Java"));     // 4
+System.out.println(strLen.apply("Java")); // 4
 
 Consumer<String> logger = msg -> System.out.println("LOG: " + msg);
-logger.accept("Started");                     // "LOG: Started"
+logger.accept("Started");                 // "LOG: Started"
 
 Supplier<Double> randomNum = () -> Math.random();
-System.out.println(randomNum.get());          // e.g. 0.42...
+System.out.println(randomNum.get());
 ```
 
 ### 12.3 Method References (`::`)
 
 Concise syntax when a lambda simply passes its arguments straight to an existing method:
 ```java
-// Static method: (s) -> Integer.parseInt(s)
-Function<String, Integer> parser = Integer::parseInt;
-
-// Instance method of arbitrary object: (s) -> s.toUpperCase()
-Function<String, String> upper = String::toUpperCase;
-
-// Instance method of specific instance: (s) -> System.out.println(s)
-Consumer<String> printer = System.out::println;
-
-// Constructor: () -> new ArrayList<>()
-Supplier<List<String>> listMaker = ArrayList::new;
+Function<String, Integer> parser = Integer::parseInt;    // (s) -> Integer.parseInt(s)
+Function<String, String> upper = String::toUpperCase;    // (s) -> s.toUpperCase()
+Consumer<String> printer = System.out::println;          // (s) -> System.out.println(s)
+Supplier<List<String>> listMaker = ArrayList::new;       // () -> new ArrayList<>()
 ```
 
-### 12.4 The Stream API Pipeline
+### 12.4 Null Safety with `Optional<T>`
 
-A **Stream** is a sequence of elements supporting lazy functional transformations without mutating the backing collection:
+Returning `null` from a method risks `NullPointerException`. `Optional<T>` makes missing values explicit and pairs naturally with lambdas and method references:
+
+```java
+import java.util.Optional;
+
+public class UserRepository {
+    public Optional<String> findEmailById(String userId) {
+        return "user123".equals(userId)
+            ? Optional.of("user@example.com")
+            : Optional.empty();
+    }
+
+    public static void main(String[] args) {
+        UserRepository repo = new UserRepository();
+        Optional<String> emailOpt = repo.findEmailById("user123");
+
+        String email = emailOpt.orElse("default@example.com");
+        emailOpt.map(String::toUpperCase).ifPresent(System.out::println);
+    }
+}
+```
+
+### 12.5 The Stream API Pipeline
+
+A **Stream** is a sequence of elements supporting lazy functional transformations without mutating the source collection:
 
 ```mermaid
 flowchart LR
@@ -2996,17 +2808,18 @@ flowchart LR
     S --> T["Terminal: .toList()<br/>(Triggers Execution)"]
 ```
 
-> [!NOTE]
-> **Streams are Lazy:** Intermediate operations (`filter`, `map`, `distinct`, `sorted`) execute zero work until an eager **Terminal Operation** (`toList()`, `collect()`, `reduce()`, `count()`, `forEach()`) is invoked!
-
 ```java
-List<String> names = List.of("alex", "bob", "alice", "charlie");
+List<String> names = new ArrayList<>(List.of("alex", "bob", "alice", "charlie"));
 
+// 1. Clean removal with lambda:
+names.removeIf(n -> n.equals("bob"));
+
+// 2. Stream pipeline:
 List<String> result = names.stream()
     .filter(n -> n.startsWith("a"))
     .map(String::toUpperCase)
     .sorted()
-    .toList(); // Java 16+ shortcut for Collectors.toList()
+    .toList();
 
 System.out.println(result); // [ALEX, ALICE]
 ```
@@ -3015,14 +2828,39 @@ System.out.println(result); // [ALEX, ALICE]
 
 ### Module 12 Practice Challenges
 
-#### Challenge 12.1: Transaction Aggregation by Category
-**Problem:** Given a list of `Transaction(String category, double amount)` records, compute the total spending for each category using Java Streams.
+#### Challenge 12.1: Safe Configuration Lookup Pipeline
+**Problem:** Retrieve a user's role from a `Map`, trim whitespace, discard empty strings, uppercase it, and default to `"GUEST"` using `Optional`.
 
-**Thought Process & Strategy (Step-by-Step):**
-1. **Data Modeling:** Represent records with `record Transaction(String category, double amount) {}`.
-2. **Stream Collector Selection:** To group entries by a field and aggregate values, use `Collectors.groupingBy()`.
-3. **Downstream Summing:** Provide `Transaction::category` as the classifier function and `Collectors.summingDouble(Transaction::amount)` as the downstream reduction collector.
-4. **Output:** The terminal `collect()` operation returns `Map<String, Double>`.
+```java
+import java.util.Map;
+import java.util.Optional;
+
+public class ConfigService {
+    private final Map<String, String> userRoles = Map.of(
+        "admin_user", "  administrator ",
+        "editor_user", " editor "
+    );
+
+    public String resolveUserRole(String userId) {
+        return Optional.ofNullable(userRoles.get(userId))
+            .map(String::trim)
+            .filter(role -> !role.isEmpty())
+            .map(String::toUpperCase)
+            .orElse("GUEST");
+    }
+
+    public static void main(String[] args) {
+        ConfigService svc = new ConfigService();
+        System.out.println(svc.resolveUserRole("admin_user"));   // "ADMINISTRATOR"
+        System.out.println(svc.resolveUserRole("unknown_user")); // "GUEST"
+    }
+}
+// Time Complexity: O(1)
+// Space Complexity: O(1)
+```
+
+#### Challenge 12.2: Transaction Aggregation by Category
+**Problem:** Given a list of `Transaction(String category, double amount)` records, compute total spending per category using Streams and `Collectors.groupingBy()`.
 
 ```java
 import java.util.*;
@@ -3034,8 +2872,8 @@ public class TransactionAggregator {
     public static Map<String, Double> totalPerCategory(List<Transaction> transactions) {
         return transactions.stream()
             .collect(Collectors.groupingBy(
-                Transaction::category, // Group key
-                Collectors.summingDouble(Transaction::amount) // Downstream collector
+                Transaction::category,
+                Collectors.summingDouble(Transaction::amount)
             ));
     }
 
@@ -3046,13 +2884,11 @@ public class TransactionAggregator {
             new Transaction("Food", 14.50),
             new Transaction("Transport", 30.00)
         );
-
-        Map<String, Double> totals = totalPerCategory(list);
-        System.out.println(totals); // {Transport=30.0, Food=40.0, Electronics=120.0}
+        System.out.println(totalPerCategory(list)); // {Transport=30.0, Food=40.0, Electronics=120.0}
     }
 }
-// Time Complexity: O(n) - Single pass stream grouping
-// Space Complexity: O(k) - Map of unique categories
+// Time Complexity: O(n)
+// Space Complexity: O(k)
 ```
 
 
@@ -3060,18 +2896,18 @@ public class TransactionAggregator {
 
 ## Module 13: Packages, Date/Time & Modern File I/O
 
-Throughout Modules 1–12, we've been using `import` statements like `import java.util.Scanner;` and `import java.util.List;`. In this module, we'll demystify how Java organizes files into **Packages**, and then look at two everyday standard-library tools you'll use in almost every real application: **modern Date/Time (`java.time`)** and **modern File I/O (`java.nio.file`)**.
+Throughout Modules 1–12, we've been using `import` statements like `import java.util.List;`. In this module, we'll demystify how Java organizes files into **Packages**, and explore two everyday standard-library tools: **modern Date/Time (`java.time`)** and **modern File I/O (`java.nio.file`)**.
 
 ### 13.1 Packages & Imports
 
-Packages group related classes into namespaces (similar to folders/modules in JS) and map directly to physical folder hierarchies. Note that `java.lang` (which holds `String`, `System`, `Integer`, and `Math`) is **automatically imported** in every Java file.
+Packages group related classes into namespaces (like folders/modules in JS) and map directly to physical folder hierarchies. Note that `java.lang` (which holds `String`, `System`, `Integer`, and `Math`) is **automatically imported** in every Java file.
 ```java
 // File: src/main/java/com/mycompany/app/service/OrderService.java
 package com.mycompany.app.service; // Must be the first non-comment line
 
-import java.util.List;               // Explicit import
-import java.util.*;                  // Wildcard import
-import static java.lang.Math.PI;     // Static import
+import java.util.List;           // Explicit import
+import java.util.*;              // Wildcard import
+import static java.lang.Math.PI; // Static import
 ```
 
 ### 13.2 Modern Date & Time (`java.time`)
@@ -3090,11 +2926,12 @@ import java.time.format.DateTimeFormatter;
 LocalDateTime now = LocalDateTime.now();
 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 String formatted = now.format(formatter);
+System.out.println(formatted);
 ```
 
 ### 13.3 Modern File I/O (`java.nio.file.Files`)
 
-In Node.js, you use `fs.promises`. In Java 11+, **NIO.2 (`Path` and `Files`)** provides high-level static methods:
+In Node.js, you use `fs.promises`. In Java 11+, **NIO.2 (`Path` and `Files`)** provides clean static methods (using `try-with-resources` from Module 11 and `Stream<String>` from Module 12):
 
 ```java
 import java.nio.file.Files;
@@ -3104,17 +2941,11 @@ import java.io.IOException;
 import java.util.stream.Stream;
 
 Path path = Path.of("app.log");
-
-// 1. Write text to file
 Files.writeString(path, "INFO: System started\n");
-
-// 2. Append text to file
 Files.writeString(path, "WARN: High memory\n", StandardOpenOption.APPEND);
-
-// 3. Read entire file into a String
 String content = Files.readString(path);
 
-// 4. Memory-safe line streaming for massive multi-gigabyte log files:
+// Memory-safe line streaming for large files:
 try (Stream<String> lines = Files.lines(path)) {
     long errorCount = lines.filter(l -> l.contains("ERROR")).count();
     System.out.println("Error count: " + errorCount);
@@ -3126,14 +2957,7 @@ try (Stream<String> lines = Files.lines(path)) {
 ### Module 13 Practice Challenges
 
 #### Challenge 13.1: Log File Error Frequency Counter
-**Problem:** Write a method that reads a file path, filters for lines starting with `"ERROR:"`, extracts the error message, and writes the distinct error messages to an output file.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Memory-Safe Streaming:** Large server logs can exceed RAM. Use `Files.lines(path)` to lazily stream lines one-by-one with $O(1)$ memory.
-2. **Transformations:** Filter lines with `.filter(line -> line.startsWith("ERROR:"))` and extract the message via `.map(line -> line.substring(6).trim())`.
-3. **Deduplicate:** Apply `.distinct()` to keep only unique messages.
-4. **Resource Management:** Wrap in Try-with-Resources to ensure the underlying OS file handle is closed upon completion.
-5. **Persist Output:** Write the resulting list to disk using `Files.write(outputReport, list)`.
+**Problem:** Read a log file path, filter for lines starting with `"ERROR:"`, extract the distinct error messages, and write them to an output file.
 
 ```java
 import java.nio.file.*;
@@ -3154,8 +2978,8 @@ public class LogProcessor {
         }
     }
 }
-// Time Complexity: O(n) line-by-line streaming
-// Space Complexity: O(m) where m is number of unique errors
+// Time Complexity: O(n)
+// Space Complexity: O(m)
 ```
 
 
@@ -3163,13 +2987,13 @@ public class LogProcessor {
 
 ## Module 14: Java Ecosystem, Build Tools & Frameworks
 
-Congratulations—you've learned the core Java language from the JVM and primitives all the way to OOP, Generics, Collections, Exceptions, and Streams!
+Congratulations—you've learned the core Java language from the JVM and primitives all the way to OOP, Generics, Collections, Exceptions, Streams, and File I/O!
 
 In this final module of Part 1, we'll zoom out from individual `.java` files to see how real-world Java projects are built, packaged, connected to databases, and turned into web APIs—mapping each piece directly to the Node.js/JavaScript tools you already know.
 
 ### 14.1 Build Systems: Maven & Gradle
 
-In JavaScript, `npm` and `package.json` download your third-party libraries and run your build scripts. In Java, **Maven** (`pom.xml`) and **Gradle** (`build.gradle`) play that exact same role:
+In JavaScript, `npm` and `package.json` download third-party libraries and run build scripts. In Java, **Maven** (`pom.xml`) and **Gradle** (`build.gradle`) play that exact same role:
 
 #### Maven (`pom.xml`):
 ```xml
@@ -3190,24 +3014,20 @@ dependencies {
 }
 ```
 
-
 ### 14.2 What is a JAR File Physically?
 
-A **JAR (Java ARchive)** file is physically a standard **ZIP compression file** containing:
-1. Compiled `.class` bytecode files arranged in folders matching their package names.
-2. Static resources (JSON configs, application properties, HTML/CSS assets).
-3. A `META-INF/MANIFEST.MF` file that tells the JVM which class contains the `public static void main` entry point:
-   ```text
-   Manifest-Version: 1.0
-   Main-Class: com.mycompany.app.Main
-   ```
-When you execute `java -jar myapp.jar`, the JVM unzips the manifest, locates the `Main-Class`, and starts execution.
+A **JAR (Java ARchive)** file is physically a standard **ZIP file** containing compiled `.class` bytecode files, static resources, and a `META-INF/MANIFEST.MF` file pointing to the `Main-Class`:
+```text
+Manifest-Version: 1.0
+Main-Class: com.mycompany.app.Main
+```
+When you run `java -jar myapp.jar`, the JVM reads the manifest, locates `Main-Class`, and starts execution.
 
 ### 14.3 Database Persistence: JDBC, JPA & Hibernate
 
 - **JDBC:** Low-level standard for connecting to SQL databases and executing queries.
 - **JPA (Jakarta Persistence API):** Specification defining Object-Relational Mapping (ORM).
-- **Hibernate:** The dominant implementation of JPA, automatically synchronizing Java entities with SQL tables:
+- **Hibernate:** The dominant implementation of JPA, synchronizing Java entities with SQL tables:
 
 ```java
 import jakarta.persistence.*;
@@ -3226,7 +3046,7 @@ public class Customer {
 
 ### 14.4 Enterprise Frameworks: Spring Boot
 
-**Spring Boot** is the industry standard for Java web microservices and enterprise applications. It relies on **Inversion of Control (IoC)** and **Dependency Injection (DI)** via annotations:
+**Spring Boot** is the industry standard for Java web microservices, using **Dependency Injection (DI)** and annotations:
 
 ```java
 import org.springframework.web.bind.annotation.*;
@@ -3236,7 +3056,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    @Autowired // Framework automatically injects the TaskService bean
+    @Autowired
     private TaskService taskService;
 
     @GetMapping("/{id}")
@@ -3251,22 +3071,15 @@ public class TaskController {
 ### Module 14 Practice Challenges
 
 #### Challenge 14.1: Spring Boot REST API Architecture Design
-**Problem:** Construct the complete skeleton (Record DTO, Service, and Controller) for a Spring Boot REST API that handles creating and retrieving `Product` records.
-
-**Thought Process & Strategy (Step-by-Step):**
-1. **Three-Layer Architecture Separation:**
-   - **DTO / Record Layer:** Immutable data representation for network payload serialization.
-   - **Service Layer:** Business rules, entity state manipulation, and database access.
-   - **Controller Layer:** HTTP request mapping and response dispatching.
-2. **DTO:** Declare `record ProductDto(Long id, String name, double price) {}`.
-3. **Service:** Maintain state with an in-memory `Map<Long, ProductDto>` and atomic ID counter.
-4. **Controller:** Route requests to service methods using Spring Web annotations.
+**Problem:** Construct the 3-layer skeleton (Record DTO, Service, and Controller) for a Spring Boot REST API that creates and retrieves `Product` records.
 
 ```java
-// 1. The DTO Record
+import java.util.HashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+
 record ProductDto(Long id, String name, double price) {}
 
-// 2. The Service Layer (Business Logic)
 class ProductService {
     private final Map<Long, ProductDto> database = new HashMap<>();
     private long idSequence = 1;
@@ -3283,17 +3096,13 @@ class ProductService {
     }
 }
 
-// 3. The REST Controller
-// (In Spring Boot, annotated with @RestController and @RequestMapping("/api/products"))
 class ProductController {
     private final ProductService productService = new ProductService();
 
-    // Handles POST /api/products
     public ProductDto create(String name, double price) {
         return productService.createProduct(name, price);
     }
 
-    // Handles GET /api/products/{id}
     public ProductDto getOne(Long id) {
         ProductDto p = productService.getById(id);
         if (p == null) {
@@ -3303,8 +3112,6 @@ class ProductController {
     }
 }
 ```
-
----
 
 <!-- TOC --><a name="part-2-java-testing-with-junit"></a><a name="java-testing-with-junit"></a>
 # Part 2: Java Testing with JUnit
