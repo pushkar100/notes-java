@@ -1960,28 +1960,166 @@ Encapsulation hides the internal state of an object and enforces rules through m
 | **`protected`** | Same package + Subclasses | Methods intended to be customized by children |
 | **`public`** | Everywhere across the application | Public APIs, services, constructors |
 
+Below is a separate example for each access modifier showing how it behaves on **(1) an instance property (field)** and **(2) an instance method**:
+
+**1. `private` — Same Class Only**
 ```java
-public class UserAccount {
-    private String password; // Hidden from outside classes!
-    public String username;  // Accessible from anywhere
+// --- File 1: auth/SecretVault.java ---
+package auth;
 
-    public UserAccount(String username, String password) {
-        this.username = username;
-        this.password = password;
+public class SecretVault {
+    private String pin = "4321";          // (1) private instance property
+
+    private String maskedPin() {          // (2) private instance method
+        return "****";
     }
 
-    public boolean checkPassword(String attempt) {
-        return this.password.equals(attempt);
+    public void showInsideSameClass() {
+        System.out.println("Pin (inside): " + this.pin);
+        System.out.println("Masked (inside): " + this.maskedPin());
     }
+}
 
+// --- File 2: auth/VaultTester.java (SAME package, DIFFERENT class) ---
+package auth;
+
+public class VaultTester {
     public static void main(String[] args) {
-        UserAccount acc = new UserAccount("alex", "secret123");
-        System.out.println(acc.username); // OK: 'username' is public
-        // System.out.println(acc.password); // COMPILE ERROR if accessed from another class!
-        System.out.println(acc.checkPassword("secret123")); // true
+        SecretVault vault = new SecretVault();
+        vault.showInsideSameClass();      // OK: public method delegates inside SecretVault
+        // System.out.println(vault.pin); // COMPILE ERROR: private property
+        // vault.maskedPin();             // COMPILE ERROR: private method
     }
 }
 ```
+**Expected Output (`auth.VaultTester`):**
+```text
+Pin (inside): 4321
+Masked (inside): ****
+```
+
+**2. Default / Package-Private (No Keyword) — Same Package Only**
+```java
+// --- File 1: auth/LoginTracker.java ---
+package auth;
+
+public class LoginTracker {
+    int attempts = 0;                     // (1) package-private instance property
+
+    void recordAttempt() {                // (2) package-private instance method
+        attempts++;
+        System.out.println("Recorded attempt #" + attempts);
+    }
+}
+
+// --- File 2: auth/SamePackageCaller.java (SAME package 'auth') ---
+package auth;
+
+public class SamePackageCaller {
+    public static void main(String[] args) {
+        LoginTracker tracker = new LoginTracker();
+        tracker.attempts = 2;             // OK: same package can access property
+        tracker.recordAttempt();          // OK: same package can call method
+    }
+}
+
+// --- File 3: app/OtherPackageCaller.java (DIFFERENT package 'app') ---
+package app;
+import auth.LoginTracker;
+
+public class OtherPackageCaller {
+    public static void main(String[] args) {
+        LoginTracker tracker = new LoginTracker();
+        // tracker.attempts = 2;          // COMPILE ERROR: hidden outside 'auth'
+        // tracker.recordAttempt();       // COMPILE ERROR: hidden outside 'auth'
+    }
+}
+```
+**Expected Output (`auth.SamePackageCaller`):**
+```text
+Recorded attempt #3
+```
+
+**3. `protected` — Same Package + Subclasses (`extends`)**
+*(Here `extends` creates a child subclass — we'll cover inheritance in depth in Module `8.1`.)*
+```java
+// --- File 1: auth/BaseProfile.java ---
+package auth;
+
+public class BaseProfile {
+    protected String plan = "Pro";        // (1) protected instance property
+
+    protected String formatBadge() {      // (2) protected instance method
+        return "[" + plan + " User]";
+    }
+}
+
+// --- File 2: app/VipProfile.java (DIFFERENT package 'app', SUBCLASS via extends) ---
+package app;
+import auth.BaseProfile;
+
+public class VipProfile extends BaseProfile {
+    public void printVipInfo() {
+        System.out.println("Plan: " + this.plan);           // OK: subclass sees protected property
+        System.out.println("Badge: " + this.formatBadge()); // OK: subclass calls protected method
+    }
+
+    public static void main(String[] args) {
+        VipProfile vip = new VipProfile();
+        vip.printVipInfo();
+    }
+}
+
+// --- File 3: app/UnrelatedApp.java (DIFFERENT package 'app', NOT a subclass) ---
+package app;
+import auth.BaseProfile;
+
+public class UnrelatedApp {
+    public static void main(String[] args) {
+        BaseProfile profile = new BaseProfile();
+        // System.out.println(profile.plan);          // COMPILE ERROR: not same pkg & not subclass
+        // System.out.println(profile.formatBadge()); // COMPILE ERROR: not same pkg & not subclass
+    }
+}
+```
+**Expected Output (`app.VipProfile`):**
+```text
+Plan: Pro
+Badge: [Pro User]
+```
+
+**4. `public` — Everywhere Across Any Package**
+```java
+// --- File 1: auth/PublicCard.java ---
+package auth;
+
+public class PublicCard {
+    public String username = "alex";      // (1) public instance property
+
+    public String greet() {               // (2) public instance method
+        return "Hello, " + username + "!";
+    }
+}
+
+// --- File 2: app/StorefrontApp.java (DIFFERENT package 'app', unrelated class) ---
+package app;
+import auth.PublicCard;
+
+public class StorefrontApp {
+    public static void main(String[] args) {
+        PublicCard card = new PublicCard();
+        System.out.println("User: " + card.username); // OK: public property
+        System.out.println(card.greet());             // OK: public method
+    }
+}
+```
+**Expected Output (`app.StorefrontApp`):**
+```text
+User: alex
+Hello, alex!
+```
+
+> **Encapsulation Rule of Thumb:** In real Java classes, combine **`private` instance properties** with **`public` methods** (like `showInsideSameClass()` or validated setters) so outside classes cannot corrupt internal state directly.
 
 #### Class Visibility vs. Method Visibility (The "Front Door & Room Door" Rule)
 
