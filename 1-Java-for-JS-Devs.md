@@ -2406,6 +2406,8 @@ public class Employee {
 }
 ```
 
+> **What is `getClass()`?** Also inherited from `Object` (similar to `obj.constructor` in JS), `getClass()` returns an object's exact runtime class, so `getClass() != o.getClass()` safely rejects any mismatched type before casting `o` to `(Employee) o`.
+
 ### 7.10 Modern Data Carriers: Records (Java 16+)
 
 In JavaScript, creating a data holder is as easy as `{ id: 1, name: "Alex" }`. In traditional Java, writing a simple data class meant writing `private final` fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`. Modern Java introduces **`record`**, generating all of that in one line:
