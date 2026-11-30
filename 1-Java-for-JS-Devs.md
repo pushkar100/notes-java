@@ -42,6 +42,11 @@
   - [6.4 Common String Utility Methods](#64-common-string-utility-methods)
   - [6.5 High-Performance Text Assembly: `StringBuilder`](#65-high-performance-text-assembly-stringbuilder)
   - [6.6 Modern Text Blocks (Java 15+)](#66-modern-text-blocks-java-15)
+- [**Reference Guide (Modules 5 and 6): JS vs. Java Arrays, Char Arrays, and Strings**](#reference-guide-modules-5-and-6-js-vs-java-arrays-char-arrays-and-strings)
+  - [Value Methods vs. Class Utility Methods (How to Think About Them)](#value-methods-vs-class-utility-methods-how-to-think-about-them)
+  - [Common Array Methods: JS vs. Java](#common-array-methods-js-vs-java)
+  - [Common Char Array Methods: JS vs. Java](#common-char-array-methods-js-vs-java)
+  - [Common String Methods: JS vs. Java](#common-string-methods-js-vs-java)
 - [**Module 7: Object-Oriented Programming Foundations & Memory**](#module-7-object-oriented-programming-foundations-memory)
   - [7.1 Classes, Fields, Constructors & `this`](#71-classes-fields-constructors-this)
   - [7.2 Stack vs. Heap Memory & Pass-by-Value Mechanics](#72-stack-vs-heap-memory-pass-by-value-mechanics)
@@ -1678,6 +1683,137 @@ public class StringCompressor {
 }
 // Time Complexity: O(n)
 // Space Complexity: O(n)
+```
+
+
+---
+
+## Reference Guide (Modules 5 and 6): JS vs. Java Arrays, Char Arrays, and Strings
+
+Now that you have learned fixed-size arrays (`int[]`, `char[]` in Module 5) and immutable text (`String` and `StringBuilder` in Module 6), this reference puts JavaScript and Java side-by-side — **and explains why some calls go on the value itself while others go on a helper class**.
+
+> **Import Reminder:** Every example using `Arrays.*` needs `import java.util.Arrays;` at the top of the file. `String`, `StringBuilder`, and `Character` live in `java.lang`, so Java makes them available automatically with zero imports.
+
+---
+
+### Value Methods vs. Class Utility Methods (How to Think About Them)
+
+In JavaScript, almost every helper lives directly on the value via dot notation: `arr.sort()`, `str.toUpperCase()`, `parts.join(",")`. In Java, you see **both** `value.method(...)` (like `s.toLowerCase()`) and `ClassName.method(value)` (like `Arrays.sort(arr)` or `Character.isDigit(ch)`).
+
+**Why? Because Java treats raw containers/primitives differently from full classes:**
+
+```text
+What are you holding?
+  │
+  ├──▶ 1. Raw Primitive (char, int)         ──▶ Has ZERO methods!
+  │       e.g., 'a'                             Pass into Character toolbox: Character.toLowerCase('a')
+  │
+  ├──▶ 2. Raw Array (int[], char[], String[]) ─▶ Bare JVM memory box (only has field: arr.length)
+  │       e.g., {3, 1, 2}                       Pass into Arrays toolbox: Arrays.sort(arr), Arrays.equals(a, b)
+  │
+  └──▶ 3. String Object ("Java")             ──▶ Smart object that carries its own methods!
+          ├── Ask THIS string about itself   ──▶ value.method(): s.length(), s.substring(0, 2), s.equals(t)
+          └── Build/join FROM outside data   ──▶ String.method(): String.valueOf(chars), String.join("-", parts)
+```
+
+**Three Intuitive Rules of Thumb:**
+1. **Raw Arrays (`int[]`, `char[]`, `String[]`) use `.length` + `Arrays.*`:** A Java array is a bare fixed-size block of slots, not a feature-rich class. Its only built-in metadata is `.length` (no parentheses!). Sorting, copying, filling, formatting, and content comparison live in the external `java.util.Arrays` toolbox (`Arrays.sort(arr)`). *(Watch out: arrays do inherit bare `.toString()` and `.equals()` from Java's base object system, so `arr.toString()` prints hashes like `[I@28d93b30` and `a.equals(b)` checks memory addresses like `==`!)*
+2. **Single `char` values use `Character.*`:** A `char` like `'A'` is a raw primitive, not an object, so `'A'.toLowerCase()` cannot compile. Pass the primitive into the `Character` toolbox (`Character.toLowerCase(ch)`, `Character.isLetterOrDigit(ch)`).
+3. **`String` values use `s.method(...)` for actions on themselves, and `String.method(...)` as a factory:** Because `String` is a full class, ask an existing string `"hello"` directly when operating on *that string* (`s.length()`, `s.charAt(0)`, `s.toLowerCase()`, `s.equals(other)`). Call `String.*` on the class itself when *turning other types into a String* (`String.valueOf(123)`, `String.valueOf(chars)`) or *gluing an array into a String* (`String.join(", ", words)` — since raw `String[]` has no `.join()`).
+   - *(Bonus safety intuition: Calling `s.method()` crashes if `s` is `null`, whereas toolbox helpers like `Arrays.equals(a, b)` and `String.valueOf(x)` tolerate `null` safely. In Module 7 (`7.5`), you'll learn how `static` vs. instance methods make this work.)*
+
+---
+
+### Common Array Methods: JS vs. Java
+
+Remember from Module 5: Java arrays are **fixed-size**, have no `.sort()` or `.slice()` directly on `arr`, and use `Arrays.*` for all utilities.
+
+| Operation | JavaScript | Java Example (`int[]` / `String[]`) | Sample Output | Why Value vs. Class Tool? |
+| :--- | :--- | :--- | :--- | :--- |
+| **Get capacity** | `arr.length` | `int[] a = {4, 2, 7}; System.out.println(a.length);` | `3` | Field on array box (no `()`) — only built-in property |
+| **Print 1D array** | `console.log(arr)` | `int[] a = {4, 2, 7}; System.out.println(Arrays.toString(a));` | `[4, 2, 7]` | `Arrays.*` tool — raw `a.toString()` prints hash `[I@...` |
+| **Print 2D grid** | `console.log(grid)` | `int[][] g = {{1, 2}, {3, 4}}; System.out.println(Arrays.deepToString(g));` | `[[1, 2], [3, 4]]` | `Arrays.*` tool — recurses into inner row arrays |
+| **Sort ascending** | `arr.sort((a, b) => a - b)` | `int[] a = {4, 1, 3}; Arrays.sort(a); System.out.println(Arrays.toString(a));` | `[1, 3, 4]` | `Arrays.*` tool — raw array has no `.sort()`; mutates in place (`void`) |
+| **Binary search** | `arr.indexOf(x)` *(O(n))* | `int[] a = {1, 3, 4}; System.out.println(Arrays.binarySearch(a, 3));` | `1` | `Arrays.*` tool — $O(\log n)$ lookup; array must be sorted first |
+| **Copy / resize** | `[...arr]` | `int[] a = {1, 3}; System.out.println(Arrays.toString(Arrays.copyOf(a, 4)));` | `[1, 3, 0, 0]` | `Arrays.*` tool — arrays are fixed-size, so resize allocates new copy |
+| **Slice `[from, to)`** | `arr.slice(1, 3)` | `int[] a = {10, 20, 30, 40}; System.out.println(Arrays.toString(Arrays.copyOfRange(a, 1, 3)));` | `[20, 30]` | `Arrays.*` tool — raw array has no `.slice()` |
+| **Fill slots** | `arr.fill(-1)` | `int[] a = new int[3]; Arrays.fill(a, -1); System.out.println(Arrays.toString(a));` | `[-1, -1, -1]` | `Arrays.*` tool — overwrites all slots in place (`void`) |
+| **Compare 1D contents** | `JSON.stringify(a) === JSON.stringify(b)` | `int[] a = {1, 2}, b = {1, 2}; System.out.println(Arrays.equals(a, b));` | `true` | `Arrays.*` tool — `a == b` and `a.equals(b)` check box addresses! |
+| **Compare 2D contents** | `JSON.stringify(g1) === JSON.stringify(g2)` | `int[][] g1 = {{1}, {2}}, g2 = {{1}, {2}}; System.out.println(Arrays.deepEquals(g1, g2));` | `true` | `Arrays.*` tool — `Arrays.equals` stops at row references |
+| **Join `String[]` text** | `parts.join(", ")` | `String[] p = {"Java", "JS"}; System.out.println(String.join(", ", p));` | `Java, JS` | `String.*` tool — raw `String[]` has no `.join()`, so `String` supplies it |
+
+---
+
+### Common Char Array Methods: JS vs. Java
+
+In JavaScript, breaking text into characters gives an array of 1-letter strings (`"Java".split("")`). In Java, `char[]` is a mutable array of primitive `char` values (`'J'`, `'a'`, `'v'`, `'a'`): array-level helpers use `Arrays.*`, converting uses `String` (`toCharArray()` / `String.valueOf`), and inspecting a single character element uses `Character.*`.
+
+| Operation | JavaScript | Java Example (`char[]` / `char`) | Sample Output | Why Value vs. Class Tool? |
+| :--- | :--- | :--- | :--- | :--- |
+| **`String` → `char[]`** | `"Java".split("")` | `char[] c = "Java".toCharArray(); System.out.println(Arrays.toString(c));` | `[J, a, v, a]` | Method on `"Java"` (`String` object) — exports a mutable char copy |
+| **`char[]` → `String`** | `chars.join("")` | `char[] c = {'J', 'a', 'v', 'a'}; System.out.println(String.valueOf(c));` | `Java` | `String.valueOf(c)` (or `new String(c)`) — `char[]` has no `.join()` |
+| **Get length** | `chars.length` | `char[] c = {'J', 'a', 'v', 'a'}; System.out.println(c.length);` | `4` | Field on array box (no `()`) — contrasted with `s.length()` on `String` |
+| **Mutate & print raw** | `chars[0] = "L"` | `char[] c = {'J', 'a', 'v', 'a'}; c[0] = 'L'; System.out.println(c);` | `Lava` | Direct slot index on mutable `char[]`; `println(c)` prints joined text! |
+| **Sort letters (ASCII)** | `chars.sort()` | `char[] c = {'d', 'b', 'a', 'c'}; Arrays.sort(c); System.out.println(Arrays.toString(c));` | `[a, b, c, d]` | `Arrays.*` tool — `char[]` is a raw array, mutated in place |
+| **Slice `[from, to)`** | `chars.slice(1, 3)` | `char[] c = {'J', 'a', 'v', 'a'}; System.out.println(Arrays.toString(Arrays.copyOfRange(c, 1, 3)));` | `[a, v]` | `Arrays.*` tool — raw arrays have no `.slice()` |
+| **Fill with character** | `chars.fill("*")` | `char[] c = new char[4]; Arrays.fill(c, '*'); System.out.println(c);` | `****` | `Arrays.*` tool — sets every `char` slot to `'*'` |
+| **Compare two `char[]`** | `a.join("") === b.join("")` | `char[] a = {'a', 'b'}, b = {'a', 'b'}; System.out.println(Arrays.equals(a, b));` | `true` | `Arrays.*` tool — `a == b` and `a.equals(b)` check box identity |
+| **Check letter / digit** | `/[a-z0-9]/i.test(ch)` | `char ch = '7'; System.out.println(Character.isLetterOrDigit(ch));` | `true` | `Character.*` tool — `char` is a primitive, not an object (`isDigit`, `isLetter`) |
+| **Lowercase one `char`** | `ch.toLowerCase()` | `char ch = 'A'; System.out.println(Character.toLowerCase(ch));` | `a` | `Character.*` tool — single `char` primitive cannot own `.toLowerCase()` |
+
+---
+
+### Common String Methods: JS vs. Java
+
+Because `String` IS a full class and **every string value is an immutable object**, almost everything calls directly on the string value (`s.method(...)`) and returns a **new `String`** (leaving `s` untouched). Only conversions/joins without a target instance live on `String.*`.
+
+| Operation | JavaScript | Java Example (`String`) | Sample Output | Why Value vs. Class Tool? |
+| :--- | :--- | :--- | :--- | :--- |
+| **Length** | `s.length` | `String s = "Java"; System.out.println(s.length());` | `4` | Method on `String` object (`()` required, unlike `arr.length`) |
+| **Char at index** | `s[1]` | `String s = "Java"; System.out.println(s.charAt(1));` | `a` | Method on `String` object — `s[1]` does not compile in Java |
+| **Compare text equality** | `a === b` | `String a = "hi", b = new String("hi"); System.out.println(a.equals(b));` | `true` | Method on `String` object (`equalsIgnoreCase` for case-insensitive) — `==` checks address! |
+| **Extract substring** | `s.slice(0, 4)` | `String s = "LeetCode"; System.out.println(s.substring(0, 4));` | `Leet` | Method on `String` object (`[start, end)` exclusive end; returns new `String`) |
+| **Find index** | `s.indexOf("Code")` | `String s = "LeetCode"; System.out.println(s.indexOf("Code"));` | `4` | Method on `String` object (returns `-1` if absent) |
+| **Check contains / edge** | `s.includes("Java")` | `String s = "Java 21"; System.out.println(s.contains("Java"));` | `true` | Method on `String` object (`.contains`, `.startsWith`, `.endsWith`) |
+| **Change case** | `s.toLowerCase()` | `String s = "Java"; System.out.println(s.toLowerCase());` | `java` | Method on `String` object (`toUpperCase()` / `toLowerCase()`; returns new `String`) |
+| **Trim spaces** | `s.trim()` | `String s = "  hi  "; System.out.println(s.trim());` | `hi` | Method on `String` object (`.strip()` in Java 11+ also handles Unicode whitespace) |
+| **Replace all matches** | `s.replaceAll("a", "o")` | `String s = "banana"; System.out.println(s.replace("a", "o"));` | `bonono` | Method on `String` object — `.replace` replaces **all** literal matches (unlike JS `.replace`) |
+| **Split by delimiter** | `s.split(",")` | `String s = "a,b,c"; System.out.println(Arrays.toString(s.split(",")));` | `[a, b, c]` | Method on `String` object — argument is regex (escape dots as `"\\."`) |
+| **Convert value → `String`** | `String(123)` | `System.out.println(String.valueOf(123));` | `123` | `String.*` class helper — input `123` is a primitive, not an object |
+| **Join text pieces** | `["a", "b"].join("-")` | `System.out.println(String.join("-", "a", "b", "c"));` | `a-b-c` | `String.*` class helper — accepts varargs or `String[]` |
+| **Empty vs. whitespace** | `s.trim().length === 0` | `String s = "   "; System.out.println(s.isEmpty() + " / " + s.isBlank());` | `false / true` | Methods on `String` object (`isBlank()` added in Java 11) |
+
+> **Remember Mutable Text vs. Immutable `String`:** Calling `s.toLowerCase()` on a `String` leaves `s` unchanged and gives you a new copy (`s = s.toLowerCase();` is needed to update `s`). When building text inside a loop, use **`StringBuilder`** (`sb.append(...)`, `sb.reverse()`, `sb.toString()`), whose methods mutate the buffer object in place (`6.5`) — just like `Arrays.sort(chars)` mutates a `char[]` in place!
+
+```java
+import java.util.Arrays;
+
+public class JsVsJavaQuickDemo {
+    public static void main(String[] args) {
+        // 1. Raw array: field (.length) + Arrays toolbox
+        int[] nums = {30, 10, 20};
+        Arrays.sort(nums);
+        System.out.println("Array len=" + nums.length + " sorted=" + Arrays.toString(nums));
+
+        // 2. Char array + Character toolbox: mutable slots + primitive utilities
+        char[] letters = "jAva".toCharArray();
+        letters[1] = Character.toLowerCase(letters[1]); // primitive 'A' -> 'a'
+        String fixedWord = String.valueOf(letters);     // char[] -> String
+        System.out.println("Fixed word: " + fixedWord);
+
+        // 3. String object: methods on value + String class factory
+        System.out.println("Upper copy: " + fixedWord.toUpperCase() + " (original: " + fixedWord + ")");
+        String[] parts = fixedWord.split("");
+        System.out.println("Joined: " + String.join("-", parts));
+    }
+}
+```
+**Sample Output:**
+```text
+Array len=3 sorted=[10, 20, 30]
+Fixed word: java
+Upper copy: JAVA (original: java)
+Joined: j-a-v-a
 ```
 
 
