@@ -2004,6 +2004,12 @@ src/
     └── CheckoutApp.java                SEPARATE package ─▶ only sees public Invoice & public send()
 ```
 
+> [!NOTE]
+> **Are `package` and `import` declarations necessary?**
+> - **`package ...;`:** Optional in tiny single-folder demos (Java puts them in an unnamed "default" package), **required** once you organize code into folders like `billing/` or `billing/tax/` so Java knows each file's package (must be the first non-comment line).
+> - **`import ...;`:** Only needed to refer to a `public` class from a **different package** by its short name (`Invoice` instead of `billing.Invoice`). You do **not** need `import` for classes in the **same package** (e.g., `BillingJob` using `Invoice`) or built-ins in `java.lang` (`String`, `System`).
+> - *(Packages, wildcards, and imports are covered in detail later in **Module 13 (`13.1 Packages & Imports`)**.)*
+
 ```java
 // --- File 1: billing/Invoice.java ---
 package billing;
