@@ -6,38 +6,39 @@
 
 ## Table of Contents
 
-### Part 1: Core Master Curriculum (Modules 1–14)
-- [**Module 1: Foundations & Your First Java Program**](#module-1-foundations-your-first-java-program)
-  - [1.1 How Java Executes: The JVM, Bytecode & The JIT Compiler](#11-how-java-executes-the-jvm-bytecode-the-jit-compiler)
+**[Part 1: Core Master Curriculum (Modules 1–14)](#part-1-core-master-curriculum-modules-114)**
+
+- [**Module 1: Foundations & Your First Java Program**](#module-1-foundations--your-first-java-program)
+  - [1.1 How Java Executes: The JVM, Bytecode & The JIT Compiler](#11-how-java-executes-the-jvm-bytecode--the-jit-compiler)
   - [1.2 Anatomy of a Java Program](#12-anatomy-of-a-java-program)
-  - [1.3 Strict Rules: File Naming & Semicolons](#13-strict-rules-file-naming-semicolons)
-  - [1.4 Console Output & Comments](#14-console-output-comments)
-- [**Module 2: Variables, Primitive Types & Operators**](#module-2-variables-primitive-types-operators)
+  - [1.3 Strict Rules: File Naming & Semicolons](#13-strict-rules-file-naming--semicolons)
+  - [1.4 Console Output & Comments](#14-console-output--comments)
+- [**Module 2: Variables, Primitive Types & Operators**](#module-2-variables-primitive-types--operators)
   - [2.1 Static Typing vs. Dynamic Typing](#21-static-typing-vs-dynamic-typing)
   - [2.2 The 8 Primitive Types](#22-the-8-primitive-types)
   - [2.3 Type Inference with `var` (Java 10+)](#23-type-inference-with-var-java-10)
   - [2.4 Type Casting: Widening vs. Narrowing](#24-type-casting-widening-vs-narrowing)
   - [2.5 Local Variable Initialization Rules](#25-local-variable-initialization-rules)
   - [2.6 Operators Breakdown](#26-operators-breakdown)
-- [**Module 3: Control Flow & Logic**](#module-3-control-flow-logic)
+- [**Module 3: Control Flow & Logic**](#module-3-control-flow--logic)
   - [3.1 Conditionals (`if`, `else if`, `else`)](#31-conditionals-if-else-if-else)
-  - [3.2 Switch Statements & Modern Switch Expressions](#32-switch-statements-modern-switch-expressions)
+  - [3.2 Switch Statements & Modern Switch Expressions](#32-switch-statements--modern-switch-expressions)
   - [3.3 Loops (`for`, `while`, `do-while`)](#33-loops-for-while-do-while)
   - [3.4 Loop Controls (`break`, `continue`)](#34-loop-controls-break-continue)
 - [**Module 4: Methods (Functions in Java)**](#module-4-methods-functions-in-java)
-  - [4.1 Method Anatomy & Call Stack Mechanics](#41-method-anatomy-call-stack-mechanics)
+  - [4.1 Method Anatomy & Call Stack Mechanics](#41-method-anatomy--call-stack-mechanics)
   - [4.2 Method Overloading](#42-method-overloading)
   - [4.3 Early Returns in `void` Methods](#43-early-returns-in-void-methods)
-- [**Module 5: Arrays (Fixed-Size Arrays & 2D Matrices)**](#module-5-arrays-fixed-size-arrays-2d-matrices)
-  - [5.1 Fixed-Size Arrays & Memory Allocation](#51-fixed-size-arrays-memory-allocation)
-  - [5.2 Looping Over Arrays (`for` & Enhanced `for-each`)](#52-looping-over-arrays-for-enhanced-for-each)
-  - [5.3 2D Arrays, Matrices & Labeled `break`](#53-2d-arrays-matrices-labeled-break)
+- [**Module 5: Arrays (Fixed-Size Arrays & 2D Matrices)**](#module-5-arrays-fixed-size-arrays--2d-matrices)
+  - [5.1 Fixed-Size Arrays & Memory Allocation](#51-fixed-size-arrays--memory-allocation)
+  - [5.2 Looping Over Arrays (`for` & Enhanced `for-each`)](#52-looping-over-arrays-for--enhanced-for-each)
+  - [5.3 2D Arrays, Matrices & Labeled `break`](#53-2d-arrays-matrices--labeled-break)
   - [5.4 Array Utilities (`java.util.Arrays`) and Comparing Arrays](#54-array-utilities-javautilarrays-and-comparing-arrays)
   - [5.5 Character Arrays (`char[]`)](#55-character-arrays-char)
   - [5.6 Varargs (Variable-Length Arguments)](#56-varargs-variable-length-arguments)
-- [**Module 6: Strings & Text Manipulation**](#module-6-strings-text-manipulation)
+- [**Module 6: Strings & Text Manipulation**](#module-6-strings--text-manipulation)
   - [6.1 `String` is an Immutable Object](#61-string-is-an-immutable-object)
-  - [6.2 The String Constant Pool & Equality (`.equals()` vs `==`)](#62-the-string-constant-pool-equality-equals-vs-)
+  - [6.2 The String Constant Pool & Equality (`.equals()` vs `==`)](#62-the-string-constant-pool--equality-equals-vs-)
   - [6.3 Essential LeetCode String Methods](#63-essential-leetcode-string-methods)
   - [6.4 Common String Utility Methods](#64-common-string-utility-methods)
   - [6.5 High-Performance Text Assembly: `StringBuilder`](#65-high-performance-text-assembly-stringbuilder)
@@ -47,64 +48,65 @@
   - [Common Array Methods: JS vs. Java](#common-array-methods-js-vs-java)
   - [Common Char Array Methods: JS vs. Java](#common-char-array-methods-js-vs-java)
   - [Common String Methods: JS vs. Java](#common-string-methods-js-vs-java)
-- [**Module 7: Object-Oriented Programming Foundations & Memory**](#module-7-object-oriented-programming-foundations-memory)
-  - [7.1 Classes, Fields, Constructors & `this`](#71-classes-fields-constructors-this)
-  - [7.2 Stack vs. Heap Memory & Pass-by-Value Mechanics](#72-stack-vs-heap-memory-pass-by-value-mechanics)
+- [**Module 7: Object-Oriented Programming Foundations & Memory**](#module-7-object-oriented-programming-foundations--memory)
+  - [7.1 Classes, Fields, Constructors & `this`](#71-classes-fields-constructors--this)
+  - [7.2 Stack vs. Heap Memory & Pass-by-Value Mechanics](#72-stack-vs-heap-memory--pass-by-value-mechanics)
   - [7.3 Variable Initialization Rules: Local vs. Instance Fields](#73-variable-initialization-rules-local-vs-instance-fields)
-  - [7.4 Access Modifiers & Encapsulation](#74-access-modifiers-encapsulation)
+  - [7.4 Access Modifiers & Encapsulation](#74-access-modifiers--encapsulation)
   - [7.5 `static` Context vs. Instance Context](#75-static-context-vs-instance-context)
-  - [7.6 Garbage Collection & GC Roots (How Memory Is Freed)](#76-garbage-collection-gc-roots-how-memory-is-freed)
+  - [7.6 Garbage Collection & GC Roots (How Memory Is Freed)](#76-garbage-collection--gc-roots-how-memory-is-freed)
   - [7.7 `final` Reference Immutability vs. Object State Mutability](#77-final-reference-immutability-vs-object-state-mutability)
   - [7.8 The `this` Keyword (Implicit vs. Explicit Usage)](#78-the-this-keyword-implicit-vs-explicit-usage)
   - [7.9 The `toString()`, `equals()` and `hashCode()` Contracts](#79-the-tostring-equals-and-hashcode-contracts)
   - [7.10 Modern Data Carriers: Records (Java 16+)](#710-modern-data-carriers-records-java-16)
   - [7.11 Java Enums: Type-Safe Classes with Behavior](#711-java-enums-type-safe-classes-with-behavior)
-  - [7.12 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#712-canonical-leetcode-data-structures-listnode-treenode)
-- [**Module 8: Advanced OOP, Polymorphism & Design**](#module-8-advanced-oop-polymorphism-design)
+  - [7.12 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#712-canonical-leetcode-data-structures-listnode--treenode)
+- [**Module 8: Advanced OOP, Polymorphism & Design**](#module-8-advanced-oop-polymorphism--design)
   - [8.1 Inheritance (`extends`, `super`, `@Override`)](#81-inheritance-extends-super-override)
-  - [8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`](#82-polymorphism-dynamic-method-dispatch-instanceof)
+  - [8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`](#82-polymorphism-dynamic-method-dispatch--instanceof)
   - [8.3 Abstract Classes vs. Interfaces](#83-abstract-classes-vs-interfaces)
   - [8.4 Composition over Inheritance](#84-composition-over-inheritance)
-  - [8.5 Nested, Inner & Anonymous Classes](#85-nested-inner-anonymous-classes)
-  - [8.6 Annotations: Compiler & Runtime Metadata](#86-annotations-compiler-runtime-metadata)
-  - [8.7 Sealed Classes, Interfaces & Pattern Matching `switch` (Java 17–21)](#87-sealed-classes-interfaces-pattern-matching-switch-java-1721)
-- [**Module 9: Generics & Wrapper Classes (Type-Safe Reusability)**](#module-9-generics-wrapper-classes-type-safe-reusability)
-  - [9.1 Wrapper Classes & Autoboxing](#91-wrapper-classes-autoboxing)
+  - [8.5 Nested, Inner & Anonymous Classes](#85-nested-inner--anonymous-classes)
+  - [8.6 Annotations: Compiler & Runtime Metadata](#86-annotations-compiler--runtime-metadata)
+  - [8.7 Sealed Classes, Interfaces & Pattern Matching `switch` (Java 17–21)](#87-sealed-classes-interfaces--pattern-matching-switch-java-1721)
+- [**Module 9: Generics & Wrapper Classes (Type-Safe Reusability)**](#module-9-generics--wrapper-classes-type-safe-reusability)
+  - [9.1 Wrapper Classes & Autoboxing](#91-wrapper-classes--autoboxing)
   - [9.2 Why Generics?](#92-why-generics)
-  - [9.3 Generic Classes & Generic Methods](#93-generic-classes-generic-methods)
-  - [9.4 Bounded Generics & Wildcards (`? extends` / `? super`)](#94-bounded-generics-wildcards-extends-super)
+  - [9.3 Generic Classes & Generic Methods](#93-generic-classes--generic-methods)
+  - [9.4 Bounded Generics & Wildcards (`? extends` / `? super`)](#94-bounded-generics--wildcards--extends---super)
   - [9.5 Type Erasure](#95-type-erasure)
 - [**Module 10: The Java Collections Framework (JCF)**](#module-10-the-java-collections-framework-jcf)
   - [10.1 The Collections Architecture](#101-the-collections-architecture)
   - [10.2 Dynamic Arrays: `ArrayList<T>` vs. Primitive Arrays](#102-dynamic-arrays-arraylistt-vs-primitive-arrays)
   - [10.3 Big-O Complexity Comparison Table](#103-big-o-complexity-comparison-table)
-  - [10.4 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)](#104-stacks-queues-use-arraydeque-not-javautilstack)
+  - [10.4 Stacks & Queues: Use `ArrayDeque` (Not `java.util.Stack`!)](#104-stacks--queues-use-arraydeque-not-javautilstack)
   - [10.5 Heaps (`PriorityQueue`) in Java](#105-heaps-priorityqueue-in-java)
-  - [10.6 Iterating Maps & Collection Pitfalls](#106-iterating-maps-collection-pitfalls)
+  - [10.6 Iterating Maps & Collection Pitfalls](#106-iterating-maps--collection-pitfalls)
   - [10.7 Sorting with `Comparable` vs `Comparator`](#107-sorting-with-comparable-vs-comparator)
-- [**Module 11: Exception Handling & Console Input**](#module-11-exception-handling-console-input)
+- [**Module 11: Exception Handling & Console Input**](#module-11-exception-handling--console-input)
   - [11.1 The Exception Hierarchy](#111-the-exception-hierarchy)
-  - [11.2 `try`, `catch`, `finally` & Multi-Catch](#112-try-catch-finally-multi-catch)
-  - [11.3 Throwing & Custom Exceptions](#113-throwing-custom-exceptions)
-  - [11.4 Try-with-Resources & `AutoCloseable`](#114-try-with-resources-autocloseable)
+  - [11.2 `try`, `catch`, `finally` & Multi-Catch](#112-try-catch-finally--multi-catch)
+  - [11.3 Throwing & Custom Exceptions](#113-throwing--custom-exceptions)
+  - [11.4 Try-with-Resources & `AutoCloseable`](#114-try-with-resources--autocloseable)
   - [11.5 Console Input with `java.util.Scanner`](#115-console-input-with-javautilscanner)
-- [**Module 12: Functional Java: Lambdas, `Optional` & Streams**](#module-12-functional-java-lambdas-optional-streams)
-  - [12.1 Lambdas & Single Abstract Method (SAM) Interfaces](#121-lambdas-single-abstract-method-sam-interfaces)
+- [**Module 12: Functional Java: Lambdas, `Optional` & Streams**](#module-12-functional-java-lambdas-optional--streams)
+  - [12.1 Lambdas & Single Abstract Method (SAM) Interfaces](#121-lambdas--single-abstract-method-sam-interfaces)
   - [12.2 Standard Functional Interfaces (`java.util.function`)](#122-standard-functional-interfaces-javautilfunction)
   - [12.3 Method References (`::`)](#123-method-references-)
   - [12.4 Null Safety with `Optional<T>`](#124-null-safety-with-optionalt)
   - [12.5 The Stream API Pipeline](#125-the-stream-api-pipeline)
-- [**Module 13: Packages, Date/Time & Modern File I/O**](#module-13-packages-datetime-modern-file-io)
-  - [13.1 Packages & Imports](#131-packages-imports)
-  - [13.2 Modern Date & Time (`java.time`)](#132-modern-date-time-javatime)
+- [**Module 13: Packages, Date/Time & Modern File I/O**](#module-13-packages-datetime--modern-file-io)
+  - [13.1 Packages & Imports](#131-packages--imports)
+  - [13.2 Modern Date & Time (`java.time`)](#132-modern-date--time-javatime)
   - [13.3 Modern File I/O (`java.nio.file.Files`)](#133-modern-file-io-javaniofilefiles)
-- [**Module 14: Java Ecosystem, Build Tools & Frameworks**](#module-14-java-ecosystem-build-tools-frameworks)
-  - [14.1 Build Systems: Maven & Gradle](#141-build-systems-maven-gradle)
+- [**Module 14: Java Ecosystem, Build Tools & Frameworks**](#module-14-java-ecosystem-build-tools--frameworks)
+  - [14.1 Build Systems: Maven & Gradle](#141-build-systems-maven--gradle)
   - [14.2 What is a JAR File Physically?](#142-what-is-a-jar-file-physically)
-  - [14.3 Database Persistence: JDBC, JPA & Hibernate](#143-database-persistence-jdbc-jpa-hibernate)
+  - [14.3 Database Persistence: JDBC, JPA & Hibernate](#143-database-persistence-jdbc-jpa--hibernate)
   - [14.4 Enterprise Frameworks: Spring Boot](#144-enterprise-frameworks-spring-boot)
 
-### Part 2: Java Testing with JUnit
+**[Part 2: Java Testing with JUnit](#part-2-java-testing-with-junit)**
+
 - [**1. What is Java Testing?**](#1-what-is-java-testing)
 - [**JUnit Environment and Setup**](#junit-environment-and-setup)
   - [The Non-Trivial Part: Build Tools (Maven)](#2-the-non-trivial-part-build-tools-maven)
@@ -131,7 +133,8 @@
 - [**Code Coverage & JaCoCo**](#code-coverage)
 - [**Extending JUnit for Integration Testing**](#extending-junit-for-integration-testing)
 
-### Part 3: Java Handling of User Input and File Access
+**[Part 3: Java Handling of User Input and File Access](#part-3-java-handling-of-user-input-and-file-access)**
+
 - [**1. User Input & The Scanner Mental Model**](#1-user-input)
   - [Comparison: Java vs. JavaScript vs. Node.js](#2-comparison-java-vs-javascript-vs-nodejs)
 - [**Understanding Buffers & The Waiting Room Analogy**](#understanding-buffers)
@@ -141,14 +144,16 @@
 - [**Using `BufferedReader` Streams to Deal with Large Files**](#using-bufferedreader-streams-to-deal-with-large-files)
   - [The "Firehose vs. The Cup" Concept](#1-the-non-trivial-concept-the-firehose-vs-the-cup)
 
-### Part 4: Nested Classes and Their Scope
+**[Part 4: Nested Classes and Their Scope](#part-4-nested-classes-and-their-scope)**
+
 - [**1. The "Invisible Umbilical Cord" (Inner vs Static Nested)**](#1-the-non-trivial-concept-the-invisible-umbilical-cord)
 - [**2. Why Do We Need Them? (Practical Use Cases)**](#2-why-do-we-need-them-practical-use-cases)
 - [**3. How It Works: Java Code Examples & Scope**](#3-how-it-works-java-code-examples--scope)
 - [**4. Comparison: Java vs. JavaScript & Node.js Closures**](#4-comparison-java-vs-javascript--nodejs)
 - [**Nested Classes Interacting with Siblings (The Family Trust Rule)**](#nested-classes-interacting-with-siblings)
 
-### Part 5: Generating Random Values in Java
+**[Part 5: Generating Random Values in Java](#part-5-generating-random-values-in-java)**
+
 - [**The `Random` Class**](#the-random-class)
   - [1. "Pseudo" Randomness and The Seed](#1-the-non-trivial-part-pseudo-randomness-and-the-seed)
   - [2. How to Use the `Random` Class & The Bounds Trap](#2-java-how-to-use-the-random-class)
@@ -156,7 +161,8 @@
   - [4. Code Comparison for Common Use Cases](#4-code-comparison-for-common-use-cases)
   - [5. Picking a Random Item from an Array or List](#6-picking-a-random-item-from-an-array-or-list)
 
-### Part 6: Advanced Number Data Types and Var Keyword
+**[Part 6: Advanced Number Data Types and Var Keyword](#part-6-advanced-number-data-types-and-var-keyword)**
+
 - [**Long, BigInteger and BigDecimal**](#long-biginteger-and-bigdecimal)
   - [1. The "Odometer" Overflow Problem](#1-the-non-trivial-problem-the-odometer-overflow)
   - [2. Java's Escalation Ladder (long -> BigInteger -> BigDecimal)](#2-javas-escalation-ladder-what--how)
@@ -166,7 +172,8 @@
 - [**The `var` Keyword (Type Inference Rules)**](#the-var-keyword)
   - [Comparison: Java `var` vs. JavaScript `var`/`let`](#5-comparison-java-var-vs-javascript--nodejs-var)
 
-### Part 7: Method Reference Operator in Java (`::`)
+**[Part 7: Method Reference Operator in Java (`::`)](#part-7-method-reference-operator-in-java-)**
+
 - [**1. How It Works (The Transformation)**](#1-how-it-works-the-transformation)
 - [**2. The Four Types of Method References**](#2-the-four-types-of-method-references)
 - [**3. Practical Code Examples**](#3-code-examples)
@@ -272,6 +279,7 @@ public class PrintDemo {
 - `%n`: A **platform-independent newline** (handles Windows `\r\n` vs. Unix `\n` automatically).
 
 **Types of Comments:**
+
 ```java
 // 1. Single-line comment
 
@@ -346,15 +354,19 @@ This module explains *why* Java is strict about types, introduces Java's 8 built
 ### 2.1 Static Typing vs. Dynamic Typing
 
 In JavaScript, types belong to the *values*, not the variables—so a single variable can hold a number one moment and text the next:
+
 ```javascript
 let data = 42;         // data holds a number
 data = "now a string"; // completely valid in JS
 ```
+
 In Java, types belong to the **variable container itself**. Think of declaring a variable in Java like labeling a physical storage box: once you label a box `int`, only integers can ever go inside it:
+
 ```java
 int count = 42;
 // count = 3.14; // COMPILE ERROR: incompatible types: possible lossy conversion from double to int
 ```
+
 While this feels strict at first, it means your editor and compiler catch typos and type mismatches instantly—before you ever run the program.
 
 ### 2.2 The 8 Primitive Types
@@ -416,12 +428,15 @@ flowchart LR
 
 1. **Widening Casting (Automatic / Implicit):**
    Converting a smaller type to a larger type size. No precision is lost, so Java does this automatically:
+
    ```java
    int small = 42;
    double large = small; // Automatic widening: 42.0
    ```
+
 2. **Narrowing Casting (Manual / Explicit):**
    Converting a larger type to a smaller type size. Decimal truncation or numeric overflow can occur, so the compiler requires an explicit cast with `(TargetType)`:
+
    ```java
    double pi = 3.14159;
    int truncated = (int) pi; // Explicit narrowing: 3 (decimals dropped!)
@@ -575,6 +590,7 @@ When you have many exact-match branches on an `int` or `char` (like menu options
 
 #### Traditional Switch (Java 7 and earlier)
 Traditional `switch` statements require explicit `break` statements—otherwise execution "falls through" into the next `case`:
+
 ```java
 int code = 2;
 switch (code) {
@@ -592,6 +608,7 @@ switch (code) {
 
 #### Modern Switch Expression (Java 14+)
 Modern `switch` expressions use arrows (`->`), never fall through, and can return a value directly:
+
 ```java
 int code = 2;
 int priority = switch (code) {
@@ -604,6 +621,7 @@ System.out.println("Priority: " + priority); // 20
 ```
 
 If a branch needs multiple lines of code before returning a value, wrap it in `{ ... }` and use **`yield`**:
+
 ```java
 int result = switch (code) {
     case 1 -> {
@@ -1067,7 +1085,9 @@ public class ArraysDemo {
     }
 }
 ```
+
 **Sample Output:**
+
 ```text
 Sorted: [1, 2, 3, 5, 8]
 Index of 5: 3
@@ -1135,7 +1155,9 @@ public class ArrayCompareDemo {
     }
 }
 ```
+
 **Sample Output:**
+
 ```text
 a == b: false
 a.equals(b): false
@@ -1200,7 +1222,9 @@ public class CharArrayDemo {
     }
 }
 ```
+
 **Sample Output:**
+
 ```text
 Lava
 As array: [L, a, v, a]
@@ -1550,6 +1574,7 @@ String result = sb.toString();
 ```
 
 **Common `StringBuilder` Operations:**
+
 ```java
 StringBuilder builder = new StringBuilder("Java");
 builder.append("Script");    // "JavaScript" (adds to the end)
@@ -1584,6 +1609,7 @@ String json = """
     }
     """;
 ```
+
 The compiler detects the indentation of the closing delimiter and automatically strips incidental leading whitespace.
 
 ---
@@ -1814,7 +1840,9 @@ public class JsVsJavaQuickDemo {
     }
 }
 ```
+
 **Sample Output:**
+
 ```text
 Array len=3 sorted=[10, 20, 30]
 Fixed word: java
@@ -1964,6 +1992,7 @@ Encapsulation hides the internal state of an object and enforces rules through m
 Below is a separate example for each access modifier showing how it behaves on **(1) an instance property (field)** and **(2) an instance method**:
 
 **1. `private` — Same Class Only**
+
 ```java
 // --- File 1: auth/SecretVault.java ---
 package auth;
@@ -1993,13 +2022,16 @@ public class VaultTester {
     }
 }
 ```
+
 **Expected Output (`auth.VaultTester`):**
+
 ```text
 Pin (inside): 4321
 Masked (inside): ****
 ```
 
 **2. Default / Package-Private (No Keyword) — Same Package Only**
+
 ```java
 // --- File 1: auth/LoginTracker.java ---
 package auth;
@@ -2036,13 +2068,16 @@ public class OtherPackageCaller {
     }
 }
 ```
+
 **Expected Output (`auth.SamePackageCaller`):**
+
 ```text
 Recorded attempt #3
 ```
 
 **3. `protected` — Same Package + Subclasses (`extends`)**
 *(Here `extends` creates a child subclass — we'll cover inheritance in depth in Module `8.1`.)*
+
 ```java
 // --- File 1: auth/BaseProfile.java ---
 package auth;
@@ -2083,13 +2118,16 @@ public class UnrelatedApp {
     }
 }
 ```
+
 **Expected Output (`app.VipProfile`):**
+
 ```text
 Plan: Pro
 Badge: [Pro User]
 ```
 
 **4. `public` — Everywhere Across Any Package**
+
 ```java
 // --- File 1: auth/PublicCard.java ---
 package auth;
@@ -2114,7 +2152,9 @@ public class StorefrontApp {
     }
 }
 ```
+
 **Expected Output (`app.StorefrontApp`):**
+
 ```text
 User: alex
 Hello, alex!
@@ -2302,7 +2342,9 @@ public class FinalDemo {
     }
 }
 ```
+
 **Expected Output:**
+
 ```text
 maxRetries=3, scores[0]=99, tag=VIP
 ```
@@ -2360,7 +2402,9 @@ public class ProfileBadge {
     }
 }
 ```
+
 **Expected Output:**
+
 ```text
 Alex (Member)
 Alex (Admin)
@@ -2622,6 +2666,7 @@ System.out.println(emp2.calculateCompensation()); // 110000.0 (Manager!)
 ```
 
 **Pattern Matching for `instanceof` (Java 16+):**
+
 ```java
 if (emp2 instanceof Manager m) {
     // 'm' is automatically cast to Manager and in scope here!
@@ -2846,6 +2891,7 @@ Each of the 8 primitives has a matching "wrapper" object class in `java.lang`:
 `int` $\leftrightarrow$ `Integer`, `double` $\leftrightarrow$ `Double`, `boolean` $\leftrightarrow$ `Boolean`, `char` $\leftrightarrow$ `Character`, `long` $\leftrightarrow$ `Long`, `byte` $\leftrightarrow$ `Byte`, `short` $\leftrightarrow$ `Short`, `float` $\leftrightarrow$ `Float`.
 
 **Why do wrappers exist?** Java's Generics (and Collections in Module 10) can only work with *objects*, not raw primitives. Java converts between primitives and wrappers automatically:
+
 ```java
 Integer boxed = 42;    // Autoboxing: Java wraps 42 into an Integer object
 int primitive = boxed; // Unboxing: Java extracts 42 back out
@@ -2853,15 +2899,15 @@ int primitive = boxed; // Unboxing: Java extracts 42 back out
 
 > [!WARNING]
 > **⚠️ The Integer Cache Bug (-128 to 127):**
-> Java caches `Integer` objects for `-128` to `127`.
-> ```java
-> Integer a = 100, b = 100;
-> System.out.println(a == b);      // TRUE (same cached object!)
-> Integer x = 200, y = 200;
-> System.out.println(x == y);      // FALSE (distinct objects!)
-> System.out.println(x.equals(y)); // TRUE (compares values!)
-> ```
-> **Always use `.equals()` to compare wrapper objects, never `==`.**
+> Java caches `Integer` objects for `-128` to `127`. **Always use `.equals()` to compare wrapper objects, never `==`.**
+
+```java
+Integer a = 100, b = 100;
+System.out.println(a == b);      // TRUE (same cached object!)
+Integer x = 200, y = 200;
+System.out.println(x == y);      // FALSE (distinct objects!)
+System.out.println(x.equals(y)); // TRUE (compares values!)
+```
 
 ### 9.2 Why Generics?
 
@@ -3112,6 +3158,7 @@ System.out.println(maxHeap.poll()); // 20
 ### 10.6 Iterating Maps & Collection Pitfalls
 
 1. **Iterating a `Map` with `entrySet()`:**
+
 ```java
 Map<String, Integer> stock = Map.of("Apples", 50, "Oranges", 30);
 for (Map.Entry<String, Integer> entry : stock.entrySet()) {
@@ -3121,6 +3168,7 @@ for (Map.Entry<String, Integer> entry : stock.entrySet()) {
 
 2. **Safe Removal During Iteration (`Iterator`):**
 Removing from a collection inside a `for-each` loop throws a `ConcurrentModificationException`. Use an explicit `Iterator` (we'll also see an even shorter lambda version `removeIf` in Module 12):
+
 ```java
 List<String> list = new ArrayList<>(List.of("A", "B", "C"));
 Iterator<String> it = list.iterator();
@@ -3466,6 +3514,7 @@ System.out.println(randomNum.get());
 ### 12.3 Method References (`::`)
 
 Concise syntax when a lambda simply passes its arguments straight to an existing method:
+
 ```java
 Function<String, Integer> parser = Integer::parseInt;    // (s) -> Integer.parseInt(s)
 Function<String, String> upper = String::toUpperCase;    // (s) -> s.toUpperCase()
@@ -3602,6 +3651,7 @@ Throughout Modules 1–12, we've been using `import` statements like `import jav
 ### 13.1 Packages & Imports
 
 Packages group related classes into namespaces (like folders/modules in JS) and map directly to physical folder hierarchies. Note that `java.lang` (which holds `String`, `System`, `Integer`, and `Math`) is **automatically imported** in every Java file.
+
 ```java
 // File: src/main/java/com/mycompany/app/service/OrderService.java
 package com.mycompany.app.service; // Must be the first non-comment line
@@ -3697,6 +3747,7 @@ In this final module of Part 1, we'll zoom out from individual `.java` files to 
 In JavaScript, `npm` and `package.json` download third-party libraries and run build scripts. In Java, **Maven** (`pom.xml`) and **Gradle** (`build.gradle`) play that exact same role:
 
 #### Maven (`pom.xml`):
+
 ```xml
 <dependencies>
     <!-- GAV Coordinates: GroupId, ArtifactId, Version -->
@@ -3709,6 +3760,7 @@ In JavaScript, `npm` and `package.json` download third-party libraries and run b
 ```
 
 #### Gradle (`build.gradle`):
+
 ```groovy
 dependencies {
     implementation 'com.google.code.gson:gson:2.10.1'
@@ -3718,10 +3770,12 @@ dependencies {
 ### 14.2 What is a JAR File Physically?
 
 A **JAR (Java ARchive)** file is physically a standard **ZIP file** containing compiled `.class` bytecode files, static resources, and a `META-INF/MANIFEST.MF` file pointing to the `Main-Class`:
+
 ```text
 Manifest-Version: 1.0
 Main-Class: com.mycompany.app.Main
 ```
+
 When you run `java -jar myapp.jar`, the JVM reads the manifest, locates `Main-Class`, and starts execution.
 
 ### 14.3 Database Persistence: JDBC, JPA & Hibernate
@@ -3819,7 +3873,7 @@ class ProductController {
 
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-- [Java Testing with JUnit](#java-testing-with-junit)
+- [Java Testing with JUnit](#part-2-java-testing-with-junit)
    * [1. What is Java Testing?](#1-what-is-java-testing)
       + [2. Why is it Needed?](#2-why-is-it-needed)
       + [3. How is it Implemented? (The Non-Trivial Parts Explained)](#3-how-is-it-implemented-the-non-trivial-parts-explained)
@@ -3842,7 +3896,7 @@ class ProductController {
       + [3. How to Compile (Translating to Bytecode)](#3-how-to-compile-translating-to-bytecode)
       + [4. How to Run the Tests (The Console Launcher)](#4-how-to-run-the-tests-the-console-launcher)
    * [Test Framework and basic usage](#test-framework-and-basic-usage)
-      + [1. JUnit Classes & Features (The Basics)](#1-junit-classes-features-the-basics)
+      + [1. JUnit Classes & Features (The Basics)](#1-junit-classes--features-the-basics)
       + [2. Test Fixtures (The Non-Trivial Concept)](#2-test-fixtures-the-non-trivial-concept)
       + [3. Test Suites (The Playlist)](#3-test-suites-the-playlist)
       + [4. Test Runners (The Engine)](#4-test-runners-the-engine)
@@ -3853,8 +3907,8 @@ class ProductController {
       + [4. The `TestSuite` Class (The Playlist)](#4-the-testsuite-class-the-playlist)
    * [Writing and executing tests](#writing-and-executing-tests)
       + [1. Creating the Target Class (The Code to Test)](#1-creating-the-target-class-the-code-to-test)
-      + [2. Writing the Test (Annotations & Assertions)](#2-writing-the-test-annotations-assertions)
-      + [3. The Execution Sequence / Procedure](#3-the-execution-sequence-procedure)
+      + [2. Writing the Test (Annotations & Assertions)](#2-writing-the-test-annotations--assertions)
+      + [3. The Execution Sequence / Procedure](#3-the-execution-sequence--procedure)
       + [4. Creating a TestRunner Class (Executing the Tests)](#4-creating-a-testrunner-class-executing-the-tests)
       + [Bringing it all together](#bringing-it-all-together)
          - [1. The Non-Trivial Concept: The `static` Keyword](#1-the-non-trivial-concept-the-static-keyword)
@@ -3880,10 +3934,10 @@ class ProductController {
          - [3. The Magic Commands: Filtering via Terminal](#3-the-magic-commands-filtering-via-terminal)
             * [Scenario A: Run ONLY the "fast" tests](#scenario-a-run-only-the-fast-tests)
             * [Scenario B: Avoid the "slow" tests](#scenario-b-avoid-the-slow-tests)
-   * [Type of test - Ignore Test (`@Disabled`)](#type-of-test-ignore-test-disabled)
-   * [Type of test - Time Test (Timeouts)](#type-of-test-time-test-timeouts)
-   * [Type of test - Exceptions Test (Testing for intended crashes)](#type-of-test-exceptions-test-testing-for-intended-crashes)
-   * [Type of test - Parameterized Tests (The Data-Driven Magic)](#type-of-test-parameterized-tests-the-data-driven-magic)
+   * [Type of test - Ignore Test (`@Disabled`)](#type-of-test---ignore-test-disabled)
+   * [Type of test - Time Test (Timeouts)](#type-of-test---time-test-timeouts)
+   * [Type of test - Exceptions Test (Testing for intended crashes)](#type-of-test---exceptions-test-testing-for-intended-crashes)
+   * [Type of test - Parameterized Tests (The Data-Driven Magic)](#type-of-test---parameterized-tests-the-data-driven-magic)
    * [Spies, Stubs, and Mocking](#spies-stubs-and-mocking)
       + [The Non-Trivial Problem: "Dependencies"](#the-non-trivial-problem-dependencies)
       + [1. Stubs (The Scripted Actor)](#1-stubs-the-scripted-actor)
@@ -3891,7 +3945,7 @@ class ProductController {
       + [3. Spies (The Undercover Agent)](#3-spies-the-undercover-agent)
       + [Summary Cheat Sheet](#summary-cheat-sheet)
    * [Using Mockito for mocking with JUnit](#using-mockito-for-mocking-with-junit)
-      + [The Non-Trivial Concept: The "When -> Then" Syntax](#the-non-trivial-concept-the-when-then-syntax)
+      + [The Non-Trivial Concept: The "When -> Then" Syntax](#the-non-trivial-concept-the-when---then-syntax)
       + [Scenario 1: The "Happy Path" (Stubbing Fake Data)](#scenario-1-the-happy-path-stubbing-fake-data)
       + [Scenario 2: The "Disaster Path" (Simulating Crashes)](#scenario-2-the-disaster-path-simulating-crashes)
       + [Scenario 3: Verifying Actions (Did you do your job?)](#scenario-3-verifying-actions-did-you-do-your-job)
@@ -3909,10 +3963,10 @@ class ProductController {
       + [3. Visualizing a Coverage Report](#3-visualizing-a-coverage-report)
       + [4. The Great Debate: Is 100% Coverage Good?](#4-the-great-debate-is-100-coverage-good)
       + [5. Setting Strict Enforcement Percentages](#5-setting-strict-enforcement-percentages)
-         - [Tier 1: 0% - 30% (The Startup / Prototype Phase)](#tier-1-0-30-the-startup-prototype-phase)
-         - [Tier 2: 60% - 70% (The Legacy Rescue)](#tier-2-60-70-the-legacy-rescue)
-         - [Tier 3: 80% - 85% (The Industry "Sweet Spot")](#tier-3-80-85-the-industry-sweet-spot)
-         - [Tier 4: 95% - 100% (Mission-Critical Systems)](#tier-4-95-100-mission-critical-systems)
+         - [Tier 1: 0% - 30% (The Startup / Prototype Phase)](#tier-1-0---30-the-startup--prototype-phase)
+         - [Tier 2: 60% - 70% (The Legacy Rescue)](#tier-2-60---70-the-legacy-rescue)
+         - [Tier 3: 80% - 85% (The Industry "Sweet Spot")](#tier-3-80---85-the-industry-sweet-spot)
+         - [Tier 4: 95% - 100% (Mission-Critical Systems)](#tier-4-95---100-mission-critical-systems)
    * [Additional concepts on code coverage](#additional-concepts-on-code-coverage)
       + [1. The Non-Trivial Concept: The "Java Agent"](#1-the-non-trivial-concept-the-java-agent)
       + [2. Vanilla Java Setup: Step-by-Step](#2-vanilla-java-setup-step-by-step)
@@ -3921,7 +3975,7 @@ class ProductController {
          - [Step 3: Generate the HTML Report](#step-3-generate-the-html-report)
       + [3. Can we generate reports WITHOUT JaCoCo?](#3-can-we-generate-reports-without-jacoco)
          - [Alternative A: IDE Built-in Engines (The Easy Way)](#alternative-a-ide-built-in-engines-the-easy-way)
-         - [Alternative B: Source Code Instrumentation (The Legacy Way - OpenClover/Cobertura)](#alternative-b-source-code-instrumentation-the-legacy-way-openclovercobertura)       
+         - [Alternative B: Source Code Instrumentation (The Legacy Way - OpenClover/Cobertura)](#alternative-b-source-code-instrumentation-the-legacy-way---openclovercobertura)       
    * [Extending JUnit for integration testing](#extending-junit-for-integration-testing)
 
 <!-- TOC end -->
@@ -3980,6 +4034,7 @@ To understand the scope of testing, developers use the **Testing Pyramid**:
        /              \ <--- Unit Tests 
       /----------------\     (Tests a single Java method in isolation. Very fast!)
 ```
+
 *Note: We will focus mostly on Unit Tests here, as they are the foundation of Java testing.*
 
 
@@ -4046,6 +4101,7 @@ public class CalculatorTest {
     }
 }
 ```
+
 If someone accidentally changes the `add` method in the future to `return a - b`, the next time the tests are run, `actualResult` will be 5, `expectedResult` is 15. The `assertEquals` will fail, triggering an alarm before that bad code ever reaches a user!
 
 
@@ -4085,6 +4141,7 @@ JUnit is a **testing framework**. It is essentially a library of pre-written Jav
 3. **A Test Runner:** An engine that finds all your `@Test` methods, runs them one by one, and generates a clean report.
 
 **Visualizing the JUnit Engine:**
+
 ```text
  +------------------+       +-----------------------+       +------------------------+
  | Your Test Code   |       |      JUnit Engine     |       |      Test Report       |
@@ -4132,6 +4189,7 @@ Open the `pom.xml` file. You will tell Maven to fetch **JUnit 5** (the latest ve
     </dependency>
 </dependencies>
 ```
+
 *Note: The `<scope>test</scope>` tag is brilliant. It tells Maven, "Only use this tool when I am testing. Do NOT pack this into the final app I give to my customers."*
 
 <!-- TOC --><a name="step-3-understand-the-folder-structure"></a>
@@ -4216,6 +4274,7 @@ Go to the internet (a site like Maven Central) and manually download the `junit-
 Inside that exact same `ManualTesting` folder, create your two Java files.
 
 **Your Folder Structure Now:**
+
 ```text
 ManualTesting/
  |-- junit-platform-console-standalone.jar  <-- The all-in-one JUnit tool
@@ -4224,6 +4283,7 @@ ManualTesting/
 ```
 
 **Calculator.java**
+
 ```java
 public class Calculator {
     public int add(int a, int b) {
@@ -4233,6 +4293,7 @@ public class Calculator {
 ```
 
 **CalculatorTest.java**
+
 ```java
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -4264,6 +4325,7 @@ javac -cp .:junit-platform-console-standalone.jar Calculator.java CalculatorTest
 ```
 
 **What is happening here?**
+
 ```text
   [Calculator.java]               [CalculatorTest.java]           [JUnit JAR file]
           \                                |                             /
@@ -4289,11 +4351,13 @@ We cannot just run `java CalculatorTest` because a test class doesn't have a `pu
 Remember that Standalone JAR file? It has a built-in program called the **Console Launcher**. We are going to tell Java to run *that* JAR file, and ask the JAR file to scan our folder for tests.
 
 **The Command:**
+
 ```bash
 java -jar junit-platform-console-standalone.jar -cp . --scan-classpath
 ```
 
 **What is happening here?**
+
 ```text
                (java -jar)
                     |
@@ -4479,6 +4543,7 @@ The `Assert` class is a utility class filled with strict mathematical "rules." I
 **The Non-Trivial Concept:** These methods are `static`, meaning you don't need to create an `Assert` object (like `new Assert()`). You just call the rule directly.
 
 **Simple Code Example:**
+
 ```java
 import junit.framework.Assert;
 
@@ -4496,6 +4561,7 @@ public class MathChecker {
 ```
 
 **The ASCII Diagram:**
+
 ```text
   [Your Code Output: 10]       [Expected Outcome: 10]
            \                            /
@@ -4521,6 +4587,7 @@ By extending `TestCase`, your class automatically inherits the setup, teardown, 
 
 
 **Simple Code Example:**
+
 ```java
 import junit.framework.TestCase;
 
@@ -4547,6 +4614,7 @@ public class LoginTest extends TestCase {
 ```
 
 **The ASCII Diagram (Inheritance):**
+
 ```text
   +------------------------------------+
   | junit.framework.TestCase (Parent)  |
@@ -4577,6 +4645,7 @@ If you run 50 tests and test #2 fails, you don't want the entire program to cras
 **The Non-Trivial Concept:** `TestResult` acts like a clipboard. When a `TestCase` runs, it is handed the `TestResult` clipboard. If the test fails, it silently writes the failure onto the clipboard and moves on, preventing a full system crash.
 
 **Simple Code Example:**
+
 ```java
 import junit.framework.TestCase;
 import junit.framework.TestResult;
@@ -4600,6 +4669,7 @@ public class ManualRunner {
 ```
 
 **The ASCII Diagram:**
+
 ```text
                                +-----------------------------+
                                |        TestResult           |
@@ -4621,6 +4691,7 @@ Even cooler, because of the "Composite Design Pattern," a `TestSuite` can hold *
 
 
 **Simple Code Example:**
+
 ```java
 import junit.framework.TestSuite;
 import junit.framework.TestResult;
@@ -4646,6 +4717,7 @@ public class MasterSuiteRunner {
 ```
 
 **The ASCII Diagram (The Composite Tree):**
+
 ```text
                          [ TestSuite: "All App Tests" ]
                          (Runs everything below it)
@@ -4678,6 +4750,7 @@ Here is your complete guide to **Writing and Executing JUnit Tests**.
 Before we can test anything, we need something to test! Let's build a simple `BankAccount` class. 
 
 **The Code:**
+
 ```java
 public class BankAccount {
     private int balance;
@@ -4709,6 +4782,7 @@ Now we write our test class. To do this, we use **Annotations** (the `@` symbols
 
 
 **The Code:**
+
 ```java
 import org.junit.Before;
 import org.junit.Test;
@@ -4757,6 +4831,7 @@ Here is the exact procedure JUnit follows when executing the code above:
 
 
 **The ASCII Diagram (Execution Sequence):**
+
 ```text
  =======================================================================
   START RUNNING BankAccountTest.class
@@ -4797,6 +4872,7 @@ While modern IDEs (like IntelliJ or Eclipse) have invisible, built-in runners th
 A TestRunner is just a standard Java class with a `public static void main` method that acts as the engine. We use a built-in JUnit tool called `JUnitCore` to execute the tests and compile a `Result` object.
 
 **The Code:**
+
 ```java
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
@@ -5225,6 +5301,7 @@ Here is exactly what happens when you tell your system: **"Only run tests tagged
                       1. testPasswordLength()
                       2. testMath()
 ```
+
 The framework completely skips the heavy, slow database and API tests, giving you your results in milliseconds!
 
 
@@ -5235,13 +5312,14 @@ Writing the tags is easy, but how do you tell the computer to filter them?
 
 * **In an IDE (like IntelliJ/Eclipse):** Instead of clicking "Run Class," you edit the "Run Configuration" menu. There is a dropdown box that says "Test Kind". You change it from "Class" to "Tags" and type `fast` in the text box.
 * **In the Terminal (using Maven):** You use the command line to pass instructions directly to the Maven build tool:
-    ```bash
-    # This tells Maven to only run the 'fast' tests
-    mvn test -Dgroups="fast"
-    
-    # This tells Maven to run EVERYTHING EXCEPT the 'slow' tests
-    mvn test -DexcludedGroups="slow"
-    ```
+
+  ```bash
+  # This tells Maven to only run the 'fast' tests
+  mvn test -Dgroups="fast"
+
+  # This tells Maven to run EVERYTHING EXCEPT the 'slow' tests
+  mvn test -DexcludedGroups="slow"
+  ```
 
 <!-- TOC --><a name="5-triggering-the-filter-when-not-using-maven"></a>
 ### 5. Triggering the filter when not using Maven
@@ -5294,6 +5372,7 @@ First, you compile it exactly like we did before (using the `-cp` classpath brid
 ```bash
 javac -cp .:junit-platform-console-standalone.jar MyAppTest.java
 ```
+
 *(Remember: Use a semicolon `;` instead of a colon `:` if you are on Windows).*
 
 
@@ -5310,11 +5389,13 @@ Instead of just telling the Console Launcher to scan everything, we add filterin
 ##### Scenario A: Run ONLY the "fast" tests
 
 **The Command:**
+
 ```bash
 java -jar junit-platform-console-standalone.jar -cp . --scan-classpath --include-tag="fast"
 ```
 
 **The Output You Will See:**
+
 ```text
 >>> Running FAST Math Test!
 
@@ -5339,6 +5420,7 @@ Test run finished after 15 ms
 If you have tests tagged as "fast", "medium", and "api", and you want to run all of them but skip the "slow" ones, you use the exclude flag.
 
 **The Command:**
+
 ```bash
 java -jar junit-platform-console-standalone.jar -cp . --scan-classpath --exclude-tag="slow"
 ```
@@ -5357,6 +5439,7 @@ You use the `@Disabled` annotation to tell JUnit: *"I know this exists, but plea
 **The Non-Trivial Concept:** When you disable a test, JUnit doesn't just make it invisible. It explicitly prints "IGNORED" or "SKIPPED" in your final report. This acts as a nagging reminder so you don't forget to fix it later!
 
 **The Code Example:**
+
 ```java
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Disabled;
@@ -5379,6 +5462,7 @@ public class BrokenFeatureTest {
 ```
 
 **The ASCII Diagram (The Detour):**
+
 ```text
   [ JUNIT RUNNER ]
          |
@@ -5406,6 +5490,7 @@ Code shouldn't just be correct; it must be fast. If you write a sorting algorith
 **The Non-Trivial Concept:** We use a tool called `assertTimeout`. It requires two things: a time limit, and the *code you want to run*. To pass the code, we use a Java feature called a "Lambda Expression" `() -> {}`. Just think of `() -> {}` as a little cardboard box that you pack your code inside, so JUnit can hold onto it and time it.
 
 **The Code Example:**
+
 ```java
 import org.junit.jupiter.api.Test;
 import java.time.Duration;
@@ -5431,6 +5516,7 @@ public class PerformanceTest {
 ```
 
 **The ASCII Diagram (The Stopwatch):**
+
 ```text
        [ assertTimeout: 2 Seconds Limit ]
                   |
@@ -5455,6 +5541,7 @@ Sometimes, the correct behavior of a program is to throw an error! For example, 
 **The Non-Trivial Concept:** Normally, an error crashes the test and causes a failure. We use `assertThrows` to act like a baseball catcher's mitt. It tells JUnit: *"I am expecting a specific error to be thrown. Catch it. If the error does NOT happen, fail the test!"*
 
 **The Code Example:**
+
 ```java
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -5481,6 +5568,7 @@ public class BankTest {
 ```
 
 **The ASCII Diagram (The Catcher's Mitt):**
+
 ```text
  [ Your Illegal Code ]  -------(Throws Error)-------> [ assertThrows Mitt ]
     withdraw(-500)                                            |
@@ -5534,6 +5622,7 @@ public class WordTest {
 ```
 
 **The ASCII Diagram (The Conveyor Belt):**
+
 ```text
   [ @ValueSource Data ]
        "racecar"
@@ -5603,6 +5692,7 @@ Now, let's look at the three main types of "Test Doubles": **Stubs, Mocks, and S
 **When to use it:** When your code needs to *read* data from an outside system (like getting a user from a database) to finish its job.
 
 **The ASCII Diagram (The Script):**
+
 ```text
                      [ THE STUB ]
                           |
@@ -5615,6 +5705,7 @@ Now, let's look at the three main types of "Test Doubles": **Stubs, Mocks, and S
 ```
 
 **The Code Example (using Mockito):**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5649,6 +5740,7 @@ public class UserServiceTest {
 **When to use it:** When your code needs to *do* something to an outside system, but you don't want it to actually happen (like sending an email, or deleting a file). You want to verify the action was attempted.
 
 **The ASCII Diagram (The Interrogation):**
+
 ```text
                      [ THE MOCK ]
                           |
@@ -5664,6 +5756,7 @@ public class UserServiceTest {
 ```
 
 **The Code Example:**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5696,6 +5789,7 @@ When you use a Spy, the real methods are actually executed. However, the Spy sit
 **When to use it:** Use this rarely. It is mostly used for testing legacy code where you can't easily replace the whole object with a Mock, but you need to track what it is doing or fake one tiny piece of it.
 
 **The ASCII Diagram (The Wiretap):**
+
 ```text
                      [ THE SPY (Wrapper) ]
                               |
@@ -5709,6 +5803,7 @@ When you use a Spy, the real methods are actually executed. However, the Spy sit
 ```
 
 **The Code Example:**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5775,6 +5870,7 @@ Let's see this in action across different scenarios.
 **The Solution:** Create a fake sensor, and tell it to always return a comfortable 75 degrees.
 
 **The ASCII Diagram:**
+
 ```text
   [ Your Test ]
         |
@@ -5789,6 +5885,7 @@ Let's see this in action across different scenarios.
 ```
 
 **The Code:**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5821,6 +5918,7 @@ public class WeatherTest {
 **The Solution:** You tell your Mockito dummy to intentionally throw a massive error the second your code touches it!
 
 **The ASCII Diagram:**
+
 ```text
                      [ Code being tested ]
                               |
@@ -5835,6 +5933,7 @@ public class WeatherTest {
 ```
 
 **The Code:**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5867,6 +5966,7 @@ public class DatabaseTest {
 **The Solution:** You use Mockito's `verify()` command. You interrogate the dummy *after* the test and ask: *"Did my app tell you to send an email? How many times?"*
 
 **The ASCII Diagram:**
+
 ```text
   [ Code ] ---> "Send email to Bob!" ---> [ MOCK Email Server ]
                                                 | (Jots down in notepad:
@@ -5879,6 +5979,7 @@ public class DatabaseTest {
 ```
 
 **The Code:**
+
 ```java
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
@@ -5908,6 +6009,7 @@ public class EmailTest {
 **The Solution:** Mockito has "Matchers" like `anyInt()` or `anyString()`. It tells the mock: *"If you get ANY number, just say yes."*
 
 **The Code:**
+
 ```java
 import static org.mockito.ArgumentMatchers.*; // Import the matchers!
 import static org.mockito.Mockito.*;
@@ -5940,6 +6042,7 @@ public class MatcherTest {
 * `@InjectMocks`: Looks at your real class, and automatically shoves all your `@Mock` dummies inside it!
 
 **The ASCII Diagram (Auto-Wiring):**
+
 ```text
   [ @Mock Database ] --------+
                              | (InjectMocks automatically pushes
@@ -5950,6 +6053,7 @@ public class MatcherTest {
 ```
 
 **The Code:**
+
 ```java
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -6004,6 +6108,7 @@ Here are the 5 Golden Rules of Java Testing.
 * **Assert:** Check the results mathematically.
 
 **The ASCII Diagram (The Factory Line):**
+
 ```text
   [ 1. ARRANGE ] ---> Gather the raw materials (Create variables, mocks)
          |
@@ -6015,6 +6120,7 @@ Here are the 5 Golden Rules of Java Testing.
 ```
 
 **The Code Example:**
+
 ```java
 @Test
 public void testCalculateDiscount() {
@@ -6029,6 +6135,7 @@ public void testCalculateDiscount() {
     assertEquals(90, discountedPrice);
 }
 ```
+
 *Pro Tip: Literally leave blank lines between the three sections in your code so other developers can read it instantly.*
 
 
@@ -6040,6 +6147,7 @@ public void testCalculateDiscount() {
 Name your tests exactly what they are doing. A popular format is: `methodName_stateUnderTest_expectedBehavior`.
 
 **The ASCII Diagram:**
+
 ```text
  [ BAD TEST FAILS ]                      [ GOOD TEST FAILS ]
  
@@ -6050,6 +6158,7 @@ Name your tests exactly what they are doing. A popular format is: `methodName_st
 ```
 
 **The Code Example:**
+
 ```java
 // BAD: Vague and useless
 @Test
@@ -6066,6 +6175,7 @@ public void withdraw_AmountGreaterThanBalance_ThrowsException() { ... }
 **What is it?** Do not put 20 assertions inside a single `@Test`. If the first assertion fails, the test stops completely, and you will never know if the other 19 things were working or not.
 
 **The ASCII Diagram (The Tangled Wires):**
+
 ```text
    BAD: The Tangled Test                GOOD: Isolated Tests
    ====================                 ====================
@@ -6077,6 +6187,7 @@ public void withdraw_AmountGreaterThanBalance_ThrowsException() { ... }
 ```
 
 **The Code Example:**
+
 ```java
 // BAD: Testing too many things
 @Test
@@ -6107,6 +6218,7 @@ public void testSubtraction() {
 **The Non-Trivial Concept:** Beginners often try to save time by creating a single list and having Test 1 add an item, and Test 2 remove the item. This is called "Shared State" and it is a nightmare. Use `@BeforeEach` to build a fresh universe for every test.
 
 **The ASCII Diagram:**
+
 ```text
  BAD: The Domino Effect                 GOOD: Isolated Pillars
  
@@ -6129,6 +6241,7 @@ public void testSubtraction() {
 In Java, only test your `public` methods. Do not try to hack into your `private` helper methods to test them. If a `private` method is broken, it will naturally cause your `public` method to fail its test anyway.
 
 **The ASCII Diagram:**
+
 ```text
            [ THE CAR (Your Java Class) ]
  
@@ -6160,6 +6273,7 @@ Before we look at tools, we have to understand how code is read. Code is not a s
 When you write an `if / else` statement, you create two separate paths. If your test only sends data that triggers the `if` block, the `else` block is completely ignored. The code inside the `else` block has **0% coverage**.
 
 **The ASCII Diagram (The Branching River):**
+
 ```text
                   [ START: buyTicket(age) ]
                              |
@@ -6175,6 +6289,7 @@ When you write an `if / else` statement, you create two separate paths. If your 
                              |
                          [ END ]
 ```
+
 If you only write a test for a 10-year-old, the right side of that tree is completely blind!
 
 
@@ -6211,6 +6326,7 @@ You don't write Java code to start JaCoCo; you just add a "plugin" to your Maven
     </executions>
 </plugin>
 ```
+
 Now, when you type `mvn test` in your terminal, it runs your tests AND generates a coverage report!
 
 
@@ -6220,6 +6336,7 @@ Now, when you type `mvn test` in your terminal, it runs your tests AND generates
 Let's look at exactly what JaCoCo sees when you write an incomplete test.
 
 **The Application Code:**
+
 ```java
 public class TicketMachine {
     public String getTicket(int age) {
@@ -6233,6 +6350,7 @@ public class TicketMachine {
 ```
 
 **The Incomplete Test:**
+
 ```java
 @Test
 public void testChildTicket() {
@@ -6258,6 +6376,7 @@ JaCoCo reads your Java file line by line and highlights it with green (hit) or r
   Line 8:      }
   Line 9:  }
 ```
+
 To get to 100%, you must write a second `@Test` method passing an age like `25` so the engine is forced to walk down the `else` path!
 
 
@@ -6271,6 +6390,7 @@ You might look at that red line and think: *"I must achieve 100% coverage everyw
 3.  **The Illusion of Safety:** 100% code coverage *only* means every line was executed. It does **not** mean the code is bug-free. If your logic is entirely wrong, but you executed every line of the wrong logic, you still get 100% coverage!
 
 **The ASCII Graph (Diminishing Returns):**
+
 ```text
   Value/Safety
     ^
@@ -6338,6 +6458,7 @@ Think of a Java Agent as a wiretap or a parasite. You attach it to the Java engi
 
 
 **The ASCII Diagram (The Wiretap):**
+
 ```text
   [ Your Compiled Code ]        [ jacocoagent.jar (The Wiretap) ]
   BankAccount.class                       |
@@ -6368,6 +6489,7 @@ Let's assume you have your code, your tests, the standalone JUnit JAR, and the t
 <!-- TOC --><a name="step-1-compile-your-code"></a>
 #### Step 1: Compile your code
 Exactly like before, we use the `-cp` bridge to compile.
+
 ```bash
 javac -cp .:junit-platform-console-standalone.jar BankAccount.java BankAccountTest.java
 ```
@@ -6379,6 +6501,7 @@ We run our JUnit Standalone launcher, but we add a new flag: `-javaagent`. We pa
 ```bash
 java -javaagent:jacocoagent.jar=destfile=jacoco.exec -jar junit-platform-console-standalone.jar -cp . --scan-classpath
 ```
+
 *What happens:* Your tests run normally in the terminal, but if you look in your folder afterward, a new file magically appeared: `jacoco.exec`. This file is completely unreadable to humans; it is pure binary data.
 
 <!-- TOC --><a name="step-3-generate-the-html-report"></a>
@@ -6388,6 +6511,7 @@ Now, we use the second JaCoCo tool (`jacococli.jar`) to translate that binary da
 ```bash
 java -jar jacococli.jar report jacoco.exec --classfiles . --sourcefiles . --html ./MyReport
 ```
+
 *What happens:* JaCoCo reads the `.exec` file, matches it against your `.class` files, and generates a folder called `MyReport`. If you open `index.html` inside that folder, you will see the exact same beautiful visual report that Maven generates!
 
 
@@ -6448,6 +6572,7 @@ If a Unit Test proves that a steering wheel works, and a separate Unit Test prov
 In Java, Integration Testing means you stop using Mockito. You cut the fake wires and connect your code to **real external systems** (like a real Database, a real File System, or a real Internet API) to see if they talk to each other correctly.
 
 **The ASCII Diagram (The Big Difference):**
+
 ```text
   [ UNIT TEST (Using Mocks) ]
   Java Code ---> "Save User" ---> [ Fake Database ] 
@@ -7169,15 +7294,15 @@ Buffer: "Hey! Another 64KB! Catch!"       -> Program: (Catches and processes)
 
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-- [Nested classes and their scope](#nested-classes-and-their-scope)
+- [Nested classes and their scope](#part-4-nested-classes-and-their-scope)
    * [1. The Non-Trivial Concept: The "Invisible Umbilical Cord"](#1-the-non-trivial-concept-the-invisible-umbilical-cord)
       + [ASCII Diagram: The Umbilical Cord](#ascii-diagram-the-umbilical-cord)
    * [2. Why do we need them? (Practical Use Cases)](#2-why-do-we-need-them-practical-use-cases)
       + [When NOT to use them:](#when-not-to-use-them)
-   * [3. How it works: Java Code Examples & Scope](#3-how-it-works-java-code-examples-scope)
+   * [3. How it works: Java Code Examples & Scope](#3-how-it-works-java-code-examples--scope)
       + [Type 1: The Inner Class (Non-Static)](#type-1-the-inner-class-non-static)
       + [Type 2: The Static Nested Class](#type-2-the-static-nested-class)
-   * [4. Comparison: Java vs. JavaScript & Node.js](#4-comparison-java-vs-javascript-nodejs)
+   * [4. Comparison: Java vs. JavaScript & Node.js](#4-comparison-java-vs-javascript--nodejs)
       + [ASCII Diagram: Java Nesting vs JS Closures](#ascii-diagram-java-nesting-vs-js-closures)
       + [Node.js Equivalent (Module Exporting)](#nodejs-equivalent-module-exporting)
    * [Nested classes interacting with siblings](#nested-classes-interacting-with-siblings)
@@ -7185,9 +7310,9 @@ Buffer: "Hey! Another 64KB! Catch!"       -> Program: (Catches and processes)
          - [ASCII Diagram: The Family House](#ascii-diagram-the-family-house)
       + [2. Java: How Siblings Interact](#2-java-how-siblings-interact)
          - [The Java Code Example](#the-java-code-example)
-      + [3. Comparison: Java vs. JavaScript & Node.js](#3-comparison-java-vs-javascript-nodejs)
+      + [3. Comparison: Java vs. JavaScript & Node.js](#3-comparison-java-vs-javascript--nodejs)
          - [ASCII Diagram: JavaScript's "Locked Safes"](#ascii-diagram-javascripts-locked-safes)
-         - [The JavaScript / Node.js Code Example](#the-javascript-nodejs-code-example)
+         - [The JavaScript / Node.js Code Example](#the-javascript--nodejs-code-example)
       + [4. Summary Table](#4-summary-table)
 
 <!-- TOC end -->
@@ -7210,6 +7335,7 @@ When you put a class inside another class, Java gives you two ways to do it.
 ### ASCII Diagram: The Umbilical Cord
 
 **1. Inner Class (Non-Static):**
+
 ```text
 [ OUTER CLASS OBJECT (e.g., MyCar) ]
       |
@@ -7222,6 +7348,7 @@ When you put a class inside another class, Java gives you two ways to do it.
 ```
 
 **2. Static Nested Class:**
+
 ```text
 [ OUTER CLASS BLUEPRINT (e.g., MathUtils) ]
       |
@@ -7320,6 +7447,7 @@ While ES6 (Modern JS) *does* technically allow you to write a `class` inside ano
 <!-- TOC --><a name="ascii-diagram-java-nesting-vs-js-closures"></a>
 ### ASCII Diagram: Java Nesting vs JS Closures
 **Java (Class inside Class):**
+
 ```text
 [ Class: BankAccount ]
       |
@@ -7327,6 +7455,7 @@ While ES6 (Modern JS) *does* technically allow you to write a `class` inside ano
 ```
 
 **JavaScript / Node.js (Function Closure):**
+
 ```text
 [ Function: createBankAccount() ]
       |
@@ -7382,6 +7511,7 @@ Because Sibling A and Sibling B are born inside the exact same Outer class, they
 
 <!-- TOC --><a name="ascii-diagram-the-family-house"></a>
 #### ASCII Diagram: The Family House
+
 ```text
   [ THE OUTER CLASS: Computer ]  <-- The "House" boundary
                |
@@ -7432,6 +7562,7 @@ public class Computer {
     }
 }
 ```
+
 **Output:** `CPU grabbed from RAM: Stored User Data`
 
 
@@ -7446,6 +7577,7 @@ In JS, `#private` means *strictly* private to that exact class block. Siblings c
 
 <!-- TOC --><a name="ascii-diagram-javascripts-locked-safes"></a>
 #### ASCII Diagram: JavaScript's "Locked Safes"
+
 ```text
   [ THE MODULE / FILE: computer.js ]  <-- The Neighborhood
                |
@@ -7475,6 +7607,7 @@ class CPU {
     }
 }
 ```
+
 *Fix for JS:* You would have to build a public "getter" method inside `RAM` (like `getSecret()`) so the CPU can ask for it politely.
 
 
@@ -7495,7 +7628,7 @@ class CPU {
 
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-- [Generating Random Values in Java](#generating-random-values-in-java)
+- [Generating Random Values in Java](#part-5-generating-random-values-in-java)
    * [The `Random` class](#the-random-class)
       + [1. The Non-Trivial Part: "Pseudo" Randomness and The Seed](#1-the-non-trivial-part-pseudo-randomness-and-the-seed)
          - [ASCII Diagram: The Random Machine](#ascii-diagram-the-random-machine)
@@ -7506,17 +7639,17 @@ class CPU {
       + [3. Comparison: Java vs. JavaScript](#3-comparison-java-vs-javascript)
          - [ASCII Diagram: The Toolboxes](#ascii-diagram-the-toolboxes)
       + [4. Code Comparison for Common Use Cases](#4-code-comparison-for-common-use-cases)
-         - [Use Case 1: Flipping a Coin (True / False)](#use-case-1-flipping-a-coin-true-false)
+         - [Use Case 1: Flipping a Coin (True / False)](#use-case-1-flipping-a-coin-true--false)
          - [Use Case 2: Picking a Random Number from 0 to 99](#use-case-2-picking-a-random-number-from-0-to-99)
       + [5. What about Node.js?](#5-what-about-nodejs)
       + [6. Picking a random item from an array or list](#6-picking-a-random-item-from-an-array-or-list)
       + [Java: Arrays vs. Lists](#java-arrays-vs-lists)
          - [Example A: Using a standard Array](#example-a-using-a-standard-array)
          - [Example B: Using an ArrayList](#example-b-using-an-arraylist)
-      + [3. Comparison: JavaScript & Node.js](#3-comparison-javascript-nodejs)
+      + [3. Comparison: JavaScript & Node.js](#3-comparison-javascript--nodejs)
          - [ASCII Diagram: The JavaScript Math](#ascii-diagram-the-javascript-math)
-         - [JavaScript / Node.js Code](#javascript-nodejs-code)
-      + [4. Summary Table](#4-summary-table)
+         - [JavaScript / Node.js Code](#javascript--nodejs-code)
+      + [4. Summary Table](#4-summary-table-1)
 
 <!-- TOC end -->
 
@@ -7535,6 +7668,7 @@ But every formula needs a starting number to begin calculating. This starting nu
 
 <!-- TOC --><a name="ascii-diagram-the-random-machine"></a>
 #### ASCII Diagram: The Random Machine
+
 ```text
 [ CURRENT TIME ] ---> (The Seed: 1711048... )
                              |
@@ -7547,6 +7681,7 @@ But every formula needs a starting number to begin calculating. This starting nu
                              |
                              +---> [ Number 2: 7 ]  ---> (Becomes new seed)
 ```
+
 *Note: If you give the machine the exact same Seed twice, it will spit out the exact same sequence of numbers forever!*
 
 
@@ -7557,6 +7692,7 @@ In Java, `Random` is an object. You have to build the "machine" before you can a
 
 <!-- TOC --><a name="step-1-import-and-create"></a>
 #### Step 1: Import and Create
+
 ```java
 import java.util.Random; // 1. Bring in the blueprint
 
@@ -7577,11 +7713,13 @@ When you ask Java for `nextInt(6)`, it does **not** give you a number from 1 to 
 
 <!-- TOC --><a name="ascii-diagram-the-bounds-of-nextint6"></a>
 #### ASCII Diagram: The Bounds of nextInt(6)
+
 ```text
   [0]   [1]   [2]   [3]   [4]   [5] |  [6]
    ^     ^     ^     ^     ^     ^  |   ^
    |----- CAN BE CHOSEN ----------- | BLOCKED!
 ```
+
 **To get a real dice roll (1 to 6), you must do simple math:**
 `int realRoll = diceMachine.nextInt(6) + 1;`
 
@@ -7597,6 +7735,7 @@ This is where the languages take very different approaches.
 <!-- TOC --><a name="ascii-diagram-the-toolboxes"></a>
 #### ASCII Diagram: The Toolboxes
 **Java's Toolbox (`new Random()`):**
+
 ```text
 [ BUTTON: nextInt(10) ]   -----> Outputs: 7
 [ BUTTON: nextBoolean() ] -----> Outputs: true
@@ -7604,6 +7743,7 @@ This is where the languages take very different approaches.
 ```
 
 **JavaScript's Toolbox (`Math`):**
+
 ```text
 [ BUTTON: Math.random() ] -----> Outputs: 0.7491...
    (Wait, I wanted a whole number from 1 to 10?)
@@ -7617,11 +7757,14 @@ This is where the languages take very different approaches.
 <!-- TOC --><a name="use-case-1-flipping-a-coin-true-false"></a>
 #### Use Case 1: Flipping a Coin (True / False)
 **Java:** Clean and built-in.
+
 ```java
 Random rand = new Random();
 boolean heads = rand.nextBoolean();
 ```
+
 **JavaScript:** You have to invent it using math.
+
 ```javascript
 // If the decimal is bigger than 0.5, call it true.
 let heads = Math.random() > 0.5; 
@@ -7630,11 +7773,14 @@ let heads = Math.random() > 0.5;
 <!-- TOC --><a name="use-case-2-picking-a-random-number-from-0-to-99"></a>
 #### Use Case 2: Picking a Random Number from 0 to 99
 **Java:**
+
 ```java
 Random rand = new Random();
 int enemyHealth = rand.nextInt(100); 
 ```
+
 **JavaScript:**
+
 ```javascript
 // 1. Get decimal (e.g., 0.428)
 // 2. Multiply by 100 (e.g., 42.8)
@@ -7650,6 +7796,7 @@ Node.js uses the exact same `Math.random()` as standard browser JavaScript.
 However, because Node.js is often used for backend servers and security (like generating passwords or secure login tokens), it includes a special module called `crypto`. Standard pseudo-randomness is easy for hackers to predict. `crypto` pulls randomness from the actual physical hardware of the server to be completely unpredictable.
 
 **Node.js Secure Random:**
+
 ```javascript
 const crypto = require('crypto');
 
@@ -7736,6 +7883,7 @@ Because JavaScript uses `Math.random()` (which only gives decimals like `0.345..
 
 <!-- TOC --><a name="ascii-diagram-the-javascript-math"></a>
 #### ASCII Diagram: The JavaScript Math
+
 ```text
 Goal: Pick from an array of 4 items.
 
@@ -7774,11 +7922,11 @@ console.log("You drew the: " + drawnCard);
 
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-- [Advanced number data types and var](#advanced-number-data-types-and-var)
+- [Advanced number data types and var](#part-6-advanced-number-data-types-and-var-keyword)
    * [Long, BigInteger and BigDecimal](#long-biginteger-and-bigdecimal)
       + [1. The Non-Trivial Problem: The "Odometer" Overflow](#1-the-non-trivial-problem-the-odometer-overflow)
          - [ASCII Diagram: The Odometer Rollover](#ascii-diagram-the-odometer-rollover)
-      + [2. Java's Escalation Ladder (What & How)](#2-javas-escalation-ladder-what-how)
+      + [2. Java's Escalation Ladder (What & How)](#2-javas-escalation-ladder-what--how)
          - [Step 1: `long` (The Bigger Primitive Box)](#step-1-long-the-bigger-primitive-box)
          - [Step 2: `BigInteger` (The Infinite Train)](#step-2-biginteger-the-infinite-train)
          - [Step 3: `BigDecimal` (The Money Saver)](#step-3-bigdecimal-the-money-saver)
@@ -7786,7 +7934,7 @@ console.log("You drew the: " + drawnCard);
       + [3. Conversions: When and How](#3-conversions-when-and-how)
          - [ASCII Diagram: The Conversion Bridge](#ascii-diagram-the-conversion-bridge)
          - [The Code: Converting Back and Forth](#the-code-converting-back-and-forth)
-      + [4. Comparison: JavaScript & Node.js](#4-comparison-javascript-nodejs)
+      + [4. Comparison: JavaScript & Node.js](#4-comparison-javascript--nodejs)
          - [JavaScript's Solution: `BigInt`](#javascripts-solution-bigint)
          - [The Missing Piece in JS: Decimals](#the-missing-piece-in-js-decimals)
          - [Common methods of BigInteger and BigDecimal](#common-methods-of-biginteger-and-bigdecimal)
@@ -7794,10 +7942,10 @@ console.log("You drew the: " + drawnCard);
       + [ASCII Diagram: Translating the Loop](#ascii-diagram-translating-the-loop)
          - [The 3 Rules of the BigInteger Loop:](#the-3-rules-of-the-biginteger-loop)
          - [The Java Code Example (For Loop)](#the-java-code-example-for-loop)
-         - [The Java Code Example (While Loop - Often Cleaner)](#the-java-code-example-while-loop-often-cleaner)
-      + [Comparison: JavaScript & Node.js](#comparison-javascript-nodejs)
+         - [The Java Code Example (While Loop - Often Cleaner)](#the-java-code-example-while-loop---often-cleaner)
+      + [Comparison: JavaScript & Node.js](#comparison-javascript--nodejs)
          - [ASCII Diagram: JS BigInt Loop](#ascii-diagram-js-bigint-loop)
-         - [The JavaScript / Node.js Code](#the-javascript-nodejs-code)
+         - [The JavaScript / Node.js Code](#the-javascript--nodejs-code)
       + [Summary Table](#summary-table)
    * [How `compareTo` Works: The 3 Magic Numbers](#how-compareto-works-the-3-magic-numbers)
       + [ASCII Diagram: The Weighing Scale](#ascii-diagram-the-weighing-scale)
@@ -7812,7 +7960,7 @@ console.log("You drew the: " + drawnCard);
          - [ASCII Diagram: The "Guessing" Rule](#ascii-diagram-the-guessing-rule)
       + [4. Primitives, Conversions, and `var`](#4-primitives-conversions-and-var)
          - [Code Example: Primitives and Casting](#code-example-primitives-and-casting)
-      + [5. Comparison: Java `var` vs. JavaScript / Node.js `var`](#5-comparison-java-var-vs-javascript-nodejs-var)
+      + [5. Comparison: Java `var` vs. JavaScript / Node.js `var`](#5-comparison-java-var-vs-javascript--nodejs-var)
          - [ASCII Diagram: The Rigid Box vs. The Flexible Bucket](#ascii-diagram-the-rigid-box-vs-the-flexible-bucket)
          - [Table Comparison](#table-comparison)
 
@@ -7836,12 +7984,14 @@ If you have 2 billion dollars, and you add 1 more dollar, the computer doesn't c
 
 <!-- TOC --><a name="ascii-diagram-the-odometer-rollover"></a>
 #### ASCII Diagram: The Odometer Rollover
+
 ```text
   [ 2,147,483,647 ]  <-- The absolute maximum 'int' limit
 + [             1 ]
 -------------------
   [-2,147,483,648 ]  <-- BOOM! You suddenly have negative 2 billion dollars.
 ```
+
 *This exact bug has caused rockets to crash and video games to break.*
 
 
@@ -7856,6 +8006,7 @@ To solve the Odometer problem, Java provides bigger boxes.
 #### Step 1: `long` (The Bigger Primitive Box)
 If `int` isn't enough, you use `long`. It is a 64-bit box. It holds up to **~9 quintillion**. 
 * **How:** You must put an `L` at the end of the number so Java knows to use the bigger box.
+
 ```java
 long distanceToStar = 9460730472580800L; 
 ```
@@ -7865,6 +8016,7 @@ long distanceToStar = 9460730472580800L;
 What if you are calculating the mass of the universe, and 9 quintillion is too small? You use `BigInteger`. 
 * **What:** It is an Object, not a primitive. It doesn't use a fixed box. It links memory blocks together like train cars. It can hold a number literally millions of digits long, limited only by your computer's total RAM.
 * **How:** Because it's an Object, you cannot use the `+` or `*` keys. You must use methods.
+
 ```java
 import java.math.BigInteger;
 
@@ -7879,6 +8031,7 @@ BigInteger result = hugeNum.multiply(anotherNum);
 #### Step 3: `BigDecimal` (The Money Saver)
 Standard decimals in Java (`double` and `float`) are built for speed, not accuracy. If you do `0.1 + 0.2` with a `double`, Java often spits out `0.30000000000000004`. If you are writing software for a bank, you will be fired.
 * **What:** `BigDecimal` is an infinite-precision decimal. It does math perfectly exactly, down to the thousandth decimal place if needed.
+
 ```java
 import java.math.BigDecimal;
 
@@ -7890,6 +8043,7 @@ BigDecimal total = price.add(tax); // Exactly 0.3. Perfect.
 
 <!-- TOC --><a name="ascii-diagram-the-memory-boxes"></a>
 #### ASCII Diagram: The Memory Boxes
+
 ```text
 [ int  ] -> Fits: 2 Billion
 [ long ] -> Fits: 9 Quintillion
@@ -7904,6 +8058,7 @@ BigDecimal total = price.add(tax); // Exactly 0.3. Perfect.
 
 <!-- TOC --><a name="ascii-diagram-the-conversion-bridge"></a>
 #### ASCII Diagram: The Conversion Bridge
+
 ```text
   (Fast but limited)                        (Slow but infinite)
   [ PRIMITIVES: int, long ]  <==========>  [ OBJECTS: BigInteger ]
@@ -7918,6 +8073,7 @@ BigDecimal total = price.add(tax); // Exactly 0.3. Perfect.
 
 <!-- TOC --><a name="the-code-converting-back-and-forth"></a>
 #### The Code: Converting Back and Forth
+
 ```java
 // 1. Primitive to Object (Going Up)
 long normalLong = 500L;
@@ -7987,6 +8143,7 @@ Because `BigInteger` is an **Object** and not a primitive box, Java absolutely r
 
 <!-- TOC --><a name="ascii-diagram-translating-the-loop"></a>
 ### ASCII Diagram: Translating the Loop
+
 ```text
 NORMAL INT LOOP:   for ( int i = 0;             i < max;                   i++ )
                              |                     |                        |
@@ -8005,6 +8162,7 @@ Let's break down the three parts of the loop (Start, Stop, and Step) to see exac
 
 <!-- TOC --><a name="the-java-code-example-for-loop"></a>
 #### The Java Code Example (For Loop)
+
 ```java
 import java.math.BigInteger;
 
@@ -8048,6 +8206,7 @@ Because modern JavaScript uses `BigInt` as a **primitive** data type (by adding 
 
 <!-- TOC --><a name="ascii-diagram-js-bigint-loop"></a>
 #### ASCII Diagram: JS BigInt Loop
+
 ```text
 [ JS ENGINE ] ---> Sees '0n' ---> "Ah, a BigInt primitive!"
       |
@@ -8056,6 +8215,7 @@ Because modern JavaScript uses `BigInt` as a **primitive** data type (by adding 
 
 <!-- TOC --><a name="the-javascript-nodejs-code"></a>
 #### The JavaScript / Node.js Code
+
 ```javascript
 // The limit is a BigInt (notice the 'n')
 let limit = 5n;
@@ -8089,6 +8249,7 @@ It will always return one of three simple integer numbers: **-1**, **0**, or **1
 Let's say we do: `result = A.compareTo(B)`
 
 **Scenario 1: Returns `-1` (A is smaller)**
+
 ```text
     [ B ]
       |
@@ -8098,6 +8259,7 @@ Let's say we do: `result = A.compareTo(B)`
 ```
 
 **Scenario 2: Returns `0` (A and B are equal)**
+
 ```text
     [ B ]        [ A ]
       |            |
@@ -8105,6 +8267,7 @@ Let's say we do: `result = A.compareTo(B)`
 ```
 
 **Scenario 3: Returns `1` (A is bigger)**
+
 ```text
                  [ A ]
                    |
@@ -8112,6 +8275,7 @@ Let's say we do: `result = A.compareTo(B)`
       |            |
 ------------------------  <-- A is heavier/bigger than B. Result is 1.
 ```
+
 *(Note: Sometimes Java returns any negative or positive number, like -5 or +2, but the logic is exactly the same: negative means smaller, positive means bigger).*
 
 
@@ -8129,6 +8293,7 @@ So, to ask Java "Is 'i' smaller than 'limit'?", we literally ask: **"Does compar
 
 <!-- TOC --><a name="ascii-diagram-the-translation"></a>
 ### ASCII Diagram: The Translation
+
 ```text
 THE NORMAL WAY:       Is 'i' less than 'limit'?
                       [ i < limit ]
@@ -8156,6 +8321,7 @@ In Java, `var` is **not a data type**. It is a shortcut for the compiler. Java i
 
 <!-- TOC --><a name="ascii-diagram-the-compiler-at-work"></a>
 #### ASCII Diagram: The Compiler at Work
+
 ```text
 WHAT YOU WRITE:
 var age = 25; 
@@ -8176,12 +8342,14 @@ Java is famous for being incredibly wordy. Often, you find yourself typing the e
 <!-- TOC --><a name="the-problem-vs-the-solution"></a>
 #### The Problem vs. The Solution
 **The Old Way (Repetitive and hard to read):**
+
 ```java
 // We have to say 'HashMap' twice!
 HashMap<String, ArrayList<Integer>> myMap = new HashMap<String, ArrayList<Integer>>();
 ```
 
 **The New Way (Clean and simple):**
+
 ```java
 // The compiler sees the right side and says "Ah, I know what myMap is."
 var myMap = new HashMap<String, ArrayList<Integer>>();
@@ -8198,6 +8366,7 @@ Because Java is strict, you can't just use `var` everywhere.
 
 <!-- TOC --><a name="ascii-diagram-the-guessing-rule"></a>
 #### ASCII Diagram: The "Guessing" Rule
+
 ```text
   var name;                 <--- ERROR! Compiler says: "I can't guess nothing!"
   name = "John";            
@@ -8218,6 +8387,7 @@ If you want a different primitive (like a `byte` or a `float`), you must explici
 
 <!-- TOC --><a name="code-example-primitives-and-casting"></a>
 #### Code Example: Primitives and Casting
+
 ```java
 // 1. Standard Primitives
 var age = 30;          // Compiler makes an 'int'
@@ -8245,12 +8415,14 @@ This is where developers coming from JavaScript to Java get completely blindside
 #### ASCII Diagram: The Rigid Box vs. The Flexible Bucket
 
 **Java (Rigid Box):**
+
 ```text
 var score = 100;    --> [ INT BOX created ] --> Put 100 inside.
 score = "Winner";   --> [ INT BOX ] <---------- ERROR! Cannot fit text into an Int box!
 ```
 
 **JavaScript / Node.js (Flexible Bucket):**
+
 ```text
 var score = 100;    --> [ BUCKET ] -----------> Put 100 inside.
 score = "Winner";   --> [ BUCKET ] -----------> Dumps out 100, puts "Winner" inside. SUCCESS!
@@ -8280,18 +8452,21 @@ Think of it as a way to point to a method by its name instead of describing how 
 If a lambda expression does nothing but pass its arguments to an existing method, you can replace the lambda with a method reference.
 
 **Lambda Style:**
+
 ```java
 // "Take a string 's' and print it"
 list.forEach(s -> System.out.println(s));
 ```
 
 **Method Reference Style:**
+
 ```java
 // "Use the println method of System.out"
 list.forEach(System.out::println);
 ```
 
 ### ASCII Diagram: The Shortcut
+
 ```text
 [ Lambda Expression ]            [ Method Reference ]
 (args) -> Class.method(args)  ==>  Class::method
@@ -8316,6 +8491,7 @@ list.forEach(System.out::println);
 
 ### A. Static Method Reference
 Useful for utility functions like parsing integers.
+
 ```java
 // Lambda: str -> Integer.parseInt(str)
 List<Integer> ints = strings.stream()
@@ -8325,6 +8501,7 @@ List<Integer> ints = strings.stream()
 
 ### B. Instance Method (Arbitrary Object)
 This is common when you want to call a method belonging to the objects inside a stream.
+
 ```java
 // Lambda: s -> s.toLowerCase()
 List<String> lower = strings.stream()
@@ -8334,6 +8511,7 @@ List<String> lower = strings.stream()
 
 ### C. Constructor Reference
 Perfect for factories or creating new collections.
+
 ```java
 // Lambda: () -> new ArrayList<>()
 Supplier<List<String>> listSupplier = ArrayList::new;
