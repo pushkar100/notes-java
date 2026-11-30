@@ -55,10 +55,11 @@
   - [7.5 `static` Context vs. Instance Context](#75-static-context-vs-instance-context)
   - [7.6 Garbage Collection & GC Roots (How Memory Is Freed)](#76-garbage-collection-gc-roots-how-memory-is-freed)
   - [7.7 `final` Reference Immutability vs. Object State Mutability](#77-final-reference-immutability-vs-object-state-mutability)
-  - [7.8 The `toString()`, `equals()` and `hashCode()` Contracts](#78-the-tostring-equals-and-hashcode-contracts)
-  - [7.9 Modern Data Carriers: Records (Java 16+)](#79-modern-data-carriers-records-java-16)
-  - [7.10 Java Enums: Type-Safe Classes with Behavior](#710-java-enums-type-safe-classes-with-behavior)
-  - [7.11 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#711-canonical-leetcode-data-structures-listnode-treenode)
+  - [7.8 The `this` Keyword (Implicit vs. Explicit Usage)](#78-the-this-keyword-implicit-vs-explicit-usage)
+  - [7.9 The `toString()`, `equals()` and `hashCode()` Contracts](#79-the-tostring-equals-and-hashcode-contracts)
+  - [7.10 Modern Data Carriers: Records (Java 16+)](#710-modern-data-carriers-records-java-16)
+  - [7.11 Java Enums: Type-Safe Classes with Behavior](#711-java-enums-type-safe-classes-with-behavior)
+  - [7.12 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`](#712-canonical-leetcode-data-structures-listnode-treenode)
 - [**Module 8: Advanced OOP, Polymorphism & Design**](#module-8-advanced-oop-polymorphism-design)
   - [8.1 Inheritance (`extends`, `super`, `@Override`)](#81-inheritance-extends-super-override)
   - [8.2 Polymorphism, Dynamic Method Dispatch & `instanceof`](#82-polymorphism-dynamic-method-dispatch-instanceof)
@@ -2259,20 +2260,113 @@ flowchart TD
 
 ### 7.7 `final` Reference Immutability vs. Object State Mutability
 
-One of the most common beginner misunderstandings in Java is assuming `final` freezes an object's contents (just like `const` in JavaScript does *not* freeze an array or object):
+One of the most common beginner misunderstandings in Java is assuming `final` freezes an object's contents. Just like `const` in JavaScript, **`final` locks the variable itself on the Stack — not the object on the Heap**:
 
-```java
-final int[] scores = {10, 20, 30};
+- **`final` on a primitive (`final int max = 3;`):** The Stack slot holds the number `3` directly, so `3` can never be changed (`max = 4` fails).
+- **`final` on a reference (`final Tag tag = ...` or `final int[] scores = ...`):** The Stack slot only holds the **address bookmark** to the Heap object:
+  - **Reassigning** the variable to a brand-new object (`tag = new Tag(...)`) is **forbidden**.
+  - **Mutating fields/elements** inside that existing Heap object (`tag.label = "VIP"`) is **still allowed**!
 
-// 1. MUTATION IS ALLOWED: The array contents on the Heap can change!
-scores[0] = 99;
-System.out.println(scores[0]); // 99
+```text
+final Tag tag = new Tag("Free");
 
-// 2. REASSIGNMENT IS FORBIDDEN: The pointer on the Stack cannot change
-// scores = new int[]{1, 2}; // COMPILE ERROR: cannot assign a value to final variable
+  Stack Variable (LOCKED by final)       Heap Object (STILL MUTABLE!)
+  +-----------------------+              +------------------------------+
+  | tag [ 0x7B02 ] LOCKED | ───────────▶ | label: "Free" ──▶ "VIP" ✅   |
+  +-----------------------+              +------------------------------+
+       tag = new Tag("Pro"); ❌ (Cannot point 'tag' to another address!)
 ```
 
-### 7.8 The `toString()`, `equals()` and `hashCode()` Contracts
+```java
+class Tag {
+    String label;
+    Tag(String label) { this.label = label; }
+}
+
+public class FinalDemo {
+    public static void main(String[] args) {
+        // 1. Primitive: value itself is locked
+        final int maxRetries = 3;
+        // maxRetries = 4; // COMPILE ERROR: cannot reassign final primitive
+
+        // 2. Array / Object reference: contents CAN change, reference CANNOT
+        final int[] scores = {10, 20, 30};
+        scores[0] = 99;                               // Allowed: Heap array mutated
+        // scores = new int[]{1, 2};                  // COMPILE ERROR: cannot reassign
+
+        final Tag tag = new Tag("Free");
+        tag.label = "VIP";                            // Allowed: Heap object's field mutated
+        // tag = new Tag("Pro");                      // COMPILE ERROR: cannot reassign
+
+        System.out.println("maxRetries=" + maxRetries + ", scores[0]=" + scores[0] + ", tag=" + tag.label);
+    }
+}
+```
+**Expected Output:**
+```text
+maxRetries=3, scores[0]=99, tag=VIP
+```
+
+> **How do you make an object *truly* immutable (like `String` or Challenge 7.1's `Money`)?**
+> Declare the **fields inside the class** `private final` and offer **no setter methods** — now neither external references nor internal fields can change!
+
+---
+
+### 7.8 The `this` Keyword (Implicit vs. Explicit Usage)
+
+Inside any constructor or instance method, **`this`** is a built-in reference pointing to **"the current object running this code"** (for example, `acc1` when you call `acc1.deposit(50)`). Unlike JavaScript—where `this` can dynamically break or switch based on *how* a function is called—Java's `this` is **always** fixed to that instance.
+
+**When to Use `this` vs. Leave It Implicit:**
+
+| Scenario | How You Write It | Rule of Thumb |
+|---|---|---|
+| **No naming conflict (Implicit)** | `return balance;` *(same as `return this.balance;`)* | **Skip `this.`:** Java adds it automatically behind the scenes when no local variable hides the field. |
+| **Parameter shadows a field (Explicit)** | `this.name = name;` | **MUST use `this.`:** Otherwise `name = name;` updates the parameter to itself, leaving the object's field `null`! |
+| **Constructor chaining (Explicit)** | `this(name, "Member");` | **MUST use `this(...)`:** Calls another constructor in the same class (must be the **very first line**). |
+| **Passing / returning yourself (Explicit)** | `return this;` or `log.save(this);` | **MUST use `this`:** Lets an object pass itself out or support method chaining (`p.promote("Admin").summary()`). |
+| **Inside a `static` method (Forbidden)** | `// this.name` | **NEVER use `this`:** `static` methods have no current object instance (causes a compile error — see `7.5`). |
+
+```java
+public class ProfileBadge {
+    private String name;
+    private String role;
+
+    // 1. Constructor chaining: calls the 2-argument constructor below
+    public ProfileBadge(String name) {
+        this(name, "Member"); // Explicit this(...) — must be line 1
+    }
+
+    // 2. Explicit 'this.' required because parameter 'name'/'role' shadows field 'name'/'role'
+    public ProfileBadge(String name, String role) {
+        this.name = name;
+        this.role = role;
+    }
+
+    // 3. Explicit 'this' returned for fluent chaining
+    public ProfileBadge promote(String newRole) {
+        role = newRole; // Implicit 'this.role' works because 'newRole' has a different name!
+        return this;
+    }
+
+    // 4. Implicit 'this.' omitted for clean readability
+    public String summary() {
+        return name + " (" + role + ")";
+    }
+
+    public static void main(String[] args) {
+        ProfileBadge p = new ProfileBadge("Alex");
+        System.out.println(p.summary());                 // Alex (Member)
+        System.out.println(p.promote("Admin").summary()); // Alex (Admin)
+    }
+}
+```
+**Expected Output:**
+```text
+Alex (Member)
+Alex (Admin)
+```
+
+### 7.9 The `toString()`, `equals()` and `hashCode()` Contracts
 
 Every class in Java automatically inherits basic methods from a built-in root class called `java.lang.Object`:
 1. **`toString()`:** Called automatically when you print an object (`System.out.println(emp)`). By default, it prints an unhelpful memory-style code like `Employee@1b6d3586`.
@@ -2312,7 +2406,7 @@ public class Employee {
 }
 ```
 
-### 7.9 Modern Data Carriers: Records (Java 16+)
+### 7.10 Modern Data Carriers: Records (Java 16+)
 
 In JavaScript, creating a data holder is as easy as `{ id: 1, name: "Alex" }`. In traditional Java, writing a simple data class meant writing `private final` fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`. Modern Java introduces **`record`**, generating all of that in one line:
 
@@ -2325,7 +2419,7 @@ public record UserDto(String id, String name, String email) {}
 // System.out.println(user);         // UserDto[id=101, name=Alex, email=alex@mail.com]
 ```
 
-### 7.10 Java Enums: Type-Safe Classes with Behavior
+### 7.11 Java Enums: Type-Safe Classes with Behavior
 
 In TypeScript, an `enum` is a numeric or string lookup table. In Java, **an `enum` is a specialized Class**—it can have fields, constructors, and methods:
 
@@ -2350,7 +2444,7 @@ public enum OrderStatus {
 }
 ```
 
-### 7.11 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`
+### 7.12 Canonical LeetCode Data Structures: `ListNode` & `TreeNode`
 
 On LeetCode, Linked List and Binary Tree problems use self-referential classes (a node holding a reference to the next node):
 
